@@ -1,0 +1,5 @@
+*.apk
+*.dex
+*.jar
+.idea/
+*.iml
