@@ -1,0 +1,16 @@
+package com.android.systemui.qs.composefragment;
+
+import com.android.systemui.qs.composefragment.viewmodel.QSFragmentComposeViewModel;
+import kotlin.Unit;
+import kotlin.jvm.functions.Function0;
+import kotlin.jvm.internal.FunctionReferenceImpl;
+
+/* JADX INFO: compiled from: go/retraceme d216cbf7bd6da5fadd8345fbe3fba450be7b2c711b8b8030e4fc78aee7e619ab */
+/* JADX INFO: loaded from: classes2.dex */
+final /* synthetic */ class QSFragmentCompose$QuickSettingsElement$1$1$5$Media$1$1$1 extends FunctionReferenceImpl implements Function0 {
+    @Override // kotlin.jvm.functions.Function0
+    public final Object invoke() {
+        ((QSFragmentComposeViewModel) this.receiver).mediaCarouselInteractor.onSwipeToDismiss();
+        return Unit.INSTANCE;
+    }
+}

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:theme="?attr/expressivePreferenceCategoryTheme"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:filterTouchesWhenObscured="false"
+    style="?attr/expressivePreferenceCategoryRootLayoutStyle">
+    <include layout="@layout/settingslib_expressive_preference_icon_frame"/>
+    <RelativeLayout style="?attr/expressivePreferenceCategoryRelativeLayoutStyle">
+        <TextView
+            android:id="@android:id/title"
+            style="?attr/expressivePreferenceCategoryTitleStyle"/>
+        <TextView
+            android:id="@android:id/summary"
+            style="?attr/expressivePreferenceCategorySummaryStyle"/>
+    </RelativeLayout>
+</LinearLayout>

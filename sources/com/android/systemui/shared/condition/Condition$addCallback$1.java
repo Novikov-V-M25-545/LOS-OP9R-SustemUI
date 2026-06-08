@@ -1,0 +1,54 @@
+package com.android.systemui.shared.condition;
+
+import kotlin.ResultKt;
+import kotlin.Unit;
+import kotlin.coroutines.Continuation;
+import kotlin.coroutines.intrinsics.CoroutineSingletons;
+import kotlin.coroutines.jvm.internal.SuspendLambda;
+import kotlin.jvm.functions.Function2;
+import kotlinx.coroutines.CoroutineScope;
+
+/* JADX INFO: compiled from: go/retraceme d216cbf7bd6da5fadd8345fbe3fba450be7b2c711b8b8030e4fc78aee7e619ab */
+/* JADX INFO: loaded from: classes2.dex */
+final class Condition$addCallback$1 extends SuspendLambda implements Function2 {
+    int label;
+    final /* synthetic */ Condition this$0;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public Condition$addCallback$1(Condition condition, Continuation continuation) {
+        super(2, continuation);
+        this.this$0 = condition;
+    }
+
+    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    public final Continuation create(Object obj, Continuation continuation) {
+        return new Condition$addCallback$1(this.this$0, continuation);
+    }
+
+    @Override // kotlin.jvm.functions.Function2
+    public final Object invoke(Object obj, Object obj2) {
+        return ((Condition$addCallback$1) create((CoroutineScope) obj, (Continuation) obj2)).invokeSuspend(Unit.INSTANCE);
+    }
+
+    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    public final Object invokeSuspend(Object obj) {
+        CoroutineSingletons coroutineSingletons = CoroutineSingletons.COROUTINE_SUSPENDED;
+        int i = this.label;
+        Unit unit = Unit.INSTANCE;
+        if (i == 0) {
+            ResultKt.throwOnFailure(obj);
+            Condition condition = this.this$0;
+            this.label = 1;
+            condition.start();
+            if (unit == coroutineSingletons) {
+                return coroutineSingletons;
+            }
+        } else {
+            if (i != 1) {
+                throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
+            }
+            ResultKt.throwOnFailure(obj);
+        }
+        return unit;
+    }
+}

@@ -1,0 +1,204 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <array name="battery_options">
+        <item>Vis alltid prosentdel</item>
+        <item>Vis prosentdel ved lading (standard)</item>
+        <item>Ikkje vis dette ikonet</item>
+    </array>
+    <array name="hearing_device_input_routing_options">
+        <item>Mikrofon i høyreapparatet</item>
+        <item>Mikrofonen på denne telefonen</item>
+    </array>
+    <array name="nav_bar_buttons">
+        <item>Utklippstavle</item>
+        <item>Nøkkelkode</item>
+        <item>Stadfest rotering, tastaturbytar</item>
+        <item>Ingen</item>
+    </array>
+    <array name="nav_bar_layouts">
+        <item>Normalt</item>
+        <item>Kompakt</item>
+        <item>Mot venstre</item>
+        <item>Mot høgre</item>
+    </array>
+    <array name="tile_states_airplane">
+        <item>Utilgjengeleg</item>
+        <item>Av</item>
+        <item>På</item>
+    </array>
+    <array name="tile_states_alarm">
+        <item>Utilgjengeleg</item>
+        <item>Av</item>
+        <item>På</item>
+    </array>
+    <array name="tile_states_battery">
+        <item>Utilgjengeleg</item>
+        <item>Av</item>
+        <item>På</item>
+    </array>
+    <array name="tile_states_bt">
+        <item>Utilgjengeleg</item>
+        <item>Av</item>
+        <item>På</item>
+    </array>
+    <array name="tile_states_cameratoggle">
+        <item>Utilgjengeleg</item>
+        <item>Av</item>
+        <item>På</item>
+    </array>
+    <array name="tile_states_cast">
+        <item>Utilgjengeleg</item>
+        <item>Av</item>
+        <item>På</item>
+    </array>
+    <array name="tile_states_cell">
+        <item>Utilgjengeleg</item>
+        <item>Av</item>
+        <item>På</item>
+    </array>
+    <array name="tile_states_color_correction">
+        <item>Utilgjengeleg</item>
+        <item>Av</item>
+        <item>På</item>
+    </array>
+    <array name="tile_states_controls">
+        <item>Utilgjengeleg</item>
+        <item>Av</item>
+        <item>På</item>
+    </array>
+    <array name="tile_states_dark">
+        <item>Utilgjengeleg</item>
+        <item>Av</item>
+        <item>På</item>
+    </array>
+    <array name="tile_states_default">
+        <item>@string/tile_unavailable</item>
+        <item>@string/switch_bar_off</item>
+        <item>@string/switch_bar_on</item>
+    </array>
+    <array name="tile_states_desktopeffects">
+        <item>Utilgjengeleg</item>
+        <item>Av</item>
+        <item>På</item>
+    </array>
+    <array name="tile_states_dnd">
+        <item>Utilgjengeleg</item>
+        <item>Av</item>
+        <item>På</item>
+    </array>
+    <array name="tile_states_dream">
+        <item>Utilgjengeleg</item>
+        <item>Av</item>
+        <item>På</item>
+    </array>
+    <array name="tile_states_flashlight">
+        <item>Utilgjengeleg</item>
+        <item>Av</item>
+        <item>På</item>
+    </array>
+    <array name="tile_states_font_scaling">
+        <item>Utilgjengeleg</item>
+        <item>Av</item>
+        <item>På</item>
+    </array>
+    <array name="tile_states_hearing_devices">
+        <item>Utilgjengeleg</item>
+        <item>Av</item>
+        <item>På</item>
+    </array>
+    <array name="tile_states_hotspot">
+        <item>Utilgjengeleg</item>
+        <item>Av</item>
+        <item>På</item>
+    </array>
+    <array name="tile_states_internet">
+        <item>Utilgjengeleg</item>
+        <item>Av</item>
+        <item>På</item>
+    </array>
+    <array name="tile_states_inversion">
+        <item>Utilgjengeleg</item>
+        <item>Av</item>
+        <item>På</item>
+    </array>
+    <array name="tile_states_location">
+        <item>Utilgjengeleg</item>
+        <item>Av</item>
+        <item>På</item>
+    </array>
+    <array name="tile_states_mictoggle">
+        <item>Utilgjengeleg</item>
+        <item>Av</item>
+        <item>På</item>
+    </array>
+    <array name="tile_states_modes_dnd">
+        <item>Utilgjengeleg</item>
+        <item>Av</item>
+        <item>På</item>
+    </array>
+    <array name="tile_states_night">
+        <item>Utilgjengeleg</item>
+        <item>Av</item>
+        <item>På</item>
+    </array>
+    <array name="tile_states_notes">
+        <item>Utilgjengeleg</item>
+        <item>Av</item>
+        <item>På</item>
+    </array>
+    <array name="tile_states_onehanded">
+        <item>Utilgjengeleg</item>
+        <item>Av</item>
+        <item>På</item>
+    </array>
+    <array name="tile_states_qr_code_scanner">
+        <item>Utilgjengeleg</item>
+        <item>Av</item>
+        <item>På</item>
+    </array>
+    <array name="tile_states_record_issue">
+        <item>Utilgjengeleg</item>
+        <item>Av</item>
+        <item>På</item>
+    </array>
+    <array name="tile_states_reduce_brightness">
+        <item>Utilgjengeleg</item>
+        <item>Av</item>
+        <item>På</item>
+    </array>
+    <array name="tile_states_reverse">
+        <item>Utilgjengeleg</item>
+        <item>Av</item>
+        <item>På</item>
+    </array>
+    <array name="tile_states_rotation">
+        <item>Utilgjengeleg</item>
+        <item>Av</item>
+        <item>På</item>
+    </array>
+    <array name="tile_states_saver">
+        <item>Utilgjengeleg</item>
+        <item>Av</item>
+        <item>På</item>
+    </array>
+    <array name="tile_states_screenrecord">
+        <item>Utilgjengeleg</item>
+        <item>Av</item>
+        <item>På</item>
+    </array>
+    <array name="tile_states_wallet">
+        <item>Utilgjengeleg</item>
+        <item>Av</item>
+        <item>På</item>
+    </array>
+    <array name="tile_states_wifi">
+        <item>Utilgjengeleg</item>
+        <item>Av</item>
+        <item>På</item>
+    </array>
+    <array name="tile_states_work">
+        <item>Utilgjengeleg</item>
+        <item>Av</item>
+        <item>På</item>
+    </array>
+</resources>

@@ -1,0 +1,41 @@
+package androidx.window.embedding;
+
+import androidx.compose.animation.TransitionData$$ExternalSyntheticOutline0;
+import androidx.window.extensions.embedding.ActivityStack;
+import java.util.List;
+import kotlin.jvm.internal.Intrinsics;
+
+/* JADX INFO: compiled from: go/retraceme d216cbf7bd6da5fadd8345fbe3fba450be7b2c711b8b8030e4fc78aee7e619ab */
+/* JADX INFO: loaded from: classes.dex */
+public final class ActivityStack {
+    public final List activitiesInProcess;
+    public final boolean isEmpty;
+    public final ActivityStack.Token token;
+
+    public ActivityStack(List list, boolean z, ActivityStack.Token token) {
+        this.activitiesInProcess = list;
+        this.isEmpty = z;
+        this.token = token;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof ActivityStack)) {
+            return false;
+        }
+        ActivityStack activityStack = (ActivityStack) obj;
+        return Intrinsics.areEqual(this.activitiesInProcess, activityStack.activitiesInProcess) && this.isEmpty == activityStack.isEmpty && Intrinsics.areEqual(this.token, activityStack.token);
+    }
+
+    public final int hashCode() {
+        int iM = TransitionData$$ExternalSyntheticOutline0.m(this.activitiesInProcess.hashCode() * 31, 31, this.isEmpty);
+        ActivityStack.Token token = this.token;
+        return iM + (token != null ? token.hashCode() : 0);
+    }
+
+    public final String toString() {
+        return "ActivityStack{activitiesInProcess=" + this.activitiesInProcess + ", isEmpty=" + this.isEmpty + ", token=" + this.token + '}';
+    }
+}

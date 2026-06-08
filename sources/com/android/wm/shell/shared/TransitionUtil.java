@@ -1,0 +1,218 @@
+package com.android.wm.shell.shared;
+
+import android.app.ActivityManager;
+import android.app.WindowConfiguration;
+import android.graphics.Point;
+import android.graphics.Rect;
+import android.util.ArrayMap;
+import android.util.SparseBooleanArray;
+import android.view.RemoteAnimationTarget;
+import android.view.SurfaceControl;
+import android.window.TransitionInfo;
+import com.android.systemui.animation.DefaultTransitionHelper$$ExternalSyntheticOutline0;
+import java.util.function.Predicate;
+import lineageos.hardware.LineageHardwareManager;
+
+/* JADX INFO: compiled from: go/retraceme d216cbf7bd6da5fadd8345fbe3fba450be7b2c711b8b8030e4fc78aee7e619ab */
+/* JADX INFO: loaded from: classes2.dex */
+public abstract class TransitionUtil {
+
+    /* JADX INFO: compiled from: go/retraceme d216cbf7bd6da5fadd8345fbe3fba450be7b2c711b8b8030e4fc78aee7e619ab */
+    public final class LeafTaskFilter implements Predicate {
+        public final SparseBooleanArray mChildTaskTargets = new SparseBooleanArray();
+
+        @Override // java.util.function.Predicate
+        public final boolean test(TransitionInfo.Change change) {
+            ActivityManager.RunningTaskInfo taskInfo = change.getTaskInfo();
+            if (taskInfo == null) {
+                return false;
+            }
+            boolean z = this.mChildTaskTargets.get(taskInfo.taskId);
+            if (taskInfo.hasParentTask()) {
+                this.mChildTaskTargets.put(taskInfo.parentTaskId, true);
+            }
+            return !z;
+        }
+    }
+
+    public static boolean hasDisplayChange(TransitionInfo transitionInfo) {
+        for (int iM = DefaultTransitionHelper$$ExternalSyntheticOutline0.m(transitionInfo, 1); iM >= 0; iM--) {
+            TransitionInfo.Change change = (TransitionInfo.Change) transitionInfo.getChanges().get(iM);
+            if (change.getMode() == 6 && change.hasFlags(32)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public static boolean isClosingMode(int i) {
+        return i == 2 || i == 4;
+    }
+
+    public static boolean isClosingType(int i) {
+        return i == 2 || i == 4;
+    }
+
+    public static boolean isDividerBar(TransitionInfo.Change change) {
+        return isNonApp(change) && change.hasFlags(16777216);
+    }
+
+    public static boolean isNonApp(TransitionInfo.Change change) {
+        return (change.getTaskInfo() != null || change.hasFlags(2) || change.hasFlags(512)) ? false : true;
+    }
+
+    public static boolean isOpeningMode(int i) {
+        return i == 1 || i == 3;
+    }
+
+    public static boolean isOpeningType(int i) {
+        return i == 1 || i == 3 || i == 7 || i == 13;
+    }
+
+    public static boolean isOrderOnly(TransitionInfo.Change change) {
+        if (change.getMode() == 6 && (change.getFlags() & 1048576) != 0 && change.getStartAbsBounds().equals(change.getEndAbsBounds())) {
+            return (change.getLastParent() == null || change.getLastParent().equals(change.getParent())) && change.getStartRotation() == change.getEndRotation();
+        }
+        return false;
+    }
+
+    public static boolean isWallpaper(TransitionInfo.Change change) {
+        return change.getTaskInfo() == null && change.hasFlags(2) && !change.hasFlags(512);
+    }
+
+    public static int newModeToLegacyMode(int i) {
+        if (i == 1) {
+            return 0;
+        }
+        if (i != 2) {
+            if (i == 3) {
+                return 0;
+            }
+            if (i != 4) {
+                return 2;
+            }
+        }
+        return 1;
+    }
+
+    public static RemoteAnimationTarget newSyntheticTarget(ActivityManager.RunningTaskInfo runningTaskInfo, SurfaceControl surfaceControl, int i) {
+        WindowConfiguration windowConfiguration;
+        int i2;
+        boolean z = true;
+        if (runningTaskInfo != null) {
+            i2 = runningTaskInfo.taskId;
+            z = true ^ runningTaskInfo.isRunning;
+            windowConfiguration = runningTaskInfo.configuration.windowConfiguration;
+        } else {
+            windowConfiguration = new WindowConfiguration();
+            i2 = -1;
+        }
+        boolean z2 = z;
+        WindowConfiguration windowConfiguration2 = windowConfiguration;
+        Rect bounds = windowConfiguration2.getBounds();
+        return new RemoteAnimationTarget(i2, newModeToLegacyMode(i), surfaceControl, true, (Rect) null, new Rect(0, 0, 0, 0), 0, (Point) null, bounds, bounds, windowConfiguration2, z2, (SurfaceControl) null, bounds, runningTaskInfo, false, -1);
+    }
+
+    public static RemoteAnimationTarget newTarget(TransitionInfo.Change change, int i, boolean z, TransitionInfo transitionInfo, SurfaceControl.Transaction transaction, ArrayMap arrayMap) {
+        SurfaceControl leash;
+        if (change.getParent() == null || (change.getFlags() & 2) == 0) {
+            int iRootIndexFor = rootIndexFor(change, transitionInfo);
+            SurfaceControl surfaceControlBuild = new SurfaceControl.Builder().setName(change.getLeash().toString() + "_transition-leash").setContainerLayer().setHidden(false).setParent(transitionInfo.getRoot(iRootIndexFor).getLeash()).build();
+            int iM = DefaultTransitionHelper$$ExternalSyntheticOutline0.m(transitionInfo, i);
+            boolean zIsOpeningType = isOpeningType(transitionInfo.getType());
+            int size = transitionInfo.getChanges().size();
+            int mode = change.getMode();
+            transaction.reparent(surfaceControlBuild, transitionInfo.getRoot(rootIndexFor(change, transitionInfo)).getLeash());
+            Rect endAbsBounds = mode == 1 ? change.getEndAbsBounds() : change.getStartAbsBounds();
+            transaction.setPosition(surfaceControlBuild, endAbsBounds.left - transitionInfo.getRoot(r11).getOffset().x, endAbsBounds.top - transitionInfo.getRoot(r11).getOffset().y);
+            if (isDividerBar(change)) {
+                if (isOpeningType(mode)) {
+                    transaction.setAlpha(surfaceControlBuild, 0.0f);
+                }
+                transaction.setPosition(surfaceControlBuild, 0.0f, 0.0f);
+                transaction.setLayer(surfaceControlBuild, Integer.MAX_VALUE);
+            } else if ((change.getFlags() & 2) != 0) {
+                if (mode == 1 || mode == 3) {
+                    transaction.setLayer(surfaceControlBuild, (transitionInfo.getChanges().size() + (-size)) - iM);
+                } else {
+                    transaction.setLayer(surfaceControlBuild, (-size) - iM);
+                }
+            } else if (isOpeningType(mode)) {
+                if (zIsOpeningType) {
+                    transaction.setLayer(surfaceControlBuild, (transitionInfo.getChanges().size() + size) - iM);
+                    if ((change.getFlags() & 8) == 0) {
+                        transaction.setAlpha(surfaceControlBuild, 0.0f);
+                    }
+                } else {
+                    transaction.setLayer(surfaceControlBuild, size - iM);
+                }
+            } else if (isClosingType(mode) && zIsOpeningType) {
+                transaction.setLayer(surfaceControlBuild, size - iM);
+            } else {
+                transaction.setLayer(surfaceControlBuild, (transitionInfo.getChanges().size() + size) - iM);
+            }
+            transaction.reparent(change.getLeash(), surfaceControlBuild);
+            transaction.setAlpha(change.getLeash(), 1.0f);
+            if (!isDividerBar(change)) {
+                transaction.setPosition(change.getLeash(), 0.0f, 0.0f);
+            }
+            transaction.setLayer(change.getLeash(), 0);
+            transaction.show(change.getLeash());
+            leash = surfaceControlBuild;
+        } else {
+            leash = change.getLeash();
+        }
+        if (arrayMap != null) {
+            arrayMap.put(change.getLeash(), leash);
+        }
+        return newTarget(change, i, leash, z);
+    }
+
+    public static int rootIndexFor(TransitionInfo.Change change, TransitionInfo transitionInfo) {
+        int iFindRootIndex = transitionInfo.findRootIndex(change.getEndDisplayId());
+        if (iFindRootIndex >= 0) {
+            return iFindRootIndex;
+        }
+        int iFindRootIndex2 = transitionInfo.findRootIndex(change.getStartDisplayId());
+        if (iFindRootIndex2 >= 0) {
+            return iFindRootIndex2;
+        }
+        return 0;
+    }
+
+    public static RemoteAnimationTarget newTarget(TransitionInfo.Change change, int i, SurfaceControl surfaceControl, boolean z) {
+        TransitionInfo.Change change2;
+        boolean z2;
+        int i2;
+        WindowConfiguration windowConfiguration;
+        if (isDividerBar(change)) {
+            return new RemoteAnimationTarget(-1, newModeToLegacyMode(change.getMode()), surfaceControl, false, (Rect) null, (Rect) null, Integer.MAX_VALUE, new Point(0, 0), change.getStartAbsBounds(), change.getStartAbsBounds(), new WindowConfiguration(), true, (SurfaceControl) null, (Rect) null, (ActivityManager.RunningTaskInfo) null, false, 2034);
+        }
+        if (isNonApp(change)) {
+            change2 = change;
+            if (change2.hasFlags(33554432)) {
+                return new RemoteAnimationTarget(-1, newModeToLegacyMode(change2.getMode()), surfaceControl, false, (Rect) null, (Rect) null, Integer.MAX_VALUE, new Point(0, 0), change2.getStartAbsBounds(), change2.getStartAbsBounds(), new WindowConfiguration(), true, (SurfaceControl) null, (Rect) null, (ActivityManager.RunningTaskInfo) null, false, 3000);
+            }
+        } else {
+            change2 = change;
+        }
+        ActivityManager.RunningTaskInfo taskInfo = change2.getTaskInfo();
+        if (taskInfo != null) {
+            int i3 = taskInfo.taskId;
+            z2 = !taskInfo.isRunning;
+            windowConfiguration = taskInfo.configuration.windowConfiguration;
+            i2 = i3;
+        } else {
+            z2 = true;
+            i2 = -1;
+            windowConfiguration = new WindowConfiguration();
+        }
+        Rect rect = new Rect(change2.getEndAbsBounds());
+        rect.offsetTo(change2.getEndRelOffset().x, change2.getEndRelOffset().y);
+        RemoteAnimationTarget remoteAnimationTarget = new RemoteAnimationTarget(i2, newModeToLegacyMode(change2.getMode()), surfaceControl, z || (change2.getFlags() & 4) != 0, (Rect) null, new Rect(0, 0, 0, 0), i, (Point) null, rect, new Rect(change2.getEndAbsBounds()), windowConfiguration, z2, (SurfaceControl) null, new Rect(change2.getStartAbsBounds()), taskInfo, change2.isAllowEnterPip(), -1);
+        remoteAnimationTarget.setWillShowImeOnTarget((change2.getFlags() & LineageHardwareManager.FEATURE_TOUCH_HOVERING) != 0);
+        remoteAnimationTarget.setRotationChange(change2.getEndRotation() - change2.getStartRotation());
+        remoteAnimationTarget.backgroundColor = change2.getBackgroundColor();
+        return remoteAnimationTarget;
+    }
+}

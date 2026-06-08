@@ -1,0 +1,37 @@
+package com.android.systemui.communal.shared.model;
+
+import kotlin.enums.EnumEntriesKt;
+
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* JADX INFO: compiled from: go/retraceme d216cbf7bd6da5fadd8345fbe3fba450be7b2c711b8b8030e4fc78aee7e619ab */
+/* JADX INFO: loaded from: classes.dex */
+public final class WhenToStartHub {
+    public static final /* synthetic */ WhenToStartHub[] $VALUES;
+    public static final WhenToStartHub NEVER;
+    public static final WhenToStartHub WHILE_CHARGING;
+    public static final WhenToStartHub WHILE_CHARGING_AND_POSTURED;
+    public static final WhenToStartHub WHILE_DOCKED;
+
+    static {
+        WhenToStartHub whenToStartHub = new WhenToStartHub("NEVER", 0);
+        NEVER = whenToStartHub;
+        WhenToStartHub whenToStartHub2 = new WhenToStartHub("WHILE_CHARGING", 1);
+        WHILE_CHARGING = whenToStartHub2;
+        WhenToStartHub whenToStartHub3 = new WhenToStartHub("WHILE_CHARGING_AND_POSTURED", 2);
+        WHILE_CHARGING_AND_POSTURED = whenToStartHub3;
+        WhenToStartHub whenToStartHub4 = new WhenToStartHub("WHILE_DOCKED", 3);
+        WHILE_DOCKED = whenToStartHub4;
+        WhenToStartHub[] whenToStartHubArr = {whenToStartHub, whenToStartHub2, whenToStartHub3, whenToStartHub4};
+        $VALUES = whenToStartHubArr;
+        EnumEntriesKt.enumEntries(whenToStartHubArr);
+    }
+
+    public static WhenToStartHub valueOf(String str) {
+        return (WhenToStartHub) Enum.valueOf(WhenToStartHub.class, str);
+    }
+
+    public static WhenToStartHub[] values() {
+        return (WhenToStartHub[]) $VALUES.clone();
+    }
+}

@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <array name="battery_options">
+        <item>Amosar siempre el porcentaxe</item>
+        <item>Amosar el porcentaxe al cargar (por defeutu)</item>
+        <item>Nun amosar esti iconu</item>
+    </array>
+    <array name="nav_bar_buttons">
+        <item>Cartafueyu</item>
+        <item>Códigu de tecles</item>
+        <item>Confirmar el voltéu, conmutador de teclaos</item>
+        <item>Nada</item>
+    </array>
+    <array name="nav_bar_layouts">
+        <item>Normal</item>
+        <item>Compauta</item>
+        <item>A la esquierda</item>
+        <item>A la derecha</item>
+    </array>
+    <array name="tile_states_airplane">
+        <item>Nun ta disponible</item>
+        <item>Non</item>
+        <item>Sí</item>
+    </array>
+    <array name="tile_states_alarm">
+        <item>Nun ta disponible</item>
+        <item>Non</item>
+        <item>Sí</item>
+    </array>
+    <array name="tile_states_battery">
+        <item>Nun ta disponible</item>
+        <item>Non</item>
+        <item>Sí</item>
+    </array>
+    <array name="tile_states_bt">
+        <item>Nun ta disponible</item>
+        <item>Non</item>
+        <item>Sí</item>
+    </array>
+    <array name="tile_states_cameratoggle">
+        <item>Nun ta disponible</item>
+        <item>Non</item>
+        <item>Sí</item>
+    </array>
+    <array name="tile_states_cast">
+        <item>Nun ta disponible</item>
+        <item>Non</item>
+        <item>Sí</item>
+    </array>
+    <array name="tile_states_cell">
+        <item>Nun ta disponible</item>
+        <item>Non</item>
+        <item>Sí</item>
+    </array>
+    <array name="tile_states_color_correction">
+        <item>Nun ta disponible</item>
+        <item>Non</item>
+        <item>Sí</item>
+    </array>
+    <array name="tile_states_controls">
+        <item>Nun ta disponible</item>
+        <item>Non</item>
+        <item>Sí</item>
+    </array>
+    <array name="tile_states_dark">
+        <item>Nun ta disponible</item>
+        <item>Non</item>
+        <item>Sí</item>
+    </array>
+    <array name="tile_states_desktopeffects">
+        <item>Nun ta disponible</item>
+        <item>Non</item>
+        <item>Sí</item>
+    </array>
+    <array name="tile_states_dnd">
+        <item>Nun ta disponible</item>
+        <item>Non</item>
+        <item>Sí</item>
+    </array>
+    <array name="tile_states_dream">
+        <item>Nun ta disponible</item>
+        <item>Non</item>
+        <item>Sí</item>
+    </array>
+    <array name="tile_states_flashlight">
+        <item>Nun ta disponible</item>
+        <item>Non</item>
+        <item>Sí</item>
+    </array>
+    <array name="tile_states_font_scaling">
+        <item>Nun ta disponible</item>
+        <item>Non</item>
+        <item>Sí</item>
+    </array>
+    <array name="tile_states_hearing_devices">
+        <item>Nun ta disponible</item>
+        <item>Non</item>
+        <item>Sí</item>
+    </array>
+    <array name="tile_states_hotspot">
+        <item>Nun ta disponible</item>
+        <item>Non</item>
+        <item>Sí</item>
+    </array>
+    <array name="tile_states_internet">
+        <item>Nun ta disponible</item>
+        <item>Non</item>
+        <item>Sí</item>
+    </array>
+    <array name="tile_states_inversion">
+        <item>Nun ta disponible</item>
+        <item>Non</item>
+        <item>Sí</item>
+    </array>
+    <array name="tile_states_location">
+        <item>Nun ta disponible</item>
+        <item>Non</item>
+        <item>Sí</item>
+    </array>
+    <array name="tile_states_mictoggle">
+        <item>Nun ta disponible</item>
+        <item>Non</item>
+        <item>Sí</item>
+    </array>
+    <array name="tile_states_modes_dnd">
+        <item>Nun ta disponible</item>
+        <item>Non</item>
+        <item>Sí</item>
+    </array>
+    <array name="tile_states_night">
+        <item>Nun ta disponible</item>
+        <item>Non</item>
+        <item>Sí</item>
+    </array>
+    <array name="tile_states_notes">
+        <item>Nun ta disponible</item>
+        <item>Non</item>
+        <item>Sí</item>
+    </array>
+    <array name="tile_states_onehanded">
+        <item>Nun ta disponible</item>
+        <item>Non</item>
+        <item>Sí</item>
+    </array>
+    <array name="tile_states_qr_code_scanner">
+        <item>Nun ta disponible</item>
+        <item>Non</item>
+        <item>Sí</item>
+    </array>
+    <array name="tile_states_record_issue">
+        <item>Nun ta disponible</item>
+        <item>Non</item>
+        <item>Sí</item>
+    </array>
+    <array name="tile_states_reduce_brightness">
+        <item>Nun ta disponible</item>
+        <item>Non</item>
+        <item>Sí</item>
+    </array>
+    <array name="tile_states_reverse">
+        <item>Nun ta disponible</item>
+        <item>Non</item>
+        <item>Sí</item>
+    </array>
+    <array name="tile_states_rotation">
+        <item>Nun ta disponible</item>
+        <item>Non</item>
+        <item>Sí</item>
+    </array>
+    <array name="tile_states_saver">
+        <item>Nun ta disponible</item>
+        <item>Non</item>
+        <item>Sí</item>
+    </array>
+    <array name="tile_states_screenrecord">
+        <item>Nun ta disponible</item>
+        <item>Non</item>
+        <item>Sí</item>
+    </array>
+    <array name="tile_states_wallet">
+        <item>Nun ta disponible</item>
+        <item>Non</item>
+        <item>Sí</item>
+    </array>
+    <array name="tile_states_wifi">
+        <item>Nun ta disponible</item>
+        <item>Non</item>
+        <item>Sí</item>
+    </array>
+    <array name="tile_states_work">
+        <item>Nun ta disponible</item>
+        <item>Non</item>
+        <item>Sí</item>
+    </array>
+</resources>

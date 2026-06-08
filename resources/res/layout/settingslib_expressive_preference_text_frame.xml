@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:filterTouchesWhenObscured="false"
+    style="?attr/expressivePreferenceTextFrameStyle">
+    <TextView
+        android:id="@android:id/title"
+        style="?attr/expressivePreferenceTextFrameTitleStyle"/>
+    <TextView
+        android:id="@android:id/summary"
+        style="?attr/expressivePreferenceTextFrameSummaryStyle"/>
+</RelativeLayout>

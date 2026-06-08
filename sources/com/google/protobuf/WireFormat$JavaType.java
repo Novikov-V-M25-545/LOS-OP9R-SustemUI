@@ -1,0 +1,21 @@
+package com.google.protobuf;
+
+/* JADX INFO: compiled from: go/retraceme d216cbf7bd6da5fadd8345fbe3fba450be7b2c711b8b8030e4fc78aee7e619ab */
+/* JADX INFO: loaded from: classes2.dex */
+public enum WireFormat$JavaType {
+    INT(0),
+    LONG(0L),
+    FLOAT(Float.valueOf(0.0f)),
+    DOUBLE(Double.valueOf(0.0d)),
+    BOOLEAN(Boolean.FALSE),
+    STRING(""),
+    BYTE_STRING(ByteString.EMPTY),
+    ENUM(null),
+    MESSAGE(null);
+
+    private final Object defaultDefault;
+
+    WireFormat$JavaType(Object obj) {
+        this.defaultDefault = obj;
+    }
+}

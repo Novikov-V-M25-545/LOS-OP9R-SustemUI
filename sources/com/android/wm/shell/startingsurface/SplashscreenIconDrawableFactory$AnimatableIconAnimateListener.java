@@ -1,0 +1,107 @@
+package com.android.wm.shell.startingsurface;
+
+import android.animation.AnimatorListenerAdapter;
+import android.graphics.Canvas;
+import android.graphics.drawable.Animatable;
+import android.graphics.drawable.AnimatedVectorDrawable;
+import android.graphics.drawable.AnimationDrawable;
+import android.graphics.drawable.Drawable;
+import android.util.Log;
+import android.window.SplashScreenView;
+import java.util.function.LongConsumer;
+
+/* JADX INFO: compiled from: go/retraceme d216cbf7bd6da5fadd8345fbe3fba450be7b2c711b8b8030e4fc78aee7e619ab */
+/* JADX INFO: loaded from: classes2.dex */
+public final class SplashscreenIconDrawableFactory$AnimatableIconAnimateListener extends SplashscreenIconDrawableFactory$AdaptiveForegroundDrawable implements SplashScreenView.IconAnimateListener {
+    public Animatable mAnimatableIcon;
+    public boolean mAnimationTriggered;
+    public AnimatorListenerAdapter mJankMonitoringListener;
+    public boolean mRunning;
+    public LongConsumer mStartListener;
+
+    /* JADX INFO: renamed from: com.android.wm.shell.startingsurface.SplashscreenIconDrawableFactory$AnimatableIconAnimateListener$1, reason: invalid class name */
+    /* JADX INFO: compiled from: go/retraceme d216cbf7bd6da5fadd8345fbe3fba450be7b2c711b8b8030e4fc78aee7e619ab */
+    public final class AnonymousClass1 implements Drawable.Callback {
+        public /* synthetic */ SplashscreenIconDrawableFactory$AnimatableIconAnimateListener this$0;
+
+        @Override // android.graphics.drawable.Drawable.Callback
+        public final void invalidateDrawable(Drawable drawable) {
+            this.this$0.invalidateSelf();
+        }
+
+        @Override // android.graphics.drawable.Drawable.Callback
+        public final void scheduleDrawable(Drawable drawable, Runnable runnable, long j) {
+            this.this$0.scheduleSelf(runnable, j);
+        }
+
+        @Override // android.graphics.drawable.Drawable.Callback
+        public final void unscheduleDrawable(Drawable drawable, Runnable runnable) {
+            this.this$0.unscheduleSelf(runnable);
+        }
+    }
+
+    @Override // com.android.wm.shell.startingsurface.SplashscreenIconDrawableFactory$AdaptiveForegroundDrawable, com.android.wm.shell.startingsurface.SplashscreenIconDrawableFactory$MaskBackgroundDrawable, android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        if (!this.mAnimationTriggered) {
+            if (!this.mRunning) {
+                AnimatorListenerAdapter animatorListenerAdapter = this.mJankMonitoringListener;
+                if (animatorListenerAdapter != null) {
+                    animatorListenerAdapter.onAnimationStart(null);
+                }
+                long totalDuration = 0;
+                try {
+                    this.mAnimatableIcon.start();
+                    Animatable animatable = this.mAnimatableIcon;
+                    if (!(animatable instanceof AnimatedVectorDrawable) || ((AnimatedVectorDrawable) animatable).getTotalDuration() <= 0) {
+                        Animatable animatable2 = this.mAnimatableIcon;
+                        if ((animatable2 instanceof AnimationDrawable) && ((AnimationDrawable) animatable2).getTotalDuration() > 0) {
+                            totalDuration = ((AnimationDrawable) this.mAnimatableIcon).getTotalDuration();
+                        }
+                    } else {
+                        totalDuration = ((AnimatedVectorDrawable) this.mAnimatableIcon).getTotalDuration();
+                    }
+                    this.mRunning = true;
+                    LongConsumer longConsumer = this.mStartListener;
+                    if (longConsumer != null) {
+                        longConsumer.accept(totalDuration);
+                    }
+                } catch (Exception e) {
+                    Log.e("ShellStartingWindow", "Error while running the splash screen animated icon", e);
+                    this.mRunning = false;
+                    AnimatorListenerAdapter animatorListenerAdapter2 = this.mJankMonitoringListener;
+                    if (animatorListenerAdapter2 != null) {
+                        animatorListenerAdapter2.onAnimationCancel(null);
+                    }
+                    LongConsumer longConsumer2 = this.mStartListener;
+                    if (longConsumer2 != null) {
+                        longConsumer2.accept(0L);
+                    }
+                }
+            }
+            this.mAnimationTriggered = true;
+        }
+        super.draw(canvas);
+    }
+
+    public final void prepareAnimate(LongConsumer longConsumer) {
+        stopAnimation();
+        this.mStartListener = longConsumer;
+    }
+
+    public final void setAnimationJankMonitoring(AnimatorListenerAdapter animatorListenerAdapter) {
+        this.mJankMonitoringListener = animatorListenerAdapter;
+    }
+
+    public final void stopAnimation() {
+        if (this.mRunning) {
+            this.mAnimatableIcon.stop();
+            AnimatorListenerAdapter animatorListenerAdapter = this.mJankMonitoringListener;
+            if (animatorListenerAdapter != null) {
+                animatorListenerAdapter.onAnimationEnd(null);
+            }
+            this.mStartListener = null;
+            this.mRunning = false;
+            this.mJankMonitoringListener = null;
+        }
+    }
+}

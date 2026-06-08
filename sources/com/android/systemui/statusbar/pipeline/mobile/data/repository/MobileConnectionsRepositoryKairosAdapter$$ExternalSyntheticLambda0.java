@@ -1,0 +1,196 @@
+package com.android.systemui.statusbar.pipeline.mobile.data.repository;
+
+import com.android.systemui.kairos.BuildScope;
+import com.android.systemui.kairos.BuildScopeKt$toStateFlow$2;
+import com.android.systemui.kairos.IncrementalKt;
+import com.android.systemui.kairos.State;
+import com.android.systemui.kairos.TransactionScope;
+import com.android.systemui.kairos.internal.BuildScopeImpl;
+import com.android.systemui.kairos.util.PartialNameTag;
+import com.android.systemui.kairos.util.TaggingKt;
+import com.android.systemui.log.table.TableLogBuffer;
+import com.android.systemui.statusbar.pipeline.mobile.data.repository.prod.MobileConnectionRepositoryKairosAdapter;
+import com.android.systemui.statusbar.pipeline.mobile.data.repository.prod.MobileConnectionRepositoryKairosAdapterKt$$ExternalSyntheticLambda0;
+import com.android.systemui.statusbar.pipeline.mobile.data.repository.prod.MobileConnectionRepositoryKairosAdapterKt$MobileConnectionRepositoryKairosAdapter$24;
+import java.lang.invoke.VarHandle;
+import kotlin.jvm.functions.Function1;
+
+/* JADX INFO: compiled from: go/retraceme d216cbf7bd6da5fadd8345fbe3fba450be7b2c711b8b8030e4fc78aee7e619ab */
+/* JADX INFO: loaded from: classes2.dex */
+public final /* synthetic */ class MobileConnectionsRepositoryKairosAdapter$$ExternalSyntheticLambda0 implements Function1 {
+    public final /* synthetic */ int $r8$classId;
+    public /* synthetic */ Object f$0;
+
+    public /* synthetic */ MobileConnectionsRepositoryKairosAdapter$$ExternalSyntheticLambda0(int i) {
+        this.$r8$classId = i;
+    }
+
+    @Override // kotlin.jvm.functions.Function1
+    public final Object invoke(Object obj) {
+        int i = this.$r8$classId;
+        Object obj2 = this.f$0;
+        switch (i) {
+            case 0:
+                Boolean bool = (Boolean) ((TransactionScope) obj).sample(((MobileConnectionsRepositoryKairosAdapter) obj2).kairosRepo.isInEcmMode());
+                bool.getClass();
+                return bool;
+            case 1:
+                return BuildScope.applyLatestSpecForKey$default((BuildScope) obj, IncrementalKt.mapValues(((MobileConnectionsRepositoryKairosAdapter) obj2).kairosRepo.getMobileConnectionsBySubId(), new MobileConnectionsRepositoryKairosAdapter$$ExternalSyntheticLambda1(1)), TaggingKt.nameTag("MobileConnectionsRepositoryKairosAdapter.reposBySubIdK"));
+            default:
+                MobileConnectionRepositoryKairos mobileConnectionRepositoryKairos = (MobileConnectionRepositoryKairos) obj2;
+                int subId = mobileConnectionRepositoryKairos.getSubId();
+                State carrierId = mobileConnectionRepositoryKairos.getCarrierId();
+                MobileConnectionRepositoryKairosAdapterKt$$ExternalSyntheticLambda0 mobileConnectionRepositoryKairosAdapterKt$$ExternalSyntheticLambda0 = new MobileConnectionRepositoryKairosAdapterKt$$ExternalSyntheticLambda0(0);
+                mobileConnectionRepositoryKairosAdapterKt$$ExternalSyntheticLambda0.f$0 = mobileConnectionRepositoryKairos;
+                VarHandle.storeStoreFence();
+                boolean z = TaggingKt.TaggingEnabled;
+                BuildScopeImpl buildScopeImpl = (BuildScopeImpl) ((BuildScope) obj);
+                BuildScopeKt$toStateFlow$2 stateFlow = buildScopeImpl.toStateFlow(carrierId, PartialNameTag.m2300boximpl(mobileConnectionRepositoryKairosAdapterKt$$ExternalSyntheticLambda0));
+                State inflateSignalStrength = mobileConnectionRepositoryKairos.getInflateSignalStrength();
+                MobileConnectionRepositoryKairosAdapterKt$$ExternalSyntheticLambda0 mobileConnectionRepositoryKairosAdapterKt$$ExternalSyntheticLambda02 = new MobileConnectionRepositoryKairosAdapterKt$$ExternalSyntheticLambda0(2);
+                mobileConnectionRepositoryKairosAdapterKt$$ExternalSyntheticLambda02.f$0 = mobileConnectionRepositoryKairos;
+                VarHandle.storeStoreFence();
+                BuildScopeKt$toStateFlow$2 stateFlow2 = buildScopeImpl.toStateFlow(inflateSignalStrength, PartialNameTag.m2300boximpl(mobileConnectionRepositoryKairosAdapterKt$$ExternalSyntheticLambda02));
+                State allowNetworkSliceIndicator = mobileConnectionRepositoryKairos.getAllowNetworkSliceIndicator();
+                MobileConnectionRepositoryKairosAdapterKt$$ExternalSyntheticLambda0 mobileConnectionRepositoryKairosAdapterKt$$ExternalSyntheticLambda03 = new MobileConnectionRepositoryKairosAdapterKt$$ExternalSyntheticLambda0(6);
+                mobileConnectionRepositoryKairosAdapterKt$$ExternalSyntheticLambda03.f$0 = mobileConnectionRepositoryKairos;
+                VarHandle.storeStoreFence();
+                BuildScopeKt$toStateFlow$2 stateFlow3 = buildScopeImpl.toStateFlow(allowNetworkSliceIndicator, PartialNameTag.m2300boximpl(mobileConnectionRepositoryKairosAdapterKt$$ExternalSyntheticLambda03));
+                TableLogBuffer tableLogBuffer = mobileConnectionRepositoryKairos.getTableLogBuffer();
+                State stateIsEmergencyOnly = mobileConnectionRepositoryKairos.isEmergencyOnly();
+                MobileConnectionRepositoryKairosAdapterKt$$ExternalSyntheticLambda0 mobileConnectionRepositoryKairosAdapterKt$$ExternalSyntheticLambda04 = new MobileConnectionRepositoryKairosAdapterKt$$ExternalSyntheticLambda0(7);
+                mobileConnectionRepositoryKairosAdapterKt$$ExternalSyntheticLambda04.f$0 = mobileConnectionRepositoryKairos;
+                VarHandle.storeStoreFence();
+                BuildScopeKt$toStateFlow$2 stateFlow4 = buildScopeImpl.toStateFlow(stateIsEmergencyOnly, PartialNameTag.m2300boximpl(mobileConnectionRepositoryKairosAdapterKt$$ExternalSyntheticLambda04));
+                State stateIsRoaming = mobileConnectionRepositoryKairos.isRoaming();
+                MobileConnectionRepositoryKairosAdapterKt$$ExternalSyntheticLambda0 mobileConnectionRepositoryKairosAdapterKt$$ExternalSyntheticLambda05 = new MobileConnectionRepositoryKairosAdapterKt$$ExternalSyntheticLambda0(8);
+                mobileConnectionRepositoryKairosAdapterKt$$ExternalSyntheticLambda05.f$0 = mobileConnectionRepositoryKairos;
+                VarHandle.storeStoreFence();
+                BuildScopeKt$toStateFlow$2 stateFlow5 = buildScopeImpl.toStateFlow(stateIsRoaming, PartialNameTag.m2300boximpl(mobileConnectionRepositoryKairosAdapterKt$$ExternalSyntheticLambda05));
+                State operatorAlphaShort = mobileConnectionRepositoryKairos.getOperatorAlphaShort();
+                MobileConnectionRepositoryKairosAdapterKt$$ExternalSyntheticLambda0 mobileConnectionRepositoryKairosAdapterKt$$ExternalSyntheticLambda06 = new MobileConnectionRepositoryKairosAdapterKt$$ExternalSyntheticLambda0(9);
+                mobileConnectionRepositoryKairosAdapterKt$$ExternalSyntheticLambda06.f$0 = mobileConnectionRepositoryKairos;
+                VarHandle.storeStoreFence();
+                BuildScopeKt$toStateFlow$2 stateFlow6 = buildScopeImpl.toStateFlow(operatorAlphaShort, PartialNameTag.m2300boximpl(mobileConnectionRepositoryKairosAdapterKt$$ExternalSyntheticLambda06));
+                State stateIsInService = mobileConnectionRepositoryKairos.isInService();
+                MobileConnectionRepositoryKairosAdapterKt$$ExternalSyntheticLambda0 mobileConnectionRepositoryKairosAdapterKt$$ExternalSyntheticLambda07 = new MobileConnectionRepositoryKairosAdapterKt$$ExternalSyntheticLambda0(10);
+                mobileConnectionRepositoryKairosAdapterKt$$ExternalSyntheticLambda07.f$0 = mobileConnectionRepositoryKairos;
+                VarHandle.storeStoreFence();
+                BuildScopeKt$toStateFlow$2 stateFlow7 = buildScopeImpl.toStateFlow(stateIsInService, PartialNameTag.m2300boximpl(mobileConnectionRepositoryKairosAdapterKt$$ExternalSyntheticLambda07));
+                State stateIsNonTerrestrial = mobileConnectionRepositoryKairos.isNonTerrestrial();
+                MobileConnectionRepositoryKairosAdapterKt$$ExternalSyntheticLambda0 mobileConnectionRepositoryKairosAdapterKt$$ExternalSyntheticLambda08 = new MobileConnectionRepositoryKairosAdapterKt$$ExternalSyntheticLambda0(12);
+                mobileConnectionRepositoryKairosAdapterKt$$ExternalSyntheticLambda08.f$0 = mobileConnectionRepositoryKairos;
+                VarHandle.storeStoreFence();
+                BuildScopeKt$toStateFlow$2 stateFlow8 = buildScopeImpl.toStateFlow(stateIsNonTerrestrial, PartialNameTag.m2300boximpl(mobileConnectionRepositoryKairosAdapterKt$$ExternalSyntheticLambda08));
+                State stateIsGsm = mobileConnectionRepositoryKairos.isGsm();
+                MobileConnectionRepositoryKairosAdapterKt$$ExternalSyntheticLambda0 mobileConnectionRepositoryKairosAdapterKt$$ExternalSyntheticLambda09 = new MobileConnectionRepositoryKairosAdapterKt$$ExternalSyntheticLambda0(13);
+                mobileConnectionRepositoryKairosAdapterKt$$ExternalSyntheticLambda09.f$0 = mobileConnectionRepositoryKairos;
+                VarHandle.storeStoreFence();
+                BuildScopeKt$toStateFlow$2 stateFlow9 = buildScopeImpl.toStateFlow(stateIsGsm, PartialNameTag.m2300boximpl(mobileConnectionRepositoryKairosAdapterKt$$ExternalSyntheticLambda09));
+                State cdmaLevel = mobileConnectionRepositoryKairos.getCdmaLevel();
+                MobileConnectionRepositoryKairosAdapterKt$$ExternalSyntheticLambda0 mobileConnectionRepositoryKairosAdapterKt$$ExternalSyntheticLambda010 = new MobileConnectionRepositoryKairosAdapterKt$$ExternalSyntheticLambda0(14);
+                mobileConnectionRepositoryKairosAdapterKt$$ExternalSyntheticLambda010.f$0 = mobileConnectionRepositoryKairos;
+                VarHandle.storeStoreFence();
+                BuildScopeKt$toStateFlow$2 stateFlow10 = buildScopeImpl.toStateFlow(cdmaLevel, PartialNameTag.m2300boximpl(mobileConnectionRepositoryKairosAdapterKt$$ExternalSyntheticLambda010));
+                State primaryLevel = mobileConnectionRepositoryKairos.getPrimaryLevel();
+                MobileConnectionRepositoryKairosAdapterKt$$ExternalSyntheticLambda0 mobileConnectionRepositoryKairosAdapterKt$$ExternalSyntheticLambda011 = new MobileConnectionRepositoryKairosAdapterKt$$ExternalSyntheticLambda0(11);
+                mobileConnectionRepositoryKairosAdapterKt$$ExternalSyntheticLambda011.f$0 = mobileConnectionRepositoryKairos;
+                VarHandle.storeStoreFence();
+                BuildScopeKt$toStateFlow$2 stateFlow11 = buildScopeImpl.toStateFlow(primaryLevel, PartialNameTag.m2300boximpl(mobileConnectionRepositoryKairosAdapterKt$$ExternalSyntheticLambda011));
+                State satelliteLevel = mobileConnectionRepositoryKairos.getSatelliteLevel();
+                MobileConnectionRepositoryKairosAdapterKt$$ExternalSyntheticLambda0 mobileConnectionRepositoryKairosAdapterKt$$ExternalSyntheticLambda012 = new MobileConnectionRepositoryKairosAdapterKt$$ExternalSyntheticLambda0(15);
+                mobileConnectionRepositoryKairosAdapterKt$$ExternalSyntheticLambda012.f$0 = mobileConnectionRepositoryKairos;
+                VarHandle.storeStoreFence();
+                BuildScopeKt$toStateFlow$2 stateFlow12 = buildScopeImpl.toStateFlow(satelliteLevel, PartialNameTag.m2300boximpl(mobileConnectionRepositoryKairosAdapterKt$$ExternalSyntheticLambda012));
+                State dataConnectionState = mobileConnectionRepositoryKairos.getDataConnectionState();
+                MobileConnectionRepositoryKairosAdapterKt$$ExternalSyntheticLambda0 mobileConnectionRepositoryKairosAdapterKt$$ExternalSyntheticLambda013 = new MobileConnectionRepositoryKairosAdapterKt$$ExternalSyntheticLambda0(16);
+                mobileConnectionRepositoryKairosAdapterKt$$ExternalSyntheticLambda013.f$0 = mobileConnectionRepositoryKairos;
+                VarHandle.storeStoreFence();
+                BuildScopeKt$toStateFlow$2 stateFlow13 = buildScopeImpl.toStateFlow(dataConnectionState, PartialNameTag.m2300boximpl(mobileConnectionRepositoryKairosAdapterKt$$ExternalSyntheticLambda013));
+                State dataActivityDirection = mobileConnectionRepositoryKairos.getDataActivityDirection();
+                MobileConnectionRepositoryKairosAdapterKt$$ExternalSyntheticLambda0 mobileConnectionRepositoryKairosAdapterKt$$ExternalSyntheticLambda014 = new MobileConnectionRepositoryKairosAdapterKt$$ExternalSyntheticLambda0(17);
+                mobileConnectionRepositoryKairosAdapterKt$$ExternalSyntheticLambda014.f$0 = mobileConnectionRepositoryKairos;
+                VarHandle.storeStoreFence();
+                BuildScopeKt$toStateFlow$2 stateFlow14 = buildScopeImpl.toStateFlow(dataActivityDirection, PartialNameTag.m2300boximpl(mobileConnectionRepositoryKairosAdapterKt$$ExternalSyntheticLambda014));
+                State carrierNetworkChangeActive = mobileConnectionRepositoryKairos.getCarrierNetworkChangeActive();
+                MobileConnectionRepositoryKairosAdapterKt$$ExternalSyntheticLambda0 mobileConnectionRepositoryKairosAdapterKt$$ExternalSyntheticLambda015 = new MobileConnectionRepositoryKairosAdapterKt$$ExternalSyntheticLambda0(18);
+                mobileConnectionRepositoryKairosAdapterKt$$ExternalSyntheticLambda015.f$0 = mobileConnectionRepositoryKairos;
+                VarHandle.storeStoreFence();
+                BuildScopeKt$toStateFlow$2 stateFlow15 = buildScopeImpl.toStateFlow(carrierNetworkChangeActive, PartialNameTag.m2300boximpl(mobileConnectionRepositoryKairosAdapterKt$$ExternalSyntheticLambda015));
+                State resolvedNetworkType = mobileConnectionRepositoryKairos.getResolvedNetworkType();
+                MobileConnectionRepositoryKairosAdapterKt$$ExternalSyntheticLambda0 mobileConnectionRepositoryKairosAdapterKt$$ExternalSyntheticLambda016 = new MobileConnectionRepositoryKairosAdapterKt$$ExternalSyntheticLambda0(19);
+                mobileConnectionRepositoryKairosAdapterKt$$ExternalSyntheticLambda016.f$0 = mobileConnectionRepositoryKairos;
+                VarHandle.storeStoreFence();
+                BuildScopeKt$toStateFlow$2 stateFlow16 = buildScopeImpl.toStateFlow(resolvedNetworkType, PartialNameTag.m2300boximpl(mobileConnectionRepositoryKairosAdapterKt$$ExternalSyntheticLambda016));
+                State numberOfLevels = mobileConnectionRepositoryKairos.getNumberOfLevels();
+                MobileConnectionRepositoryKairosAdapterKt$$ExternalSyntheticLambda0 mobileConnectionRepositoryKairosAdapterKt$$ExternalSyntheticLambda017 = new MobileConnectionRepositoryKairosAdapterKt$$ExternalSyntheticLambda0(20);
+                mobileConnectionRepositoryKairosAdapterKt$$ExternalSyntheticLambda017.f$0 = mobileConnectionRepositoryKairos;
+                VarHandle.storeStoreFence();
+                BuildScopeKt$toStateFlow$2 stateFlow17 = buildScopeImpl.toStateFlow(numberOfLevels, PartialNameTag.m2300boximpl(mobileConnectionRepositoryKairosAdapterKt$$ExternalSyntheticLambda017));
+                State dataEnabled = mobileConnectionRepositoryKairos.getDataEnabled();
+                MobileConnectionRepositoryKairosAdapterKt$$ExternalSyntheticLambda0 mobileConnectionRepositoryKairosAdapterKt$$ExternalSyntheticLambda018 = new MobileConnectionRepositoryKairosAdapterKt$$ExternalSyntheticLambda0(21);
+                mobileConnectionRepositoryKairosAdapterKt$$ExternalSyntheticLambda018.f$0 = mobileConnectionRepositoryKairos;
+                VarHandle.storeStoreFence();
+                BuildScopeKt$toStateFlow$2 stateFlow18 = buildScopeImpl.toStateFlow(dataEnabled, PartialNameTag.m2300boximpl(mobileConnectionRepositoryKairosAdapterKt$$ExternalSyntheticLambda018));
+                State cdmaRoaming = mobileConnectionRepositoryKairos.getCdmaRoaming();
+                MobileConnectionRepositoryKairosAdapterKt$$ExternalSyntheticLambda0 mobileConnectionRepositoryKairosAdapterKt$$ExternalSyntheticLambda019 = new MobileConnectionRepositoryKairosAdapterKt$$ExternalSyntheticLambda0(22);
+                mobileConnectionRepositoryKairosAdapterKt$$ExternalSyntheticLambda019.f$0 = mobileConnectionRepositoryKairos;
+                VarHandle.storeStoreFence();
+                BuildScopeKt$toStateFlow$2 stateFlow19 = buildScopeImpl.toStateFlow(cdmaRoaming, PartialNameTag.m2300boximpl(mobileConnectionRepositoryKairosAdapterKt$$ExternalSyntheticLambda019));
+                State networkName = mobileConnectionRepositoryKairos.getNetworkName();
+                MobileConnectionRepositoryKairosAdapterKt$$ExternalSyntheticLambda0 mobileConnectionRepositoryKairosAdapterKt$$ExternalSyntheticLambda020 = new MobileConnectionRepositoryKairosAdapterKt$$ExternalSyntheticLambda0(1);
+                mobileConnectionRepositoryKairosAdapterKt$$ExternalSyntheticLambda020.f$0 = mobileConnectionRepositoryKairos;
+                VarHandle.storeStoreFence();
+                BuildScopeKt$toStateFlow$2 stateFlow20 = buildScopeImpl.toStateFlow(networkName, PartialNameTag.m2300boximpl(mobileConnectionRepositoryKairosAdapterKt$$ExternalSyntheticLambda020));
+                State carrierName = mobileConnectionRepositoryKairos.getCarrierName();
+                MobileConnectionRepositoryKairosAdapterKt$$ExternalSyntheticLambda0 mobileConnectionRepositoryKairosAdapterKt$$ExternalSyntheticLambda021 = new MobileConnectionRepositoryKairosAdapterKt$$ExternalSyntheticLambda0(3);
+                mobileConnectionRepositoryKairosAdapterKt$$ExternalSyntheticLambda021.f$0 = mobileConnectionRepositoryKairos;
+                VarHandle.storeStoreFence();
+                BuildScopeKt$toStateFlow$2 stateFlow21 = buildScopeImpl.toStateFlow(carrierName, PartialNameTag.m2300boximpl(mobileConnectionRepositoryKairosAdapterKt$$ExternalSyntheticLambda021));
+                State stateIsAllowedDuringAirplaneMode = mobileConnectionRepositoryKairos.isAllowedDuringAirplaneMode();
+                MobileConnectionRepositoryKairosAdapterKt$$ExternalSyntheticLambda0 mobileConnectionRepositoryKairosAdapterKt$$ExternalSyntheticLambda022 = new MobileConnectionRepositoryKairosAdapterKt$$ExternalSyntheticLambda0(4);
+                mobileConnectionRepositoryKairosAdapterKt$$ExternalSyntheticLambda022.f$0 = mobileConnectionRepositoryKairos;
+                VarHandle.storeStoreFence();
+                BuildScopeKt$toStateFlow$2 stateFlow22 = buildScopeImpl.toStateFlow(stateIsAllowedDuringAirplaneMode, PartialNameTag.m2300boximpl(mobileConnectionRepositoryKairosAdapterKt$$ExternalSyntheticLambda022));
+                State hasPrioritizedNetworkCapabilities = mobileConnectionRepositoryKairos.getHasPrioritizedNetworkCapabilities();
+                MobileConnectionRepositoryKairosAdapterKt$$ExternalSyntheticLambda0 mobileConnectionRepositoryKairosAdapterKt$$ExternalSyntheticLambda023 = new MobileConnectionRepositoryKairosAdapterKt$$ExternalSyntheticLambda0(5);
+                mobileConnectionRepositoryKairosAdapterKt$$ExternalSyntheticLambda023.f$0 = mobileConnectionRepositoryKairos;
+                VarHandle.storeStoreFence();
+                BuildScopeKt$toStateFlow$2 stateFlow23 = buildScopeImpl.toStateFlow(hasPrioritizedNetworkCapabilities, PartialNameTag.m2300boximpl(mobileConnectionRepositoryKairosAdapterKt$$ExternalSyntheticLambda023));
+                MobileConnectionRepositoryKairosAdapterKt$MobileConnectionRepositoryKairosAdapter$24 mobileConnectionRepositoryKairosAdapterKt$MobileConnectionRepositoryKairosAdapter$24 = new MobileConnectionRepositoryKairosAdapterKt$MobileConnectionRepositoryKairosAdapter$24();
+                mobileConnectionRepositoryKairosAdapterKt$MobileConnectionRepositoryKairosAdapter$24.$this_MobileConnectionRepositoryKairosAdapter = buildScopeImpl;
+                mobileConnectionRepositoryKairosAdapterKt$MobileConnectionRepositoryKairosAdapter$24.$kairosRepo = mobileConnectionRepositoryKairos;
+                VarHandle.storeStoreFence();
+                MobileConnectionRepositoryKairosAdapter mobileConnectionRepositoryKairosAdapter = new MobileConnectionRepositoryKairosAdapter();
+                mobileConnectionRepositoryKairosAdapter.underlyingRepo = mobileConnectionRepositoryKairos;
+                mobileConnectionRepositoryKairosAdapter.subId = subId;
+                mobileConnectionRepositoryKairosAdapter.carrierId = stateFlow;
+                mobileConnectionRepositoryKairosAdapter.inflateSignalStrength = stateFlow2;
+                mobileConnectionRepositoryKairosAdapter.allowNetworkSliceIndicator = stateFlow3;
+                mobileConnectionRepositoryKairosAdapter.tableLogBuffer = tableLogBuffer;
+                mobileConnectionRepositoryKairosAdapter.isEmergencyOnly = stateFlow4;
+                mobileConnectionRepositoryKairosAdapter.isRoaming = stateFlow5;
+                mobileConnectionRepositoryKairosAdapter.operatorAlphaShort = stateFlow6;
+                mobileConnectionRepositoryKairosAdapter.isInService = stateFlow7;
+                mobileConnectionRepositoryKairosAdapter.isNonTerrestrial = stateFlow8;
+                mobileConnectionRepositoryKairosAdapter.isGsm = stateFlow9;
+                mobileConnectionRepositoryKairosAdapter.cdmaLevel = stateFlow10;
+                mobileConnectionRepositoryKairosAdapter.primaryLevel = stateFlow11;
+                mobileConnectionRepositoryKairosAdapter.satelliteLevel = stateFlow12;
+                mobileConnectionRepositoryKairosAdapter.dataConnectionState = stateFlow13;
+                mobileConnectionRepositoryKairosAdapter.dataActivityDirection = stateFlow14;
+                mobileConnectionRepositoryKairosAdapter.carrierNetworkChangeActive = stateFlow15;
+                mobileConnectionRepositoryKairosAdapter.resolvedNetworkType = stateFlow16;
+                mobileConnectionRepositoryKairosAdapter.numberOfLevels = stateFlow17;
+                mobileConnectionRepositoryKairosAdapter.dataEnabled = stateFlow18;
+                mobileConnectionRepositoryKairosAdapter.cdmaRoaming = stateFlow19;
+                mobileConnectionRepositoryKairosAdapter.networkName = stateFlow20;
+                mobileConnectionRepositoryKairosAdapter.carrierName = stateFlow21;
+                mobileConnectionRepositoryKairosAdapter.isAllowedDuringAirplaneMode = stateFlow22;
+                mobileConnectionRepositoryKairosAdapter.hasPrioritizedNetworkCapabilities = stateFlow23;
+                mobileConnectionRepositoryKairosAdapter.isInEcmMode = mobileConnectionRepositoryKairosAdapterKt$MobileConnectionRepositoryKairosAdapter$24;
+                VarHandle.storeStoreFence();
+                return mobileConnectionRepositoryKairosAdapter;
+        }
+    }
+}

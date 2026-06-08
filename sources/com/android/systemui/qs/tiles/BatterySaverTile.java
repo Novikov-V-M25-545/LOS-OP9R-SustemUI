@@ -1,0 +1,124 @@
+package com.android.systemui.qs.tiles;
+
+import android.content.Intent;
+import android.os.Handler;
+import android.os.Looper;
+import android.widget.Switch;
+import com.android.internal.logging.MetricsLogger;
+import com.android.settingslib.fuelgauge.BatterySaverUtils;
+import com.android.systemui.animation.Expandable;
+import com.android.systemui.plugins.ActivityStarter;
+import com.android.systemui.plugins.FalsingManager;
+import com.android.systemui.plugins.qs.QSTile;
+import com.android.systemui.plugins.statusbar.StatusBarStateController;
+import com.android.systemui.qs.QSHostAdapter;
+import com.android.systemui.qs.QsEventLoggerImpl;
+import com.android.systemui.qs.UserSettingObserver;
+import com.android.systemui.qs.logging.QSLogger;
+import com.android.systemui.qs.tileimpl.QSTileImpl;
+import com.android.systemui.statusbar.policy.BatteryController;
+import com.android.systemui.statusbar.policy.BatteryControllerImpl;
+import com.android.systemui.util.settings.SecureSettings;
+import com.android.wm.shell.R;
+import java.lang.ref.WeakReference;
+
+/* JADX INFO: compiled from: go/retraceme d216cbf7bd6da5fadd8345fbe3fba450be7b2c711b8b8030e4fc78aee7e619ab */
+/* JADX INFO: loaded from: classes2.dex */
+public final class BatterySaverTile extends QSTileImpl implements BatteryController.BatteryStateChangeCallback {
+    public final BatteryController mBatteryController;
+    public boolean mPluggedIn;
+    public boolean mPowerSave;
+    protected final UserSettingObserver mSetting;
+
+    public BatterySaverTile(QSHostAdapter qSHostAdapter, QsEventLoggerImpl qsEventLoggerImpl, Looper looper, Handler handler, FalsingManager falsingManager, MetricsLogger metricsLogger, StatusBarStateController statusBarStateController, ActivityStarter activityStarter, QSLogger qSLogger, BatteryController batteryController, SecureSettings secureSettings) {
+        super(qSHostAdapter, qsEventLoggerImpl, looper, handler, falsingManager, metricsLogger, statusBarStateController, activityStarter, qSLogger);
+        this.mBatteryController = batteryController;
+        batteryController.observe(this.mLifecycle, this);
+        this.mSetting = new UserSettingObserver(secureSettings, this.mHandler, qSHostAdapter.getUserContext().getUserId()) { // from class: com.android.systemui.qs.tiles.BatterySaverTile.1
+            @Override // com.android.systemui.qs.UserSettingObserver
+            public final void handleValueChanged(int i) {
+                BatterySaverTile.this.handleRefreshState(null);
+            }
+        };
+    }
+
+    @Override // com.android.systemui.qs.tileimpl.QSTileImpl
+    public final Intent getLongClickIntent() {
+        return new Intent("android.settings.BATTERY_SAVER_SETTINGS");
+    }
+
+    @Override // com.android.systemui.qs.tileimpl.QSTileImpl, com.android.systemui.plugins.qs.QSTile
+    public final int getMetricsCategory() {
+        return 261;
+    }
+
+    @Override // com.android.systemui.qs.tileimpl.QSTileImpl, com.android.systemui.plugins.qs.QSTile
+    public final CharSequence getTileLabel() {
+        return this.mContext.getString(R.string.battery_detail_switch_title);
+    }
+
+    @Override // com.android.systemui.qs.tileimpl.QSTileImpl
+    public final void handleClick(Expandable expandable) {
+        if (((QSTile.BooleanState) this.mState).state == 0) {
+            return;
+        }
+        boolean z = this.mPowerSave;
+        boolean z2 = !z;
+        BatteryControllerImpl batteryControllerImpl = (BatteryControllerImpl) this.mBatteryController;
+        if (!z) {
+            batteryControllerImpl.mPowerSaverStartExpandable.set(new WeakReference(expandable));
+        }
+        BatterySaverUtils.setPowerSaveMode(batteryControllerImpl.mContext, z2, true, 4);
+    }
+
+    @Override // com.android.systemui.qs.tileimpl.QSTileImpl
+    public final void handleDestroy() {
+        super.handleDestroy();
+        this.mSetting.setListening(false);
+    }
+
+    @Override // com.android.systemui.qs.tileimpl.QSTileImpl
+    public final void handleSetListening(boolean z) {
+        super.handleSetListening(z);
+        this.mSetting.setListening(z);
+        if (z) {
+            return;
+        }
+        ((BatteryControllerImpl) this.mBatteryController).mPowerSaverStartExpandable.set(null);
+    }
+
+    @Override // com.android.systemui.qs.tileimpl.QSTileImpl
+    public final void handleUpdateState(QSTile.State state, Object obj) {
+        QSTile.BooleanState booleanState = (QSTile.BooleanState) state;
+        booleanState.state = this.mPluggedIn ? 0 : this.mPowerSave ? 2 : 1;
+        booleanState.icon = QSTileImpl.maybeLoadResourceIcon(this.mPowerSave ? R.drawable.qs_battery_saver_icon_on : R.drawable.qs_battery_saver_icon_off, this.mContext);
+        String string = this.mContext.getString(R.string.battery_detail_switch_title);
+        booleanState.label = string;
+        booleanState.secondaryLabel = "";
+        booleanState.contentDescription = string;
+        booleanState.value = this.mPowerSave;
+        booleanState.expandedAccessibilityClassName = Switch.class.getName();
+    }
+
+    @Override // com.android.systemui.qs.tileimpl.QSTileImpl
+    public final void handleUserSwitch(int i) {
+        this.mSetting.setUserId(i);
+    }
+
+    @Override // com.android.systemui.qs.tileimpl.QSTileImpl
+    public final QSTile.State newTileState() {
+        return new QSTile.BooleanState();
+    }
+
+    @Override // com.android.systemui.statusbar.policy.BatteryController.BatteryStateChangeCallback
+    public final void onBatteryLevelChanged(int i, boolean z, boolean z2) {
+        this.mPluggedIn = z;
+        refreshState(Integer.valueOf(i));
+    }
+
+    @Override // com.android.systemui.qs.tileimpl.QSTileImpl, com.android.systemui.statusbar.policy.BatteryController.BatteryStateChangeCallback
+    public final void onPowerSaveChanged(boolean z) {
+        this.mPowerSave = z;
+        refreshState(null);
+    }
+}

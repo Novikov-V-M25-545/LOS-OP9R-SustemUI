@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <array name="battery_options">
+        <item>Mostre simpri la percentuâl</item>
+        <item>Mostre la percentuâl se in ricjarie (predefinît)</item>
+        <item>No sta mostrâ cheste icone</item>
+    </array>
+    <array name="nav_bar_buttons">
+        <item>Notis</item>
+        <item>Codiç dai tascj</item>
+        <item>Conferme rotazion, comutadôr di tastiere</item>
+        <item>Nissun</item>
+    </array>
+    <array name="nav_bar_layouts">
+        <item>Normâl</item>
+        <item>Compate</item>
+        <item>Inclinât a çampe</item>
+        <item>Inclinât a diestre</item>
+    </array>
+    <array name="tile_states_airplane">
+        <item>No disponibil</item>
+        <item>Off</item>
+        <item>On</item>
+    </array>
+    <array name="tile_states_alarm">
+        <item>No disponibil</item>
+        <item>Off</item>
+        <item>On</item>
+    </array>
+    <array name="tile_states_battery">
+        <item>No disponibil</item>
+        <item>Off</item>
+        <item>On</item>
+    </array>
+    <array name="tile_states_bt">
+        <item>No disponibil</item>
+        <item>Off</item>
+        <item>On</item>
+    </array>
+    <array name="tile_states_cameratoggle">
+        <item>No disponibil</item>
+        <item>Off</item>
+        <item>On</item>
+    </array>
+    <array name="tile_states_cast">
+        <item>No disponibil</item>
+        <item>Off</item>
+        <item>On</item>
+    </array>
+    <array name="tile_states_cell">
+        <item>No disponibil</item>
+        <item>Off</item>
+        <item>On</item>
+    </array>
+    <array name="tile_states_color_correction">
+        <item>No disponibil</item>
+        <item>Off</item>
+        <item>On</item>
+    </array>
+    <array name="tile_states_controls">
+        <item>No disponibil</item>
+        <item>Off</item>
+        <item>On</item>
+    </array>
+    <array name="tile_states_dark">
+        <item>No disponibil</item>
+        <item>Off</item>
+        <item>On</item>
+    </array>
+    <array name="tile_states_default">
+        <item>@string/tile_unavailable</item>
+        <item>@string/switch_bar_off</item>
+        <item>@string/switch_bar_on</item>
+    </array>
+    <array name="tile_states_desktopeffects">
+        <item>No disponibil</item>
+        <item>Off</item>
+        <item>On</item>
+    </array>
+    <array name="tile_states_dnd">
+        <item>No disponibil</item>
+        <item>Off</item>
+        <item>On</item>
+    </array>
+    <array name="tile_states_dream">
+        <item>No disponibil</item>
+        <item>Off</item>
+        <item>On</item>
+    </array>
+    <array name="tile_states_flashlight">
+        <item>No disponibil</item>
+        <item>Off</item>
+        <item>On</item>
+    </array>
+    <array name="tile_states_font_scaling">
+        <item>No disponibil</item>
+        <item>Off</item>
+        <item>On</item>
+    </array>
+    <array name="tile_states_hearing_devices">
+        <item>No disponibil</item>
+        <item>Off</item>
+        <item>On</item>
+    </array>
+    <array name="tile_states_hotspot">
+        <item>No disponibil</item>
+        <item>Off</item>
+        <item>On</item>
+    </array>
+    <array name="tile_states_internet">
+        <item>No disponibil</item>
+        <item>Off</item>
+        <item>On</item>
+    </array>
+    <array name="tile_states_inversion">
+        <item>No disponibil</item>
+        <item>Off</item>
+        <item>On</item>
+    </array>
+    <array name="tile_states_location">
+        <item>No disponibil</item>
+        <item>Off</item>
+        <item>On</item>
+    </array>
+    <array name="tile_states_mictoggle">
+        <item>No disponibil</item>
+        <item>Off</item>
+        <item>On</item>
+    </array>
+    <array name="tile_states_modes_dnd">
+        <item>No disponibil</item>
+        <item>Off</item>
+        <item>On</item>
+    </array>
+    <array name="tile_states_night">
+        <item>No disponibil</item>
+        <item>Off</item>
+        <item>On</item>
+    </array>
+    <array name="tile_states_notes">
+        <item>No disponibil</item>
+        <item>Off</item>
+        <item>On</item>
+    </array>
+    <array name="tile_states_onehanded">
+        <item>No disponibil</item>
+        <item>Off</item>
+        <item>On</item>
+    </array>
+    <array name="tile_states_qr_code_scanner">
+        <item>No disponibil</item>
+        <item>Off</item>
+        <item>On</item>
+    </array>
+    <array name="tile_states_record_issue">
+        <item>No disponibil</item>
+        <item>Off</item>
+        <item>On</item>
+    </array>
+    <array name="tile_states_reduce_brightness">
+        <item>No disponibil</item>
+        <item>Off</item>
+        <item>On</item>
+    </array>
+    <array name="tile_states_reverse">
+        <item>No disponibil</item>
+        <item>Off</item>
+        <item>On</item>
+    </array>
+    <array name="tile_states_rotation">
+        <item>No disponibil</item>
+        <item>Off</item>
+        <item>On</item>
+    </array>
+    <array name="tile_states_saver">
+        <item>No disponibil</item>
+        <item>Off</item>
+        <item>On</item>
+    </array>
+    <array name="tile_states_screenrecord">
+        <item>No disponibil</item>
+        <item>Off</item>
+        <item>On</item>
+    </array>
+    <array name="tile_states_wallet">
+        <item>No disponibil</item>
+        <item>Off</item>
+        <item>On</item>
+    </array>
+    <array name="tile_states_wifi">
+        <item>No disponibil</item>
+        <item>Off</item>
+        <item>On</item>
+    </array>
+    <array name="tile_states_work">
+        <item>No disponibil</item>
+        <item>Off</item>
+        <item>On</item>
+    </array>
+</resources>

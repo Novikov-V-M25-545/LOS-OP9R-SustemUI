@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:gravity="center_vertical"
+    android:background="?android:attr/selectableItemBackground"
+    android:clipToPadding="false"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:baselineAligned="false"
+    android:minHeight="@dimen/settingslib_expressive_space_large3"
+    android:filterTouchesWhenObscured="false"
+    android:paddingStart="?android:attr/listPreferredItemPaddingStart"
+    android:paddingEnd="?android:attr/listPreferredItemPaddingEnd">
+    <include layout="@layout/settingslib_expressive_preference_number_frame"/>
+    <include layout="@layout/settingslib_expressive_preference_icon_frame"/>
+    <include layout="@layout/settingslib_expressive_preference_text_frame"/>
+    <LinearLayout
+        android:gravity="end|center_vertical"
+        android:orientation="vertical"
+        android:id="@android:id/widget_frame"
+        android:layout_width="wrap_content"
+        android:layout_height="match_parent"
+        android:minWidth="@dimen/settingslib_expressive_space_medium4"/>
+</LinearLayout>

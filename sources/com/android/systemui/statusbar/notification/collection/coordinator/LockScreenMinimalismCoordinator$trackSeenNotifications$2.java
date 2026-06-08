@@ -1,0 +1,153 @@
+package com.android.systemui.statusbar.notification.collection.coordinator;
+
+import com.android.app.tracing.coroutines.CoroutineTracingKt;
+import com.android.systemui.shade.domain.interactor.ShadeInteractorImpl;
+import java.lang.invoke.VarHandle;
+import kotlin.ResultKt;
+import kotlin.Unit;
+import kotlin.coroutines.Continuation;
+import kotlin.coroutines.intrinsics.CoroutineSingletons;
+import kotlin.coroutines.jvm.internal.SuspendLambda;
+import kotlin.jvm.functions.Function2;
+import kotlinx.coroutines.CoroutineScope;
+import kotlinx.coroutines.flow.Flow;
+import kotlinx.coroutines.flow.FlowKt;
+
+/* JADX INFO: compiled from: go/retraceme d216cbf7bd6da5fadd8345fbe3fba450be7b2c711b8b8030e4fc78aee7e619ab */
+/* JADX INFO: loaded from: classes2.dex */
+final class LockScreenMinimalismCoordinator$trackSeenNotifications$2 extends SuspendLambda implements Function2 {
+    private /* synthetic */ Object L$0;
+    int label;
+    final /* synthetic */ LockScreenMinimalismCoordinator this$0;
+
+    /* JADX INFO: renamed from: com.android.systemui.statusbar.notification.collection.coordinator.LockScreenMinimalismCoordinator$trackSeenNotifications$2$1, reason: invalid class name */
+    /* JADX INFO: compiled from: go/retraceme d216cbf7bd6da5fadd8345fbe3fba450be7b2c711b8b8030e4fc78aee7e619ab */
+    final class AnonymousClass1 extends SuspendLambda implements Function2 {
+        int label;
+        final /* synthetic */ LockScreenMinimalismCoordinator this$0;
+
+        /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+        public AnonymousClass1(LockScreenMinimalismCoordinator lockScreenMinimalismCoordinator, Continuation continuation) {
+            super(2, continuation);
+            this.this$0 = lockScreenMinimalismCoordinator;
+        }
+
+        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+        public final Continuation create(Object obj, Continuation continuation) {
+            return new AnonymousClass1(this.this$0, continuation);
+        }
+
+        @Override // kotlin.jvm.functions.Function2
+        public final Object invoke(Object obj, Object obj2) {
+            return ((AnonymousClass1) create((CoroutineScope) obj, (Continuation) obj2)).invokeSuspend(Unit.INSTANCE);
+        }
+
+        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+        public final Object invokeSuspend(Object obj) {
+            CoroutineSingletons coroutineSingletons = CoroutineSingletons.COROUTINE_SUSPENDED;
+            int i = this.label;
+            Unit unit = Unit.INSTANCE;
+            if (i == 0) {
+                ResultKt.throwOnFailure(obj);
+                LockScreenMinimalismCoordinator lockScreenMinimalismCoordinator = this.this$0;
+                this.label = 1;
+                Object objCollectLatest = FlowKt.collectLatest(((ShadeInteractorImpl) lockScreenMinimalismCoordinator.shadeInteractor).isShadeFullyExpanded, new LockScreenMinimalismCoordinator$clearUnseenNotificationsWhenShadeIsExpanded$2(lockScreenMinimalismCoordinator, null), this);
+                if (objCollectLatest != coroutineSingletons) {
+                    objCollectLatest = unit;
+                }
+                if (objCollectLatest == coroutineSingletons) {
+                    return coroutineSingletons;
+                }
+            } else {
+                if (i != 1) {
+                    throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
+                }
+                ResultKt.throwOnFailure(obj);
+            }
+            return unit;
+        }
+    }
+
+    /* JADX INFO: renamed from: com.android.systemui.statusbar.notification.collection.coordinator.LockScreenMinimalismCoordinator$trackSeenNotifications$2$2, reason: invalid class name */
+    /* JADX INFO: compiled from: go/retraceme d216cbf7bd6da5fadd8345fbe3fba450be7b2c711b8b8030e4fc78aee7e619ab */
+    final class AnonymousClass2 extends SuspendLambda implements Function2 {
+        int label;
+        final /* synthetic */ LockScreenMinimalismCoordinator this$0;
+
+        /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+        public AnonymousClass2(LockScreenMinimalismCoordinator lockScreenMinimalismCoordinator, Continuation continuation) {
+            super(2, continuation);
+            this.this$0 = lockScreenMinimalismCoordinator;
+        }
+
+        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+        public final Continuation create(Object obj, Continuation continuation) {
+            return new AnonymousClass2(this.this$0, continuation);
+        }
+
+        @Override // kotlin.jvm.functions.Function2
+        public final Object invoke(Object obj, Object obj2) {
+            return ((AnonymousClass2) create((CoroutineScope) obj, (Continuation) obj2)).invokeSuspend(Unit.INSTANCE);
+        }
+
+        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+        public final Object invokeSuspend(Object obj) {
+            CoroutineSingletons coroutineSingletons = CoroutineSingletons.COROUTINE_SUSPENDED;
+            int i = this.label;
+            Unit unit = Unit.INSTANCE;
+            if (i == 0) {
+                ResultKt.throwOnFailure(obj);
+                LockScreenMinimalismCoordinator lockScreenMinimalismCoordinator = this.this$0;
+                this.label = 1;
+                Flow flow = lockScreenMinimalismCoordinator.headsUpInteractor.topHeadsUpRowIfPinned;
+                LockScreenMinimalismCoordinator$markHeadsUpNotificationsAsSeen$$inlined$map$1 lockScreenMinimalismCoordinator$markHeadsUpNotificationsAsSeen$$inlined$map$1 = new LockScreenMinimalismCoordinator$markHeadsUpNotificationsAsSeen$$inlined$map$1();
+                lockScreenMinimalismCoordinator$markHeadsUpNotificationsAsSeen$$inlined$map$1.$this_unsafeTransform$inlined = flow;
+                lockScreenMinimalismCoordinator$markHeadsUpNotificationsAsSeen$$inlined$map$1.this$0 = lockScreenMinimalismCoordinator;
+                VarHandle.storeStoreFence();
+                Object objCollectLatest = FlowKt.collectLatest(lockScreenMinimalismCoordinator$markHeadsUpNotificationsAsSeen$$inlined$map$1, new LockScreenMinimalismCoordinator$markHeadsUpNotificationsAsSeen$3(lockScreenMinimalismCoordinator, null), this);
+                if (objCollectLatest != coroutineSingletons) {
+                    objCollectLatest = unit;
+                }
+                if (objCollectLatest == coroutineSingletons) {
+                    return coroutineSingletons;
+                }
+            } else {
+                if (i != 1) {
+                    throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
+                }
+                ResultKt.throwOnFailure(obj);
+            }
+            return unit;
+        }
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public LockScreenMinimalismCoordinator$trackSeenNotifications$2(LockScreenMinimalismCoordinator lockScreenMinimalismCoordinator, Continuation continuation) {
+        super(2, continuation);
+        this.this$0 = lockScreenMinimalismCoordinator;
+    }
+
+    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    public final Continuation create(Object obj, Continuation continuation) {
+        LockScreenMinimalismCoordinator$trackSeenNotifications$2 lockScreenMinimalismCoordinator$trackSeenNotifications$2 = new LockScreenMinimalismCoordinator$trackSeenNotifications$2(this.this$0, continuation);
+        lockScreenMinimalismCoordinator$trackSeenNotifications$2.L$0 = obj;
+        return lockScreenMinimalismCoordinator$trackSeenNotifications$2;
+    }
+
+    @Override // kotlin.jvm.functions.Function2
+    public final Object invoke(Object obj, Object obj2) {
+        return ((LockScreenMinimalismCoordinator$trackSeenNotifications$2) create((CoroutineScope) obj, (Continuation) obj2)).invokeSuspend(Unit.INSTANCE);
+    }
+
+    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    public final Object invokeSuspend(Object obj) {
+        CoroutineScope coroutineScope = (CoroutineScope) this.L$0;
+        CoroutineSingletons coroutineSingletons = CoroutineSingletons.COROUTINE_SUSPENDED;
+        if (this.label != 0) {
+            throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
+        }
+        ResultKt.throwOnFailure(obj);
+        CoroutineTracingKt.launchTraced$default(coroutineScope, null, null, null, new AnonymousClass1(this.this$0, null), 7);
+        return CoroutineTracingKt.launchTraced$default(coroutineScope, null, null, null, new AnonymousClass2(this.this$0, null), 7);
+    }
+}

@@ -1,0 +1,134 @@
+package com.android.systemui.kairos.internal.store;
+
+import java.util.Collection;
+import java.util.Map;
+import java.util.Set;
+import java.util.function.BiFunction;
+import java.util.function.Function;
+import kotlin.jvm.internal.Intrinsics;
+import kotlin.jvm.internal.markers.KMappedMarker;
+
+/* JADX INFO: compiled from: go/retraceme d216cbf7bd6da5fadd8345fbe3fba450be7b2c711b8b8030e4fc78aee7e619ab */
+/* JADX INFO: loaded from: classes.dex */
+public final class MapHolder implements MapK, Map, KMappedMarker {
+    public Map unwrapped;
+
+    @Override // java.util.Map
+    public final void clear() {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+    }
+
+    @Override // java.util.Map
+    public final Object compute(Object obj, BiFunction biFunction) {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+    }
+
+    @Override // java.util.Map
+    public final Object computeIfAbsent(Object obj, Function function) {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+    }
+
+    @Override // java.util.Map
+    public final Object computeIfPresent(Object obj, BiFunction biFunction) {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+    }
+
+    @Override // java.util.Map
+    public final boolean containsKey(Object obj) {
+        return this.unwrapped.containsKey(obj);
+    }
+
+    @Override // java.util.Map
+    public final boolean containsValue(Object obj) {
+        return this.unwrapped.containsValue(obj);
+    }
+
+    @Override // java.util.Map
+    public final Set entrySet() {
+        return this.unwrapped.entrySet();
+    }
+
+    @Override // java.util.Map
+    public final boolean equals(Object obj) {
+        return (obj instanceof MapHolder) && Intrinsics.areEqual(this.unwrapped, ((MapHolder) obj).unwrapped);
+    }
+
+    @Override // java.util.Map
+    public final Object get(Object obj) {
+        return this.unwrapped.get(obj);
+    }
+
+    @Override // java.util.Map
+    public final int hashCode() {
+        return this.unwrapped.hashCode();
+    }
+
+    @Override // java.util.Map
+    public final boolean isEmpty() {
+        return this.unwrapped.isEmpty();
+    }
+
+    @Override // java.util.Map
+    public final Set keySet() {
+        return this.unwrapped.keySet();
+    }
+
+    @Override // java.util.Map
+    public final Object merge(Object obj, Object obj2, BiFunction biFunction) {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+    }
+
+    @Override // java.util.Map
+    public final Object put(Object obj, Object obj2) {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+    }
+
+    @Override // java.util.Map
+    public final void putAll(Map map) {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+    }
+
+    @Override // java.util.Map
+    public final Object putIfAbsent(Object obj, Object obj2) {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+    }
+
+    @Override // java.util.Map
+    public final Object remove(Object obj) {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+    }
+
+    @Override // java.util.Map
+    public final Object replace(Object obj, Object obj2) {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+    }
+
+    @Override // java.util.Map
+    public final void replaceAll(BiFunction biFunction) {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+    }
+
+    @Override // java.util.Map
+    public final int size() {
+        return this.unwrapped.size();
+    }
+
+    public final String toString() {
+        return "MapHolder(unwrapped=" + this.unwrapped + ")";
+    }
+
+    @Override // java.util.Map
+    public final Collection values() {
+        return this.unwrapped.values();
+    }
+
+    @Override // java.util.Map
+    public final boolean remove(Object obj, Object obj2) {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+    }
+
+    @Override // java.util.Map
+    public final boolean replace(Object obj, Object obj2, Object obj3) {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+    }
+}

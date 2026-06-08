@@ -1,0 +1,25 @@
+package com.android.systemui.biometrics.domain.interactor;
+
+import android.app.admin.DevicePolicyManager;
+import android.content.Context;
+import android.os.UserManager;
+import com.android.internal.widget.LockPatternUtils;
+import com.android.systemui.util.time.SystemClock;
+
+/* JADX INFO: compiled from: go/retraceme d216cbf7bd6da5fadd8345fbe3fba450be7b2c711b8b8030e4fc78aee7e619ab */
+/* JADX INFO: loaded from: classes.dex */
+public final class CredentialInteractorImpl {
+    public final Context applicationContext;
+    public final DevicePolicyManager devicePolicyManager;
+    public final LockPatternUtils lockPatternUtils;
+    public final SystemClock systemClock;
+    public final UserManager userManager;
+
+    public CredentialInteractorImpl(Context context, LockPatternUtils lockPatternUtils, UserManager userManager, DevicePolicyManager devicePolicyManager, SystemClock systemClock) {
+        this.applicationContext = context;
+        this.lockPatternUtils = lockPatternUtils;
+        this.userManager = userManager;
+        this.devicePolicyManager = devicePolicyManager;
+        this.systemClock = systemClock;
+    }
+}

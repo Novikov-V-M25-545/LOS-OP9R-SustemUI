@@ -1,0 +1,48 @@
+package com.android.systemui.keyguard.util;
+
+import android.hardware.biometrics.BiometricSourceType;
+import com.android.keyguard.KeyguardUpdateMonitor;
+
+/* JADX INFO: compiled from: go/retraceme d216cbf7bd6da5fadd8345fbe3fba450be7b2c711b8b8030e4fc78aee7e619ab */
+/* JADX INFO: loaded from: classes.dex */
+public final class IndicationHelper {
+    public final KeyguardUpdateMonitor keyguardUpdateMonitor;
+
+    /* JADX INFO: compiled from: go/retraceme d216cbf7bd6da5fadd8345fbe3fba450be7b2c711b8b8030e4fc78aee7e619ab */
+    public abstract /* synthetic */ class WhenMappings {
+        public static final /* synthetic */ int[] $EnumSwitchMapping$0;
+
+        static {
+            int[] iArr = new int[BiometricSourceType.values().length];
+            try {
+                iArr[BiometricSourceType.FINGERPRINT.ordinal()] = 1;
+            } catch (NoSuchFieldError unused) {
+            }
+            try {
+                iArr[BiometricSourceType.FACE.ordinal()] = 2;
+            } catch (NoSuchFieldError unused2) {
+            }
+            $EnumSwitchMapping$0 = iArr;
+        }
+    }
+
+    public IndicationHelper(KeyguardUpdateMonitor keyguardUpdateMonitor) {
+        this.keyguardUpdateMonitor = keyguardUpdateMonitor;
+    }
+
+    public final boolean shouldSuppressErrorMsg(BiometricSourceType biometricSourceType, int i) {
+        int i2 = WhenMappings.$EnumSwitchMapping$0[biometricSourceType.ordinal()];
+        KeyguardUpdateMonitor keyguardUpdateMonitor = this.keyguardUpdateMonitor;
+        if (i2 != 1) {
+            if (i2 != 2) {
+                return false;
+            }
+            if ((keyguardUpdateMonitor.isUnlockingWithBiometricAllowed(true) || i == 7 || i == 9) && i != 5 && i != 2) {
+                return false;
+            }
+        } else if ((keyguardUpdateMonitor.isUnlockingWithBiometricAllowed(true) || i == 7 || i == 9) && i != 5 && i != 10 && i != 19) {
+            return false;
+        }
+        return true;
+    }
+}

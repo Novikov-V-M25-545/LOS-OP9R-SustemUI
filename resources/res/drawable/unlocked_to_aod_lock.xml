@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt" android:drawable="@drawable/_unlocked_to_aod_lock__0_res_0x7f0804f8">
+    <target
+        android:name="_R_G_L_2_G_D_0_P_0"
+        android:animation="@drawable/_unlocked_to_aod_lock__1_res_0x7f0804f9"/>
+    <target
+        android:name="_R_G_L_2_G_D_0_P_0"
+        android:animation="@drawable/_unlocked_to_aod_lock__2_res_0x7f0804fa"/>
+    <target
+        android:name="_R_G_L_2_G_T_1"
+        android:animation="@drawable/_unlocked_to_aod_lock__3_res_0x7f0804fb"/>
+    <target
+        android:name="_R_G_L_2_G_T_1"
+        android:animation="@drawable/_unlocked_to_aod_lock__4_res_0x7f0804fc"/>
+    <target
+        android:name="_R_G_L_2_G_T_1"
+        android:animation="@drawable/_unlocked_to_aod_lock__5_res_0x7f0804fd"/>
+    <target
+        android:name="_R_G_L_1_G_D_0_P_0"
+        android:animation="@drawable/_unlocked_to_aod_lock__6_res_0x7f0804fe"/>
+    <target
+        android:name="_R_G_L_1_G_D_0_P_0"
+        android:animation="@drawable/_unlocked_to_aod_lock__7_res_0x7f0804ff"/>
+    <target
+        android:name="_R_G_L_0_G_D_0_P_0"
+        android:animation="@drawable/_unlocked_to_aod_lock__8_res_0x7f080500"/>
+    <target
+        android:name="time_group"
+        android:animation="@drawable/_unlocked_to_aod_lock__9_res_0x7f080501"/>
+</animated-vector>

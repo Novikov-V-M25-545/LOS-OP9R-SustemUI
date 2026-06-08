@@ -1,0 +1,43 @@
+package com.android.systemui.statusbar.connectivity;
+
+import androidx.compose.animation.core.KeyframesSpec$KeyframeEntity$$ExternalSyntheticOutline0;
+import androidx.compose.runtime.OpaqueKey$$ExternalSyntheticOutline0;
+import kotlin.jvm.internal.Intrinsics;
+
+/* JADX INFO: compiled from: go/retraceme d216cbf7bd6da5fadd8345fbe3fba450be7b2c711b8b8030e4fc78aee7e619ab */
+/* JADX INFO: loaded from: classes2.dex */
+public final class IconState {
+    public final String contentDescription;
+    public final int icon;
+    public final boolean visible;
+
+    public IconState(int i, String str, boolean z) {
+        this.visible = z;
+        this.icon = i;
+        this.contentDescription = str;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof IconState)) {
+            return false;
+        }
+        IconState iconState = (IconState) obj;
+        return this.visible == iconState.visible && this.icon == iconState.icon && Intrinsics.areEqual(this.contentDescription, iconState.contentDescription);
+    }
+
+    public final int hashCode() {
+        return this.contentDescription.hashCode() + KeyframesSpec$KeyframeEntity$$ExternalSyntheticOutline0.m(this.icon, Boolean.hashCode(this.visible) * 31, 31);
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("[visible=");
+        sb.append(this.visible);
+        sb.append(",icon=");
+        sb.append(this.icon);
+        sb.append(",contentDescription=");
+        return OpaqueKey$$ExternalSyntheticOutline0.m(sb, this.contentDescription, ']');
+    }
+}

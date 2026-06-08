@@ -1,0 +1,46 @@
+package com.android.systemui.notetask;
+
+import kotlin.enums.EnumEntriesKt;
+
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* JADX INFO: compiled from: go/retraceme d216cbf7bd6da5fadd8345fbe3fba450be7b2c711b8b8030e4fc78aee7e619ab */
+/* JADX INFO: loaded from: classes2.dex */
+public final class NoteTaskEntryPoint {
+    public static final /* synthetic */ NoteTaskEntryPoint[] $VALUES;
+    public static final NoteTaskEntryPoint APP_CLIPS;
+    public static final NoteTaskEntryPoint KEYBOARD_SHORTCUT;
+    public static final NoteTaskEntryPoint QS_NOTES_TILE;
+    public static final NoteTaskEntryPoint QUICK_AFFORDANCE;
+    public static final NoteTaskEntryPoint TAIL_BUTTON;
+    public static final NoteTaskEntryPoint WIDGET_PICKER_SHORTCUT;
+    public static final NoteTaskEntryPoint WIDGET_PICKER_SHORTCUT_IN_MULTI_WINDOW_MODE;
+
+    static {
+        NoteTaskEntryPoint noteTaskEntryPoint = new NoteTaskEntryPoint("WIDGET_PICKER_SHORTCUT", 0);
+        WIDGET_PICKER_SHORTCUT = noteTaskEntryPoint;
+        NoteTaskEntryPoint noteTaskEntryPoint2 = new NoteTaskEntryPoint("WIDGET_PICKER_SHORTCUT_IN_MULTI_WINDOW_MODE", 1);
+        WIDGET_PICKER_SHORTCUT_IN_MULTI_WINDOW_MODE = noteTaskEntryPoint2;
+        NoteTaskEntryPoint noteTaskEntryPoint3 = new NoteTaskEntryPoint("QUICK_AFFORDANCE", 2);
+        QUICK_AFFORDANCE = noteTaskEntryPoint3;
+        NoteTaskEntryPoint noteTaskEntryPoint4 = new NoteTaskEntryPoint("TAIL_BUTTON", 3);
+        TAIL_BUTTON = noteTaskEntryPoint4;
+        NoteTaskEntryPoint noteTaskEntryPoint5 = new NoteTaskEntryPoint("APP_CLIPS", 4);
+        APP_CLIPS = noteTaskEntryPoint5;
+        NoteTaskEntryPoint noteTaskEntryPoint6 = new NoteTaskEntryPoint("KEYBOARD_SHORTCUT", 5);
+        KEYBOARD_SHORTCUT = noteTaskEntryPoint6;
+        NoteTaskEntryPoint noteTaskEntryPoint7 = new NoteTaskEntryPoint("QS_NOTES_TILE", 6);
+        QS_NOTES_TILE = noteTaskEntryPoint7;
+        NoteTaskEntryPoint[] noteTaskEntryPointArr = {noteTaskEntryPoint, noteTaskEntryPoint2, noteTaskEntryPoint3, noteTaskEntryPoint4, noteTaskEntryPoint5, noteTaskEntryPoint6, noteTaskEntryPoint7};
+        $VALUES = noteTaskEntryPointArr;
+        EnumEntriesKt.enumEntries(noteTaskEntryPointArr);
+    }
+
+    public static NoteTaskEntryPoint valueOf(String str) {
+        return (NoteTaskEntryPoint) Enum.valueOf(NoteTaskEntryPoint.class, str);
+    }
+
+    public static NoteTaskEntryPoint[] values() {
+        return (NoteTaskEntryPoint[]) $VALUES.clone();
+    }
+}

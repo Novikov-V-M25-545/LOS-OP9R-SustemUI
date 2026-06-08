@@ -1,0 +1,117 @@
+package com.android.systemui.volume.dialog.shared.model;
+
+import android.content.ComponentName;
+import androidx.appcompat.app.AppCompatDelegateImpl$$ExternalSyntheticOutline0;
+import androidx.compose.animation.TransitionData$$ExternalSyntheticOutline0;
+import androidx.compose.animation.core.KeyframesSpec$KeyframeEntity$$ExternalSyntheticOutline0;
+import androidx.viewpager.widget.ViewPager$$ExternalSyntheticOutline0;
+import com.android.keyguard.logging.BiometricUnlockLogger$$ExternalSyntheticOutline0;
+import java.util.Map;
+import kotlin.jvm.internal.Intrinsics;
+import lineageos.hardware.LineageHardwareManager;
+
+/* JADX INFO: compiled from: go/retraceme d216cbf7bd6da5fadd8345fbe3fba450be7b2c711b8b8030e4fc78aee7e619ab */
+/* JADX INFO: loaded from: classes2.dex */
+public final class VolumeDialogStateModel {
+    public final int activeStream;
+    public final boolean disallowAlarms;
+    public final boolean disallowMedia;
+    public final boolean disallowRinger;
+    public final boolean disallowSystem;
+    public final ComponentName effectsSuppressor;
+    public final String effectsSuppressorName;
+    public final boolean isHovering;
+    public final VolumeDialogCsdWarningModel isShowingCsdWarning;
+    public final VolumeDialogSafetyWarningModel isShowingSafetyWarning;
+    public final int ringerModeExternal;
+    public final int ringerModeInternal;
+    public final boolean shouldShowA11ySlider;
+    public final Map streamModels;
+    public final int zenMode;
+
+    public VolumeDialogStateModel(boolean z, VolumeDialogSafetyWarningModel volumeDialogSafetyWarningModel, VolumeDialogCsdWarningModel volumeDialogCsdWarningModel, boolean z2, Map map, int i, int i2, int i3, ComponentName componentName, String str, int i4, boolean z3, boolean z4, boolean z5, boolean z6) {
+        this.shouldShowA11ySlider = z;
+        this.isShowingSafetyWarning = volumeDialogSafetyWarningModel;
+        this.isShowingCsdWarning = volumeDialogCsdWarningModel;
+        this.isHovering = z2;
+        this.streamModels = map;
+        this.ringerModeInternal = i;
+        this.ringerModeExternal = i2;
+        this.zenMode = i3;
+        this.effectsSuppressor = componentName;
+        this.effectsSuppressorName = str;
+        this.activeStream = i4;
+        this.disallowAlarms = z3;
+        this.disallowMedia = z4;
+        this.disallowSystem = z5;
+        this.disallowRinger = z6;
+    }
+
+    public static VolumeDialogStateModel copy$default(VolumeDialogStateModel volumeDialogStateModel, boolean z, VolumeDialogSafetyWarningModel volumeDialogSafetyWarningModel, VolumeDialogCsdWarningModel volumeDialogCsdWarningModel, boolean z2, Map map, int i, int i2, int i3, ComponentName componentName, String str, int i4, boolean z3, boolean z4, boolean z5, boolean z6, int i5) {
+        boolean z7 = (i5 & 1) != 0 ? volumeDialogStateModel.shouldShowA11ySlider : z;
+        VolumeDialogSafetyWarningModel volumeDialogSafetyWarningModel2 = (i5 & 2) != 0 ? volumeDialogStateModel.isShowingSafetyWarning : volumeDialogSafetyWarningModel;
+        VolumeDialogCsdWarningModel volumeDialogCsdWarningModel2 = (i5 & 4) != 0 ? volumeDialogStateModel.isShowingCsdWarning : volumeDialogCsdWarningModel;
+        boolean z8 = (i5 & 8) != 0 ? volumeDialogStateModel.isHovering : z2;
+        Map map2 = (i5 & 16) != 0 ? volumeDialogStateModel.streamModels : map;
+        int i6 = (i5 & 32) != 0 ? volumeDialogStateModel.ringerModeInternal : i;
+        int i7 = (i5 & 64) != 0 ? volumeDialogStateModel.ringerModeExternal : i2;
+        int i8 = (i5 & 128) != 0 ? volumeDialogStateModel.zenMode : i3;
+        ComponentName componentName2 = (i5 & LineageHardwareManager.FEATURE_SUNLIGHT_ENHANCEMENT) != 0 ? volumeDialogStateModel.effectsSuppressor : componentName;
+        String str2 = (i5 & 512) != 0 ? volumeDialogStateModel.effectsSuppressorName : str;
+        int i9 = (i5 & LineageHardwareManager.FEATURE_VIBRATOR) != 0 ? volumeDialogStateModel.activeStream : i4;
+        boolean z9 = (i5 & LineageHardwareManager.FEATURE_TOUCH_HOVERING) != 0 ? volumeDialogStateModel.disallowAlarms : z3;
+        boolean z10 = (i5 & LineageHardwareManager.FEATURE_AUTO_CONTRAST) != 0 ? volumeDialogStateModel.disallowMedia : z4;
+        boolean z11 = (i5 & LineageHardwareManager.FEATURE_DISPLAY_MODES) != 0 ? volumeDialogStateModel.disallowSystem : z5;
+        boolean z12 = (i5 & LineageHardwareManager.FEATURE_READING_ENHANCEMENT) != 0 ? volumeDialogStateModel.disallowRinger : z6;
+        volumeDialogStateModel.getClass();
+        return new VolumeDialogStateModel(z7, volumeDialogSafetyWarningModel2, volumeDialogCsdWarningModel2, z8, map2, i6, i7, i8, componentName2, str2, i9, z9, z10, z11, z12);
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof VolumeDialogStateModel)) {
+            return false;
+        }
+        VolumeDialogStateModel volumeDialogStateModel = (VolumeDialogStateModel) obj;
+        return this.shouldShowA11ySlider == volumeDialogStateModel.shouldShowA11ySlider && Intrinsics.areEqual(this.isShowingSafetyWarning, volumeDialogStateModel.isShowingSafetyWarning) && Intrinsics.areEqual(this.isShowingCsdWarning, volumeDialogStateModel.isShowingCsdWarning) && this.isHovering == volumeDialogStateModel.isHovering && Intrinsics.areEqual(this.streamModels, volumeDialogStateModel.streamModels) && this.ringerModeInternal == volumeDialogStateModel.ringerModeInternal && this.ringerModeExternal == volumeDialogStateModel.ringerModeExternal && this.zenMode == volumeDialogStateModel.zenMode && Intrinsics.areEqual(this.effectsSuppressor, volumeDialogStateModel.effectsSuppressor) && Intrinsics.areEqual(this.effectsSuppressorName, volumeDialogStateModel.effectsSuppressorName) && this.activeStream == volumeDialogStateModel.activeStream && this.disallowAlarms == volumeDialogStateModel.disallowAlarms && this.disallowMedia == volumeDialogStateModel.disallowMedia && this.disallowSystem == volumeDialogStateModel.disallowSystem && this.disallowRinger == volumeDialogStateModel.disallowRinger;
+    }
+
+    public final int hashCode() {
+        int iM = KeyframesSpec$KeyframeEntity$$ExternalSyntheticOutline0.m(this.zenMode, KeyframesSpec$KeyframeEntity$$ExternalSyntheticOutline0.m(this.ringerModeExternal, KeyframesSpec$KeyframeEntity$$ExternalSyntheticOutline0.m(this.ringerModeInternal, (this.streamModels.hashCode() + TransitionData$$ExternalSyntheticOutline0.m((this.isShowingCsdWarning.hashCode() + ((this.isShowingSafetyWarning.hashCode() + (Boolean.hashCode(this.shouldShowA11ySlider) * 31)) * 31)) * 31, 31, this.isHovering)) * 31, 31), 31), 31);
+        ComponentName componentName = this.effectsSuppressor;
+        int iHashCode = (iM + (componentName == null ? 0 : componentName.hashCode())) * 31;
+        String str = this.effectsSuppressorName;
+        return Boolean.hashCode(this.disallowRinger) + TransitionData$$ExternalSyntheticOutline0.m(TransitionData$$ExternalSyntheticOutline0.m(TransitionData$$ExternalSyntheticOutline0.m(KeyframesSpec$KeyframeEntity$$ExternalSyntheticOutline0.m(this.activeStream, (iHashCode + (str != null ? str.hashCode() : 0)) * 31, 31), 31, this.disallowAlarms), 31, this.disallowMedia), 31, this.disallowSystem);
+    }
+
+    public final String toString() {
+        Map map = this.streamModels;
+        ComponentName componentName = this.effectsSuppressor;
+        StringBuilder sb = new StringBuilder("VolumeDialogStateModel(shouldShowA11ySlider=");
+        sb.append(this.shouldShowA11ySlider);
+        sb.append(", isShowingSafetyWarning=");
+        sb.append(this.isShowingSafetyWarning);
+        sb.append(", isShowingCsdWarning=");
+        sb.append(this.isShowingCsdWarning);
+        sb.append(", isHovering=");
+        sb.append(this.isHovering);
+        sb.append(", streamModels=");
+        sb.append(map);
+        sb.append(", ringerModeInternal=");
+        sb.append(this.ringerModeInternal);
+        sb.append(", ringerModeExternal=");
+        ViewPager$$ExternalSyntheticOutline0.m(sb, this.ringerModeExternal, ", zenMode=", this.zenMode, ", effectsSuppressor=");
+        sb.append(componentName);
+        sb.append(", effectsSuppressorName=");
+        sb.append(this.effectsSuppressorName);
+        sb.append(", activeStream=");
+        sb.append(this.activeStream);
+        sb.append(", disallowAlarms=");
+        sb.append(this.disallowAlarms);
+        sb.append(", disallowMedia=");
+        BiometricUnlockLogger$$ExternalSyntheticOutline0.m(", disallowSystem=", ", disallowRinger=", sb, this.disallowMedia, this.disallowSystem);
+        return AppCompatDelegateImpl$$ExternalSyntheticOutline0.m(sb, this.disallowRinger, ")");
+    }
+}

@@ -1,0 +1,18 @@
+package com.android.systemui.settings.brightness.data.repository;
+
+import kotlinx.coroutines.flow.ReadonlyStateFlow;
+import kotlinx.coroutines.flow.StateFlowImpl;
+import kotlinx.coroutines.flow.StateFlowKt;
+
+/* JADX INFO: compiled from: go/retraceme d216cbf7bd6da5fadd8345fbe3fba450be7b2c711b8b8030e4fc78aee7e619ab */
+/* JADX INFO: loaded from: classes2.dex */
+public final class BrightnessMirrorShowingRepository {
+    public final StateFlowImpl _isShowing;
+    public final ReadonlyStateFlow isShowing;
+
+    public BrightnessMirrorShowingRepository() {
+        StateFlowImpl stateFlowImplMutableStateFlow = StateFlowKt.MutableStateFlow(Boolean.FALSE);
+        this._isShowing = stateFlowImplMutableStateFlow;
+        this.isShowing = new ReadonlyStateFlow(stateFlowImplMutableStateFlow);
+    }
+}

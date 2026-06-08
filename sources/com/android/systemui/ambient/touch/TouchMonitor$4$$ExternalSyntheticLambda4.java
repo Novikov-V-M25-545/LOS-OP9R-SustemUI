@@ -1,0 +1,29 @@
+package com.android.systemui.ambient.touch;
+
+import android.view.GestureDetector;
+import android.view.MotionEvent;
+import com.android.systemui.ambient.touch.TouchMonitor;
+
+/* JADX INFO: compiled from: go/retraceme d216cbf7bd6da5fadd8345fbe3fba450be7b2c711b8b8030e4fc78aee7e619ab */
+/* JADX INFO: loaded from: classes.dex */
+public final /* synthetic */ class TouchMonitor$4$$ExternalSyntheticLambda4 implements TouchMonitor.Evaluator {
+    public final /* synthetic */ int $r8$classId;
+    public /* synthetic */ MotionEvent f$0;
+    public /* synthetic */ MotionEvent f$1;
+    public /* synthetic */ float f$2;
+    public /* synthetic */ float f$3;
+
+    public /* synthetic */ TouchMonitor$4$$ExternalSyntheticLambda4(int i) {
+        this.$r8$classId = i;
+    }
+
+    @Override // com.android.systemui.ambient.touch.TouchMonitor.Evaluator
+    public final boolean evaluate(GestureDetector.OnGestureListener onGestureListener) {
+        switch (this.$r8$classId) {
+            case 0:
+                return onGestureListener.onScroll(this.f$0, this.f$1, this.f$2, this.f$3);
+            default:
+                return onGestureListener.onFling(this.f$0, this.f$1, this.f$2, this.f$3);
+        }
+    }
+}

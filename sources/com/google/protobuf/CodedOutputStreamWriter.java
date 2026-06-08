@@ -1,0 +1,14 @@
+package com.google.protobuf;
+
+/* JADX INFO: compiled from: go/retraceme d216cbf7bd6da5fadd8345fbe3fba450be7b2c711b8b8030e4fc78aee7e619ab */
+/* JADX INFO: loaded from: classes2.dex */
+public final class CodedOutputStreamWriter {
+    public CodedOutputStream output;
+
+    public final void writeGroup(int i, Object obj, Schema schema) {
+        CodedOutputStream codedOutputStream = this.output;
+        codedOutputStream.writeTag(i, 3);
+        schema.writeTo((MessageLite) obj, codedOutputStream.wrapper);
+        codedOutputStream.writeTag(i, 4);
+    }
+}

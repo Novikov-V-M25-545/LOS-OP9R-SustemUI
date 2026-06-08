@@ -1,0 +1,43 @@
+package com.android.systemui.statusbar.events.shared.model;
+
+import kotlin.enums.EnumEntriesKt;
+
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* JADX INFO: compiled from: go/retraceme d216cbf7bd6da5fadd8345fbe3fba450be7b2c711b8b8030e4fc78aee7e619ab */
+/* JADX INFO: loaded from: classes2.dex */
+public final class SystemEventAnimationState {
+    public static final /* synthetic */ SystemEventAnimationState[] $VALUES;
+    public static final SystemEventAnimationState AnimatingIn;
+    public static final SystemEventAnimationState AnimatingOut;
+    public static final SystemEventAnimationState AnimationQueued;
+    public static final SystemEventAnimationState Idle;
+    public static final SystemEventAnimationState RunningChipAnim;
+    public static final SystemEventAnimationState ShowingPersistentDot;
+
+    static {
+        SystemEventAnimationState systemEventAnimationState = new SystemEventAnimationState("Idle", 0);
+        Idle = systemEventAnimationState;
+        SystemEventAnimationState systemEventAnimationState2 = new SystemEventAnimationState("AnimationQueued", 1);
+        AnimationQueued = systemEventAnimationState2;
+        SystemEventAnimationState systemEventAnimationState3 = new SystemEventAnimationState("AnimatingIn", 2);
+        AnimatingIn = systemEventAnimationState3;
+        SystemEventAnimationState systemEventAnimationState4 = new SystemEventAnimationState("RunningChipAnim", 3);
+        RunningChipAnim = systemEventAnimationState4;
+        SystemEventAnimationState systemEventAnimationState5 = new SystemEventAnimationState("AnimatingOut", 4);
+        AnimatingOut = systemEventAnimationState5;
+        SystemEventAnimationState systemEventAnimationState6 = new SystemEventAnimationState("ShowingPersistentDot", 5);
+        ShowingPersistentDot = systemEventAnimationState6;
+        SystemEventAnimationState[] systemEventAnimationStateArr = {systemEventAnimationState, systemEventAnimationState2, systemEventAnimationState3, systemEventAnimationState4, systemEventAnimationState5, systemEventAnimationState6};
+        $VALUES = systemEventAnimationStateArr;
+        EnumEntriesKt.enumEntries(systemEventAnimationStateArr);
+    }
+
+    public static SystemEventAnimationState valueOf(String str) {
+        return (SystemEventAnimationState) Enum.valueOf(SystemEventAnimationState.class, str);
+    }
+
+    public static SystemEventAnimationState[] values() {
+        return (SystemEventAnimationState[]) $VALUES.clone();
+    }
+}

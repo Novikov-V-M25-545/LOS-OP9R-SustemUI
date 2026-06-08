@@ -1,0 +1,43 @@
+package com.android.systemui.qs;
+
+import android.content.Context;
+import android.util.AttributeSet;
+import android.view.accessibility.AccessibilityNodeInfo;
+import com.android.systemui.util.DelayableMarqueeTextView;
+import com.android.wm.shell.R;
+import kotlin.jvm.internal.DefaultConstructorMarker;
+
+/* JADX INFO: compiled from: go/retraceme d216cbf7bd6da5fadd8345fbe3fba450be7b2c711b8b8030e4fc78aee7e619ab */
+/* JADX INFO: loaded from: classes2.dex */
+public final class BuildTextView extends DelayableMarqueeTextView {
+    public BuildTextView(Context context) {
+        this(context, null, 0, 0, 14, null);
+    }
+
+    @Override // android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        if (accessibilityNodeInfo != null) {
+            accessibilityNodeInfo.setSelected(false);
+        }
+        if (accessibilityNodeInfo != null) {
+            accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(AccessibilityNodeInfo.AccessibilityAction.ACTION_LONG_CLICK.getId(), getResources().getString(R.string.copy_to_clipboard_a11y_action)));
+        }
+    }
+
+    public BuildTextView(Context context, AttributeSet attributeSet) {
+        this(context, attributeSet, 0, 0, 12, null);
+    }
+
+    public BuildTextView(Context context, AttributeSet attributeSet, int i) {
+        this(context, attributeSet, i, 0, 8, null);
+    }
+
+    public /* synthetic */ BuildTextView(Context context, AttributeSet attributeSet, int i, int i2, int i3, DefaultConstructorMarker defaultConstructorMarker) {
+        this(context, (i3 & 2) != 0 ? null : attributeSet, (i3 & 4) != 0 ? 0 : i, (i3 & 8) != 0 ? 0 : i2);
+    }
+
+    public BuildTextView(Context context, AttributeSet attributeSet, int i, int i2) {
+        super(context, attributeSet, i, i2);
+    }
+}

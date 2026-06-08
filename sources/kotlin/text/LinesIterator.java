@@ -1,0 +1,64 @@
+package kotlin.text;
+
+import java.util.Iterator;
+import java.util.NoSuchElementException;
+import kotlin.jvm.internal.markers.KMappedMarker;
+
+/* JADX INFO: compiled from: go/retraceme d216cbf7bd6da5fadd8345fbe3fba450be7b2c711b8b8030e4fc78aee7e619ab */
+/* JADX INFO: loaded from: classes2.dex */
+public final class LinesIterator implements Iterator, KMappedMarker {
+    public int delimiterLength;
+    public int delimiterStartIndex;
+    public int state;
+    public CharSequence string;
+    public int tokenStartIndex;
+
+    @Override // java.util.Iterator
+    public final boolean hasNext() {
+        int i;
+        int i2;
+        int i3 = this.state;
+        if (i3 != 0) {
+            return i3 == 1;
+        }
+        if (this.delimiterLength < 0) {
+            this.state = 2;
+            return false;
+        }
+        int length = this.string.length();
+        int length2 = this.string.length();
+        for (int i4 = this.tokenStartIndex; i4 < length2; i4++) {
+            char cCharAt = this.string.charAt(i4);
+            if (cCharAt == '\n' || cCharAt == '\r') {
+                i = (cCharAt == '\r' && (i2 = i4 + 1) < this.string.length() && this.string.charAt(i2) == '\n') ? 2 : 1;
+                length = i4;
+                this.state = 1;
+                this.delimiterLength = i;
+                this.delimiterStartIndex = length;
+                return true;
+            }
+        }
+        i = -1;
+        this.state = 1;
+        this.delimiterLength = i;
+        this.delimiterStartIndex = length;
+        return true;
+    }
+
+    @Override // java.util.Iterator
+    public final Object next() {
+        if (!hasNext()) {
+            throw new NoSuchElementException();
+        }
+        this.state = 0;
+        int i = this.delimiterStartIndex;
+        int i2 = this.tokenStartIndex;
+        this.tokenStartIndex = this.delimiterLength + i;
+        return this.string.subSequence(i2, i).toString();
+    }
+
+    @Override // java.util.Iterator
+    public final void remove() {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+    }
+}

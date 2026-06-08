@@ -1,0 +1,9 @@
+package androidx.compose.ui.unit;
+
+/* JADX INFO: compiled from: go/retraceme d216cbf7bd6da5fadd8345fbe3fba450be7b2c711b8b8030e4fc78aee7e619ab */
+/* JADX INFO: loaded from: classes.dex */
+public abstract class VelocityKt {
+    public static final long Velocity(float f, float f2) {
+        return (((long) Float.floatToRawIntBits(f2)) & 4294967295L) | (Float.floatToRawIntBits(f) << 32);
+    }
+}

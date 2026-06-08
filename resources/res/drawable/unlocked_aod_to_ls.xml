@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt" android:drawable="@drawable/_unlocked_aod_to_ls__0_res_0x7f0804ea">
+    <target
+        android:name="_R_G_L_2_G_D_0_P_0"
+        android:animation="@drawable/_unlocked_aod_to_ls__1_res_0x7f0804eb"/>
+    <target
+        android:name="_R_G_L_1_G_D_0_P_0"
+        android:animation="@drawable/_unlocked_aod_to_ls__2_res_0x7f0804ec"/>
+    <target
+        android:name="_R_G_L_1_G_D_0_P_0"
+        android:animation="@drawable/_unlocked_aod_to_ls__3_res_0x7f0804ed"/>
+    <target
+        android:name="_R_G_L_0_G_D_0_P_0"
+        android:animation="@drawable/_unlocked_aod_to_ls__4_res_0x7f0804ee"/>
+    <target
+        android:name="_R_G_L_0_G_D_0_P_0"
+        android:animation="@drawable/_unlocked_aod_to_ls__5_res_0x7f0804ef"/>
+    <target
+        android:name="time_group"
+        android:animation="@drawable/_unlocked_aod_to_ls__6_res_0x7f0804f0"/>
+</animated-vector>

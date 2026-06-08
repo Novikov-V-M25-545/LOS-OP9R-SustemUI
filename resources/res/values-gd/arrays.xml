@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <array name="battery_options">
+        <item>Seall an ceudad an-còmhnaidh</item>
+        <item>Seall an ceudad nuair a bhios e ’ga theàirrdseadh (bun-roghainn)</item>
+        <item>Na seall an ìomhaigheag seo</item>
+    </array>
+    <array name="nav_bar_buttons">
+        <item>Stòr-bhòrd</item>
+        <item>Còd-iuchrach</item>
+        <item>Dearbhadh a’ chuairteachaidh, suidsear a’ mheur-chlàir</item>
+        <item>Chan eil gin</item>
+    </array>
+    <array name="nav_bar_layouts">
+        <item>Àbhaisteach</item>
+        <item>Dùmhlaichte</item>
+        <item>Ris an taobh chlì</item>
+        <item>Ris an taobh deas</item>
+    </array>
+</resources>

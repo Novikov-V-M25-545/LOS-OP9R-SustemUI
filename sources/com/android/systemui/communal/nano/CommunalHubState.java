@@ -1,0 +1,220 @@
+package com.android.systemui.communal.nano;
+
+import com.google.protobuf.nano.CodedInputByteBufferNano;
+import com.google.protobuf.nano.CodedOutputByteBufferNano;
+import com.google.protobuf.nano.InternalNano;
+import com.google.protobuf.nano.InvalidProtocolBufferNanoException;
+import com.google.protobuf.nano.MessageNano;
+import com.google.protobuf.nano.WireFormatNano;
+import java.io.IOException;
+
+/* JADX INFO: compiled from: go/retraceme d216cbf7bd6da5fadd8345fbe3fba450be7b2c711b8b8030e4fc78aee7e619ab */
+/* JADX INFO: loaded from: classes.dex */
+public final class CommunalHubState extends MessageNano {
+    public CommunalWidgetItem[] widgets;
+
+    /* JADX INFO: compiled from: go/retraceme d216cbf7bd6da5fadd8345fbe3fba450be7b2c711b8b8030e4fc78aee7e619ab */
+    public final class CommunalWidgetItem extends MessageNano {
+        private static volatile CommunalWidgetItem[] _emptyArray;
+        public String componentName;
+        public int rank;
+        public int spanY;
+        public int spanYNew;
+        public int userSerialNumber;
+        public int widgetId;
+
+        public CommunalWidgetItem() {
+            clear();
+        }
+
+        public static CommunalWidgetItem[] emptyArray() {
+            if (_emptyArray == null) {
+                synchronized (InternalNano.LAZY_INIT_LOCK) {
+                    try {
+                        if (_emptyArray == null) {
+                            _emptyArray = new CommunalWidgetItem[0];
+                        }
+                    } finally {
+                    }
+                }
+            }
+            return _emptyArray;
+        }
+
+        public CommunalWidgetItem clear() {
+            this.widgetId = 0;
+            this.componentName = "";
+            this.rank = 0;
+            this.userSerialNumber = 0;
+            this.spanY = 0;
+            this.spanYNew = 0;
+            this.cachedSize = -1;
+            return this;
+        }
+
+        @Override // com.google.protobuf.nano.MessageNano
+        public int computeSerializedSize() {
+            int i = this.widgetId;
+            int iComputeInt32Size = i != 0 ? CodedOutputByteBufferNano.computeInt32Size(1, i) : 0;
+            if (!this.componentName.equals("")) {
+                iComputeInt32Size += CodedOutputByteBufferNano.computeStringSize(2, this.componentName);
+            }
+            int i2 = this.rank;
+            if (i2 != 0) {
+                iComputeInt32Size += CodedOutputByteBufferNano.computeInt32Size(3, i2);
+            }
+            int i3 = this.userSerialNumber;
+            if (i3 != 0) {
+                iComputeInt32Size += CodedOutputByteBufferNano.computeInt32Size(4, i3);
+            }
+            int i4 = this.spanY;
+            if (i4 != 0) {
+                iComputeInt32Size += CodedOutputByteBufferNano.computeInt32Size(5, i4);
+            }
+            int i5 = this.spanYNew;
+            return i5 != 0 ? CodedOutputByteBufferNano.computeInt32Size(6, i5) + iComputeInt32Size : iComputeInt32Size;
+        }
+
+        @Override // com.google.protobuf.nano.MessageNano
+        public void writeTo(CodedOutputByteBufferNano codedOutputByteBufferNano) throws IOException {
+            int i = this.widgetId;
+            if (i != 0) {
+                codedOutputByteBufferNano.writeInt32(1, i);
+            }
+            if (!this.componentName.equals("")) {
+                codedOutputByteBufferNano.writeString(2, this.componentName);
+            }
+            int i2 = this.rank;
+            if (i2 != 0) {
+                codedOutputByteBufferNano.writeInt32(3, i2);
+            }
+            int i3 = this.userSerialNumber;
+            if (i3 != 0) {
+                codedOutputByteBufferNano.writeInt32(4, i3);
+            }
+            int i4 = this.spanY;
+            if (i4 != 0) {
+                codedOutputByteBufferNano.writeInt32(5, i4);
+            }
+            int i5 = this.spanYNew;
+            if (i5 != 0) {
+                codedOutputByteBufferNano.writeInt32(6, i5);
+            }
+        }
+
+        @Override // com.google.protobuf.nano.MessageNano
+        public CommunalWidgetItem mergeFrom(CodedInputByteBufferNano codedInputByteBufferNano) throws IOException {
+            while (true) {
+                int tag = codedInputByteBufferNano.readTag();
+                if (tag == 0) {
+                    break;
+                }
+                if (tag == 8) {
+                    this.widgetId = codedInputByteBufferNano.readRawVarint32();
+                } else if (tag == 18) {
+                    this.componentName = codedInputByteBufferNano.readString();
+                } else if (tag == 24) {
+                    this.rank = codedInputByteBufferNano.readRawVarint32();
+                } else if (tag == 32) {
+                    this.userSerialNumber = codedInputByteBufferNano.readRawVarint32();
+                } else if (tag == 40) {
+                    this.spanY = codedInputByteBufferNano.readRawVarint32();
+                } else if (tag == 48) {
+                    this.spanYNew = codedInputByteBufferNano.readRawVarint32();
+                } else if (!codedInputByteBufferNano.skipField(tag)) {
+                    break;
+                }
+            }
+            return this;
+        }
+    }
+
+    public CommunalHubState() {
+        clear();
+    }
+
+    public static CommunalHubState parseFrom(byte[] bArr) throws InvalidProtocolBufferNanoException {
+        return (CommunalHubState) MessageNano.mergeFrom(new CommunalHubState(), bArr);
+    }
+
+    public CommunalHubState clear() {
+        this.widgets = CommunalWidgetItem.emptyArray();
+        this.cachedSize = -1;
+        return this;
+    }
+
+    @Override // com.google.protobuf.nano.MessageNano
+    public int computeSerializedSize() {
+        CommunalWidgetItem[] communalWidgetItemArr = this.widgets;
+        int i = 0;
+        if (communalWidgetItemArr == null || communalWidgetItemArr.length <= 0) {
+            return 0;
+        }
+        int iComputeMessageSize = 0;
+        while (true) {
+            CommunalWidgetItem[] communalWidgetItemArr2 = this.widgets;
+            if (i >= communalWidgetItemArr2.length) {
+                return iComputeMessageSize;
+            }
+            CommunalWidgetItem communalWidgetItem = communalWidgetItemArr2[i];
+            if (communalWidgetItem != null) {
+                iComputeMessageSize = CodedOutputByteBufferNano.computeMessageSize(1, communalWidgetItem) + iComputeMessageSize;
+            }
+            i++;
+        }
+    }
+
+    @Override // com.google.protobuf.nano.MessageNano
+    public void writeTo(CodedOutputByteBufferNano codedOutputByteBufferNano) throws IOException {
+        CommunalWidgetItem[] communalWidgetItemArr = this.widgets;
+        if (communalWidgetItemArr == null || communalWidgetItemArr.length <= 0) {
+            return;
+        }
+        int i = 0;
+        while (true) {
+            CommunalWidgetItem[] communalWidgetItemArr2 = this.widgets;
+            if (i >= communalWidgetItemArr2.length) {
+                return;
+            }
+            CommunalWidgetItem communalWidgetItem = communalWidgetItemArr2[i];
+            if (communalWidgetItem != null) {
+                codedOutputByteBufferNano.writeMessage(1, communalWidgetItem);
+            }
+            i++;
+        }
+    }
+
+    @Override // com.google.protobuf.nano.MessageNano
+    public CommunalHubState mergeFrom(CodedInputByteBufferNano codedInputByteBufferNano) throws IOException {
+        while (true) {
+            int tag = codedInputByteBufferNano.readTag();
+            if (tag == 0) {
+                break;
+            }
+            if (tag == 10) {
+                int repeatedFieldArrayLength = WireFormatNano.getRepeatedFieldArrayLength(codedInputByteBufferNano);
+                CommunalWidgetItem[] communalWidgetItemArr = this.widgets;
+                int length = communalWidgetItemArr == null ? 0 : communalWidgetItemArr.length;
+                int i = repeatedFieldArrayLength + length;
+                CommunalWidgetItem[] communalWidgetItemArr2 = new CommunalWidgetItem[i];
+                if (length != 0) {
+                    System.arraycopy(communalWidgetItemArr, 0, communalWidgetItemArr2, 0, length);
+                }
+                while (length < i - 1) {
+                    CommunalWidgetItem communalWidgetItem = new CommunalWidgetItem();
+                    communalWidgetItemArr2[length] = communalWidgetItem;
+                    codedInputByteBufferNano.readMessage(communalWidgetItem);
+                    codedInputByteBufferNano.readTag();
+                    length++;
+                }
+                CommunalWidgetItem communalWidgetItem2 = new CommunalWidgetItem();
+                communalWidgetItemArr2[length] = communalWidgetItem2;
+                codedInputByteBufferNano.readMessage(communalWidgetItem2);
+                this.widgets = communalWidgetItemArr2;
+            } else if (!codedInputByteBufferNano.skipField(tag)) {
+                break;
+            }
+        }
+        return this;
+    }
+}

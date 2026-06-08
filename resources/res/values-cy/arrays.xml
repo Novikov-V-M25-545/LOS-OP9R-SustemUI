@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <array name="battery_options">
+        <item>Dangos y canran o hyd</item>
+        <item>Dangos y canran wrth wefru (rhagosodedig)</item>
+        <item>Peidio â dangos yr eicon hwn</item>
+    </array>
+    <array name="hearing_device_input_routing_options">
+        <item>Meicroffon cymorth clyw</item>
+        <item>Meicroffon y ffôn hwn</item>
+    </array>
+    <array name="nav_bar_buttons">
+        <item>Clipfwrdd</item>
+        <item>Allweddgod</item>
+        <item>Cylchdroi i gadarnhau, newidydd bysellfwrdd</item>
+        <item>Dim</item>
+    </array>
+    <array name="nav_bar_layouts">
+        <item>Arferol</item>
+        <item>Cryno</item>
+        <item>Gwyro tua’r chwith</item>
+        <item>Gwyro tua’r dde</item>
+    </array>
+    <array name="tile_states_airplane">
+        <item>Ddim ar gael</item>
+        <item>I ffwrdd</item>
+        <item>Ymlaen</item>
+    </array>
+    <array name="tile_states_alarm">
+        <item>Ddim ar gael</item>
+        <item>I ffwrdd</item>
+        <item>Ymlaen</item>
+    </array>
+    <array name="tile_states_battery">
+        <item>Ddim ar gael</item>
+        <item>I ffwrdd</item>
+        <item>Ymlaen</item>
+    </array>
+    <array name="tile_states_bt">
+        <item>Ddim ar gael</item>
+        <item>I ffwrdd</item>
+        <item>Ymlaen</item>
+    </array>
+    <array name="tile_states_cameratoggle">
+        <item>Ddim ar gael</item>
+        <item>I ffwrdd</item>
+        <item>Ymlaen</item>
+    </array>
+    <array name="tile_states_cast">
+        <item>Ddim ar gael</item>
+        <item>I ffwrdd</item>
+        <item>Ymlaen</item>
+    </array>
+    <array name="tile_states_cell">
+        <item>Ddim ar gael</item>
+        <item>I ffwrdd</item>
+        <item>Ymlaen</item>
+    </array>
+    <array name="tile_states_color_correction">
+        <item>Ddim ar gael</item>
+        <item>I ffwrdd</item>
+        <item>Ymlaen</item>
+    </array>
+    <array name="tile_states_controls">
+        <item>Ddim ar gael</item>
+        <item>I ffwrdd</item>
+        <item>Ymlaen</item>
+    </array>
+    <array name="tile_states_dark">
+        <item>Ddim ar gael</item>
+        <item>I ffwrdd</item>
+        <item>Ymlaen</item>
+    </array>
+    <array name="tile_states_desktopeffects">
+        <item>Ddim ar gael</item>
+        <item>I ffwrdd</item>
+        <item>Ymlaen</item>
+    </array>
+    <array name="tile_states_dnd">
+        <item>Ddim ar gael</item>
+        <item>I ffwrdd</item>
+        <item>Ymlaen</item>
+    </array>
+    <array name="tile_states_dream">
+        <item>Ddim ar gael</item>
+        <item>I ffwrdd</item>
+        <item>Ymlaen</item>
+    </array>
+    <array name="tile_states_flashlight">
+        <item>Ddim ar gael</item>
+        <item>I ffwrdd</item>
+        <item>Ymlaen</item>
+    </array>
+    <array name="tile_states_font_scaling">
+        <item>Ddim ar gael</item>
+        <item>I ffwrdd</item>
+        <item>Ymlaen</item>
+    </array>
+    <array name="tile_states_hearing_devices">
+        <item>Ddim ar gael</item>
+        <item>I ffwrdd</item>
+        <item>Ymlaen</item>
+    </array>
+    <array name="tile_states_hotspot">
+        <item>Ddim ar gael</item>
+        <item>I ffwrdd</item>
+        <item>Ymlaen</item>
+    </array>
+    <array name="tile_states_internet">
+        <item>Ddim ar gael</item>
+        <item>I ffwrdd</item>
+        <item>Ymlaen</item>
+    </array>
+    <array name="tile_states_inversion">
+        <item>Ddim ar gael</item>
+        <item>I ffwrdd</item>
+        <item>Ymlaen</item>
+    </array>
+    <array name="tile_states_location">
+        <item>Ddim ar gael</item>
+        <item>I ffwrdd</item>
+        <item>Ymlaen</item>
+    </array>
+    <array name="tile_states_mictoggle">
+        <item>Ddim ar gael</item>
+        <item>I ffwrdd</item>
+        <item>Ymlaen</item>
+    </array>
+    <array name="tile_states_modes_dnd">
+        <item>Ddim ar gael</item>
+        <item>I ffwrdd</item>
+        <item>Ymlaen</item>
+    </array>
+    <array name="tile_states_night">
+        <item>Ddim ar gael</item>
+        <item>I ffwrdd</item>
+        <item>Ymlaen</item>
+    </array>
+    <array name="tile_states_notes">
+        <item>Ddim ar gael</item>
+        <item>I ffwrdd</item>
+        <item>Ymlaen</item>
+    </array>
+    <array name="tile_states_onehanded">
+        <item>Ddim ar gael</item>
+        <item>I ffwrdd</item>
+        <item>Ymlaen</item>
+    </array>
+    <array name="tile_states_qr_code_scanner">
+        <item>Ddim ar gael</item>
+        <item>I ffwrdd</item>
+        <item>Ymlaen</item>
+    </array>
+    <array name="tile_states_record_issue">
+        <item>Ddim ar gael</item>
+        <item>I ffwrdd</item>
+        <item>Ymlaen</item>
+    </array>
+    <array name="tile_states_reduce_brightness">
+        <item>Ddim ar gael</item>
+        <item>I ffwrdd</item>
+        <item>Ymlaen</item>
+    </array>
+    <array name="tile_states_reverse">
+        <item>Ddim ar gael</item>
+        <item>I ffwrdd</item>
+        <item>Ymlaen</item>
+    </array>
+    <array name="tile_states_rotation">
+        <item>Ddim ar gael</item>
+        <item>I ffwrdd</item>
+        <item>Ymlaen</item>
+    </array>
+    <array name="tile_states_saver">
+        <item>Ddim ar gael</item>
+        <item>I ffwrdd</item>
+        <item>Ymlaen</item>
+    </array>
+    <array name="tile_states_screenrecord">
+        <item>Ddim ar gael</item>
+        <item>I ffwrdd</item>
+        <item>Ymlaen</item>
+    </array>
+    <array name="tile_states_wallet">
+        <item>Ddim ar gael</item>
+        <item>I ffwrdd</item>
+        <item>Ymlaen</item>
+    </array>
+    <array name="tile_states_wifi">
+        <item>Ddim ar gael</item>
+        <item>I ffwrdd</item>
+        <item>Ymlaen</item>
+    </array>
+    <array name="tile_states_work">
+        <item>Ddim ar gael</item>
+        <item>I ffwrdd</item>
+        <item>Ymlaen</item>
+    </array>
+</resources>

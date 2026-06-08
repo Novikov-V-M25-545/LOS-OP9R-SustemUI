@@ -1,0 +1,27 @@
+package com.android.systemui.dump;
+
+import android.app.Service;
+import android.content.Intent;
+import android.os.IBinder;
+import java.io.FileDescriptor;
+import java.io.PrintWriter;
+
+/* JADX INFO: compiled from: go/retraceme d216cbf7bd6da5fadd8345fbe3fba450be7b2c711b8b8030e4fc78aee7e619ab */
+/* JADX INFO: loaded from: classes.dex */
+public class SystemUIAuxiliaryDumpService extends Service {
+    public final DumpHandler mDumpHandler;
+
+    public SystemUIAuxiliaryDumpService(DumpHandler dumpHandler) {
+        this.mDumpHandler = dumpHandler;
+    }
+
+    @Override // android.app.Service
+    public final void dump(FileDescriptor fileDescriptor, PrintWriter printWriter, String[] strArr) {
+        this.mDumpHandler.dump(fileDescriptor, printWriter, new String[]{"--dump-priority", "NORMAL"});
+    }
+
+    @Override // android.app.Service
+    public final IBinder onBind(Intent intent) {
+        return null;
+    }
+}

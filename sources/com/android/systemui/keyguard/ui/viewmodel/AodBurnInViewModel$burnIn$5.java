@@ -1,0 +1,55 @@
+package com.android.systemui.keyguard.ui.viewmodel;
+
+import android.util.MathUtils;
+import com.android.systemui.keyguard.shared.model.BurnInModel;
+import com.android.systemui.plugins.keyguard.ui.clocks.ClockConfig;
+import com.android.systemui.plugins.keyguard.ui.clocks.ClockController;
+import kotlin.ResultKt;
+import kotlin.Unit;
+import kotlin.coroutines.Continuation;
+import kotlin.coroutines.intrinsics.CoroutineSingletons;
+import kotlin.coroutines.jvm.internal.SuspendLambda;
+import kotlin.jvm.functions.Function3;
+
+/* JADX INFO: compiled from: go/retraceme d216cbf7bd6da5fadd8345fbe3fba450be7b2c711b8b8030e4fc78aee7e619ab */
+/* JADX INFO: loaded from: classes.dex */
+final class AodBurnInViewModel$burnIn$5 extends SuspendLambda implements Function3 {
+    final /* synthetic */ BurnInParameters $params;
+    /* synthetic */ float F$0;
+    /* synthetic */ Object L$0;
+    int label;
+    final /* synthetic */ AodBurnInViewModel this$0;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public AodBurnInViewModel$burnIn$5(AodBurnInViewModel aodBurnInViewModel, BurnInParameters burnInParameters, Continuation continuation) {
+        super(3, continuation);
+        this.this$0 = aodBurnInViewModel;
+        this.$params = burnInParameters;
+    }
+
+    @Override // kotlin.jvm.functions.Function3
+    public final Object invoke(Object obj, Object obj2, Object obj3) {
+        float fFloatValue = ((Number) obj).floatValue();
+        AodBurnInViewModel$burnIn$5 aodBurnInViewModel$burnIn$5 = new AodBurnInViewModel$burnIn$5(this.this$0, this.$params, (Continuation) obj3);
+        aodBurnInViewModel$burnIn$5.F$0 = fFloatValue;
+        aodBurnInViewModel$burnIn$5.L$0 = (BurnInModel) obj2;
+        return aodBurnInViewModel$burnIn$5.invokeSuspend(Unit.INSTANCE);
+    }
+
+    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    public final Object invokeSuspend(Object obj) {
+        ClockConfig config;
+        float f = this.F$0;
+        BurnInModel burnInModel = (BurnInModel) this.L$0;
+        CoroutineSingletons coroutineSingletons = CoroutineSingletons.COROUTINE_SUSPENDED;
+        if (this.label != 0) {
+            throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
+        }
+        ResultKt.throwOnFailure(obj);
+        ClockController clockController = (ClockController) this.this$0.keyguardClockViewModel.currentClock.$$delegate_0.getValue();
+        boolean z = (clockController == null || (config = clockController.getConfig()) == null || !config.getUseAlternateSmartspaceAODTransition()) && ((Boolean) this.this$0.keyguardClockViewModel.isLargeClockVisible.$$delegate_0.getValue()).booleanValue();
+        int iLerp = (int) MathUtils.lerp(0, burnInModel.translationY, f);
+        BurnInParameters burnInParameters = this.$params;
+        return new BurnInModel((int) MathUtils.lerp(0, burnInModel.translationX, f), Math.max(burnInParameters.topInset - burnInParameters.minViewY, iLerp), MathUtils.lerp(burnInModel.scale, 0.9f, 1.0f - f), z);
+    }
+}

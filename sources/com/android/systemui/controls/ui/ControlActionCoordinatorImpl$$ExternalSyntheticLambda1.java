@@ -1,0 +1,39 @@
+package com.android.systemui.controls.ui;
+
+import android.app.PendingIntent;
+import android.service.controls.Control;
+import com.android.systemui.util.concurrency.DelayableExecutor;
+import com.android.systemui.util.concurrency.ExecutorImpl;
+import java.lang.invoke.VarHandle;
+import kotlin.Unit;
+import kotlin.jvm.functions.Function0;
+
+/* JADX INFO: compiled from: go/retraceme d216cbf7bd6da5fadd8345fbe3fba450be7b2c711b8b8030e4fc78aee7e619ab */
+/* JADX INFO: loaded from: classes.dex */
+public final /* synthetic */ class ControlActionCoordinatorImpl$$ExternalSyntheticLambda1 implements Function0 {
+    public /* synthetic */ ControlViewHolder f$0;
+    public /* synthetic */ ControlActionCoordinatorImpl f$1;
+
+    @Override // kotlin.jvm.functions.Function0
+    public final Object invoke() {
+        ControlViewHolder controlViewHolder = this.f$0;
+        ControlActionCoordinatorImpl controlActionCoordinatorImpl = this.f$1;
+        ControlWithState controlWithState = controlViewHolder.cws;
+        if (controlWithState == null) {
+            controlWithState = null;
+        }
+        Control control = controlWithState.control;
+        if (control != null) {
+            controlViewHolder.layout.performHapticFeedback(0);
+            PendingIntent appIntent = control.getAppIntent();
+            DelayableExecutor delayableExecutor = controlActionCoordinatorImpl.bgExecutor;
+            ControlActionCoordinatorImpl$showDetail$1 controlActionCoordinatorImpl$showDetail$1 = new ControlActionCoordinatorImpl$showDetail$1();
+            controlActionCoordinatorImpl$showDetail$1.this$0 = controlActionCoordinatorImpl;
+            controlActionCoordinatorImpl$showDetail$1.$pendingIntent = appIntent;
+            controlActionCoordinatorImpl$showDetail$1.$cvh = controlViewHolder;
+            VarHandle.storeStoreFence();
+            ((ExecutorImpl) delayableExecutor).execute(controlActionCoordinatorImpl$showDetail$1);
+        }
+        return Unit.INSTANCE;
+    }
+}

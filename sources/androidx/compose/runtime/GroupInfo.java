@@ -1,0 +1,15 @@
+package androidx.compose.runtime;
+
+/* JADX INFO: compiled from: go/retraceme d216cbf7bd6da5fadd8345fbe3fba450be7b2c711b8b8030e4fc78aee7e619ab */
+/* JADX INFO: loaded from: classes.dex */
+public final class GroupInfo {
+    public int nodeCount;
+    public int nodeIndex;
+    public int slotIndex;
+
+    public GroupInfo(int i, int i2, int i3) {
+        this.slotIndex = i;
+        this.nodeIndex = i2;
+        this.nodeCount = i3;
+    }
+}

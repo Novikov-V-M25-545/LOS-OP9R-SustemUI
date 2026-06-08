@@ -1,0 +1,72 @@
+package com.android.systemui.people.data.repository;
+
+import android.app.people.PeopleSpaceTile;
+import android.graphics.drawable.Icon;
+import com.android.systemui.people.PeopleSpaceUtils;
+import com.android.systemui.people.PeopleTileViewHelper;
+import com.android.systemui.people.PeopleTileViewHelper$$ExternalSyntheticLambda1;
+import com.android.systemui.people.data.model.PeopleTileModel;
+import com.android.systemui.people.widget.PeopleSpaceWidgetManager;
+import com.android.systemui.people.widget.PeopleSpaceWidgetManager$$ExternalSyntheticLambda1;
+import com.android.systemui.people.widget.PeopleSpaceWidgetManager$$ExternalSyntheticLambda4;
+import com.android.systemui.people.widget.PeopleTileKey;
+import java.lang.invoke.VarHandle;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.regex.Pattern;
+import java.util.stream.Stream;
+import kotlin.collections.CollectionsKt__IterablesKt;
+
+/* JADX INFO: compiled from: go/retraceme d216cbf7bd6da5fadd8345fbe3fba450be7b2c711b8b8030e4fc78aee7e619ab */
+/* JADX INFO: loaded from: classes2.dex */
+public final class PeopleTileRepositoryImpl implements PeopleTileRepository {
+    public final PeopleSpaceWidgetManager peopleSpaceWidgetManager;
+
+    public PeopleTileRepositoryImpl(PeopleSpaceWidgetManager peopleSpaceWidgetManager) {
+        this.peopleSpaceWidgetManager = peopleSpaceWidgetManager;
+    }
+
+    public static PeopleTileModel toModel(PeopleSpaceTile peopleSpaceTile) {
+        PeopleTileKey peopleTileKey = new PeopleTileKey(peopleSpaceTile);
+        String string = peopleSpaceTile.getUserName().toString();
+        Icon userIcon = peopleSpaceTile.getUserIcon();
+        Pattern pattern = PeopleTileViewHelper.DOUBLE_EXCLAMATION_PATTERN;
+        boolean z = false;
+        if (peopleSpaceTile.getStatuses() != null && peopleSpaceTile.getStatuses().stream().anyMatch(new PeopleTileViewHelper$$ExternalSyntheticLambda1(0))) {
+            z = true;
+        }
+        boolean zIsImportantConversation = peopleSpaceTile.isImportantConversation();
+        boolean zIsDndBlockingTileData = PeopleTileViewHelper.isDndBlockingTileData(peopleSpaceTile);
+        PeopleTileModel peopleTileModel = new PeopleTileModel();
+        peopleTileModel.key = peopleTileKey;
+        peopleTileModel.username = string;
+        peopleTileModel.userIcon = userIcon;
+        peopleTileModel.hasNewStory = z;
+        peopleTileModel.isImportant = zIsImportantConversation;
+        peopleTileModel.isDndBlocking = zIsDndBlockingTileData;
+        VarHandle.storeStoreFence();
+        return peopleTileModel;
+    }
+
+    public final List priorityTiles() {
+        PeopleSpaceWidgetManager peopleSpaceWidgetManager = this.peopleSpaceWidgetManager;
+        List<PeopleSpaceTile> sortedTiles = PeopleSpaceUtils.getSortedTiles(peopleSpaceWidgetManager.mIPeopleManager, peopleSpaceWidgetManager.mLauncherApps, peopleSpaceWidgetManager.mUserManager, peopleSpaceWidgetManager.mINotificationManager.getConversations(true).getList().stream().filter(new PeopleSpaceWidgetManager$$ExternalSyntheticLambda4(1)).map(new PeopleSpaceWidgetManager$$ExternalSyntheticLambda1(4)));
+        ArrayList arrayList = new ArrayList(CollectionsKt__IterablesKt.collectionSizeOrDefault(sortedTiles, 10));
+        for (PeopleSpaceTile peopleSpaceTile : sortedTiles) {
+            peopleSpaceTile.getClass();
+            arrayList.add(toModel(peopleSpaceTile));
+        }
+        return arrayList;
+    }
+
+    public final List recentTiles() {
+        PeopleSpaceWidgetManager peopleSpaceWidgetManager = this.peopleSpaceWidgetManager;
+        List<PeopleSpaceTile> sortedTiles = PeopleSpaceUtils.getSortedTiles(peopleSpaceWidgetManager.mIPeopleManager, peopleSpaceWidgetManager.mLauncherApps, peopleSpaceWidgetManager.mUserManager, Stream.concat(peopleSpaceWidgetManager.mINotificationManager.getConversations(false).getList().stream().filter(new PeopleSpaceWidgetManager$$ExternalSyntheticLambda4(2)).map(new PeopleSpaceWidgetManager$$ExternalSyntheticLambda1(1)), peopleSpaceWidgetManager.mIPeopleManager.getRecentConversations().getList().stream().map(new PeopleSpaceWidgetManager$$ExternalSyntheticLambda1(2))));
+        ArrayList arrayList = new ArrayList(CollectionsKt__IterablesKt.collectionSizeOrDefault(sortedTiles, 10));
+        for (PeopleSpaceTile peopleSpaceTile : sortedTiles) {
+            peopleSpaceTile.getClass();
+            arrayList.add(toModel(peopleSpaceTile));
+        }
+        return arrayList;
+    }
+}

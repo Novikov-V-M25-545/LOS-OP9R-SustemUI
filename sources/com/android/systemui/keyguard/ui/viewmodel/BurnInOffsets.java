@@ -1,0 +1,38 @@
+package com.android.systemui.keyguard.ui.viewmodel;
+
+import androidx.collection.MutableObjectList$$ExternalSyntheticOutline0;
+import androidx.compose.animation.core.KeyframesSpec$KeyframeEntity$$ExternalSyntheticOutline0;
+import androidx.compose.foundation.shape.DpCornerSize$$ExternalSyntheticOutline0;
+
+/* JADX INFO: compiled from: go/retraceme d216cbf7bd6da5fadd8345fbe3fba450be7b2c711b8b8030e4fc78aee7e619ab */
+/* JADX INFO: loaded from: classes.dex */
+public final class BurnInOffsets {
+    public final float progress;
+    public final int x;
+    public final int y;
+
+    public BurnInOffsets(int i, int i2, float f) {
+        this.x = i;
+        this.y = i2;
+        this.progress = f;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof BurnInOffsets)) {
+            return false;
+        }
+        BurnInOffsets burnInOffsets = (BurnInOffsets) obj;
+        return this.x == burnInOffsets.x && this.y == burnInOffsets.y && Float.compare(this.progress, burnInOffsets.progress) == 0;
+    }
+
+    public final int hashCode() {
+        return Float.hashCode(this.progress) + KeyframesSpec$KeyframeEntity$$ExternalSyntheticOutline0.m(this.y, Integer.hashCode(this.x) * 31, 31);
+    }
+
+    public final String toString() {
+        return DpCornerSize$$ExternalSyntheticOutline0.m(MutableObjectList$$ExternalSyntheticOutline0.m(this.x, this.y, "BurnInOffsets(x=", ", y=", ", progress="), this.progress, ")");
+    }
+}

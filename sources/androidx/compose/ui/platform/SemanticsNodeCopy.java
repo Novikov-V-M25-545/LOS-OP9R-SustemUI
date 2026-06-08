@@ -1,0 +1,27 @@
+package androidx.compose.ui.platform;
+
+import androidx.collection.IntObjectMap;
+import androidx.collection.MutableIntSet;
+import androidx.compose.ui.semantics.SemanticsConfiguration;
+import androidx.compose.ui.semantics.SemanticsNode;
+import java.util.List;
+
+/* JADX INFO: compiled from: go/retraceme d216cbf7bd6da5fadd8345fbe3fba450be7b2c711b8b8030e4fc78aee7e619ab */
+/* JADX INFO: loaded from: classes.dex */
+public final class SemanticsNodeCopy {
+    public final MutableIntSet children;
+    public final SemanticsConfiguration unmergedConfig;
+
+    public SemanticsNodeCopy(SemanticsNode semanticsNode, IntObjectMap intObjectMap) {
+        this.unmergedConfig = semanticsNode.unmergedConfig;
+        this.children = new MutableIntSet(SemanticsNode.getChildren$ui_release$default(4, semanticsNode).size());
+        List children$ui_release$default = SemanticsNode.getChildren$ui_release$default(4, semanticsNode);
+        int size = children$ui_release$default.size();
+        for (int i = 0; i < size; i++) {
+            SemanticsNode semanticsNode2 = (SemanticsNode) children$ui_release$default.get(i);
+            if (intObjectMap.containsKey(semanticsNode2.id)) {
+                this.children.add(semanticsNode2.id);
+            }
+        }
+    }
+}

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_gravity="end"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:paddingStart="@dimen/settingslib_expressive_space_extrasmall6"
+    android:layout_marginEnd="@dimen/settingslib_expressive_space_small4">
+    <com.google.android.material.button.MaterialButton
+        android:theme="@style/Theme.Material3.DynamicColors.DayNight"
+        android:id="@+id/primary_button"
+        android:visibility="gone"
+        android:layout_width="wrap_content"
+        android:layout_height="match_parent"
+        app:iconTint="@color/settingslib_materialColorOnSurfaceVariant"
+        style="@style/Widget.Material3.Button.IconButton"/>
+    <com.google.android.material.button.MaterialButton
+        android:theme="@style/Theme.Material3.DynamicColors.DayNight"
+        android:id="@+id/secondary_button"
+        android:visibility="gone"
+        android:layout_width="wrap_content"
+        android:layout_height="match_parent"
+        app:iconTint="@color/settingslib_materialColorOnSurfaceVariant"
+        style="@style/Widget.Material3.Button.IconButton"/>
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/action_button"
+        android:visibility="gone"
+        android:layout_width="wrap_content"
+        android:layout_height="match_parent"
+        style="@style/SettingsLibButtonStyle.Expressive.Filled"/>
+</LinearLayout>

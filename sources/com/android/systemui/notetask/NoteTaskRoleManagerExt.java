@@ -1,0 +1,61 @@
+package com.android.systemui.notetask;
+
+import android.app.role.RoleManager;
+import android.content.ComponentName;
+import android.content.Context;
+import android.content.Intent;
+import android.content.pm.ApplicationInfo;
+import android.content.pm.PackageManager;
+import android.content.pm.ShortcutInfo;
+import android.graphics.drawable.Icon;
+import android.os.PersistableBundle;
+import android.os.UserHandle;
+import com.android.systemui.notetask.shortcut.LaunchNoteTaskActivity;
+import com.android.wm.shell.R;
+import kotlin.Result;
+import kotlin.ResultKt;
+import kotlin.collections.CollectionsKt;
+
+/* JADX INFO: compiled from: go/retraceme d216cbf7bd6da5fadd8345fbe3fba450be7b2c711b8b8030e4fc78aee7e619ab */
+/* JADX INFO: loaded from: classes2.dex */
+public abstract class NoteTaskRoleManagerExt {
+    public static ShortcutInfo createNoteShortcutInfoAsUser(RoleManager roleManager, Context context, UserHandle userHandle) {
+        String string;
+        Object objCreateFailure;
+        String str = (String) CollectionsKt.firstOrNull(roleManager.getRoleHoldersAsUser("android.app.role.NOTES", userHandle));
+        PersistableBundle persistableBundle = new PersistableBundle();
+        if (str != null) {
+            persistableBundle.putString("extra_shortcut_badge_override_package", str);
+        }
+        String string2 = context.getString(R.string.note_task_button_label);
+        PackageManager packageManager = context.getPackageManager();
+        String string3 = null;
+        if (str != null) {
+            try {
+                objCreateFailure = packageManager.getApplicationInfo(str, 0);
+                objCreateFailure.getClass();
+            } catch (Throwable th) {
+                objCreateFailure = ResultKt.createFailure(th);
+            }
+            if (objCreateFailure instanceof Result.Failure) {
+                objCreateFailure = null;
+            }
+            ApplicationInfo applicationInfo = (ApplicationInfo) objCreateFailure;
+            if (applicationInfo != null) {
+                string3 = packageManager.getApplicationLabel(applicationInfo).toString();
+            }
+        }
+        if (string3 == null) {
+            string = string2;
+        } else {
+            string = context.getString(R.string.note_task_shortcut_long_label, string3);
+            string.getClass();
+        }
+        Icon iconCreateWithResource = Icon.createWithResource(context, R.drawable.ic_note_task_shortcut_widget);
+        ShortcutInfo.Builder builder = new ShortcutInfo.Builder(context, "note_task_shortcut_id");
+        int i = LaunchNoteTaskActivity.$r8$clinit;
+        Intent intent = new Intent(context, (Class<?>) LaunchNoteTaskActivity.class);
+        intent.setAction("android.intent.action.CREATE_NOTE");
+        return builder.setIntent(intent).setActivity(new ComponentName(context, (Class<?>) LaunchNoteTaskActivity.class)).setShortLabel(string2).setLongLabel(string).setLongLived(true).setIcon(iconCreateWithResource).setExtras(persistableBundle).build();
+    }
+}

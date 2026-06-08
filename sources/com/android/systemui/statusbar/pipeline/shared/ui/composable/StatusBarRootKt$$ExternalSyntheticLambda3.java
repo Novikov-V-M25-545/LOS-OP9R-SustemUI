@@ -1,0 +1,114 @@
+package com.android.systemui.statusbar.pipeline.shared.ui.composable;
+
+import android.content.Context;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.LinearLayout;
+import androidx.compose.runtime.internal.ComposableLambdaKt;
+import androidx.compose.ui.platform.ComposeView;
+import com.android.systemui.dagger.DaggerReferenceGlobalRootComponent;
+import com.android.systemui.lifecycle.RepeatWhenAttachedKt;
+import com.android.systemui.plugins.DarkIconDispatcher;
+import com.android.systemui.statusbar.core.StatusBarInitializerImpl$$ExternalSyntheticLambda0;
+import com.android.systemui.statusbar.events.domain.interactor.SystemStatusEventAnimationInteractor;
+import com.android.systemui.statusbar.layout.ui.viewmodel.AppHandlesViewModel;
+import com.android.systemui.statusbar.notification.icon.ui.viewbinder.ConnectedDisplaysStatusBarNotificationIconViewStore;
+import com.android.systemui.statusbar.notification.icon.ui.viewbinder.NotificationIconContainerStatusBarViewBinder;
+import com.android.systemui.statusbar.phone.NotificationIconContainer;
+import com.android.systemui.statusbar.phone.PhoneStatusBarView;
+import com.android.systemui.statusbar.phone.StatusBarLocation;
+import com.android.systemui.statusbar.phone.StatusIconContainer;
+import com.android.systemui.statusbar.phone.ui.DarkIconManager;
+import com.android.systemui.statusbar.phone.ui.StatusBarIconController;
+import com.android.systemui.statusbar.phone.ui.StatusBarIconControllerImpl;
+import com.android.systemui.statusbar.pipeline.shared.ui.binder.HomeStatusBarIconBlockListBinder;
+import com.android.systemui.statusbar.pipeline.shared.ui.binder.HomeStatusBarTouchExclusionRegionBinder;
+import com.android.systemui.statusbar.pipeline.shared.ui.binder.HomeStatusBarViewBinder;
+import com.android.systemui.statusbar.pipeline.shared.ui.binder.HomeStatusBarViewBinderImpl;
+import com.android.systemui.statusbar.pipeline.shared.ui.view.SystemStatusIconsLayoutHelper;
+import com.android.systemui.statusbar.pipeline.shared.ui.viewmodel.HomeStatusBarViewModel;
+import com.android.systemui.statusbar.pipeline.shared.ui.viewmodel.HomeStatusBarViewModelImpl;
+import com.android.systemui.statusbar.policy.Clock;
+import com.android.systemui.statusbar.ui.viewmodel.StatusBarRegionSamplingViewModel;
+import com.android.wm.shell.R;
+import java.lang.invoke.VarHandle;
+import kotlin.jvm.functions.Function1;
+import kotlin.jvm.internal.Ref$ObjectRef;
+
+/* JADX INFO: compiled from: go/retraceme d216cbf7bd6da5fadd8345fbe3fba450be7b2c711b8b8030e4fc78aee7e619ab */
+/* JADX INFO: loaded from: classes2.dex */
+public final /* synthetic */ class StatusBarRootKt$$ExternalSyntheticLambda3 implements Function1 {
+    public /* synthetic */ ViewGroup f$0;
+    public /* synthetic */ DaggerReferenceGlobalRootComponent.ReferenceSysUIDisplaySubcomponentImpl.SwitchingProvider.AnonymousClass13 f$1;
+    public /* synthetic */ NotificationIconContainerStatusBarViewBinder f$10;
+    public /* synthetic */ StatusBarRegionSamplingViewModel.Factory f$11;
+    public /* synthetic */ HomeStatusBarViewBinder f$12;
+    public /* synthetic */ SystemStatusEventAnimationInteractor f$13;
+    public /* synthetic */ StatusBarInitializerImpl$$ExternalSyntheticLambda0 f$14;
+    public /* synthetic */ HomeStatusBarViewModel f$2;
+    public /* synthetic */ ConnectedDisplaysStatusBarNotificationIconViewStore f$3;
+    public /* synthetic */ AppHandlesViewModel f$4;
+    public /* synthetic */ Ref$ObjectRef f$5;
+    public /* synthetic */ DaggerReferenceGlobalRootComponent.ReferenceSysUIDisplaySubcomponentImpl.SwitchingProvider.AnonymousClass12 f$7;
+    public /* synthetic */ DarkIconDispatcher f$8;
+    public /* synthetic */ StatusBarIconController f$9;
+
+    @Override // kotlin.jvm.functions.Function1
+    public final Object invoke(Object obj) {
+        ViewGroup viewGroup = this.f$0;
+        DaggerReferenceGlobalRootComponent.ReferenceSysUIDisplaySubcomponentImpl.SwitchingProvider.AnonymousClass13 anonymousClass13 = this.f$1;
+        HomeStatusBarViewModel homeStatusBarViewModel = this.f$2;
+        ConnectedDisplaysStatusBarNotificationIconViewStore connectedDisplaysStatusBarNotificationIconViewStore = this.f$3;
+        AppHandlesViewModel appHandlesViewModel = this.f$4;
+        Ref$ObjectRef ref$ObjectRef = this.f$5;
+        DaggerReferenceGlobalRootComponent.ReferenceSysUIDisplaySubcomponentImpl.SwitchingProvider.AnonymousClass12 anonymousClass12 = this.f$7;
+        DarkIconDispatcher darkIconDispatcher = this.f$8;
+        StatusBarIconController statusBarIconController = this.f$9;
+        NotificationIconContainerStatusBarViewBinder notificationIconContainerStatusBarViewBinder = this.f$10;
+        StatusBarRegionSamplingViewModel.Factory factory = this.f$11;
+        HomeStatusBarViewBinder homeStatusBarViewBinder = this.f$12;
+        SystemStatusEventAnimationInteractor systemStatusEventAnimationInteractor = this.f$13;
+        StatusBarInitializerImpl$$ExternalSyntheticLambda0 statusBarInitializerImpl$$ExternalSyntheticLambda0 = this.f$14;
+        Context context = (Context) obj;
+        LayoutInflater layoutInflaterFrom = LayoutInflater.from(context);
+        PhoneStatusBarView phoneStatusBarView = (PhoneStatusBarView) layoutInflaterFrom.inflate(R.layout.status_bar, viewGroup, false);
+        LinearLayout linearLayout = (LinearLayout) phoneStatusBarView.requireViewById(R.id.status_bar_start_side_except_heads_up);
+        View viewRequireViewById = phoneStatusBarView.requireViewById(R.id.status_bar_start_side_container);
+        Clock clock = (Clock) phoneStatusBarView.requireViewById(R.id.clock);
+        ComposeView composeView = new ComposeView(context, null, 0, 6, null);
+        composeView.setLayoutParams(new LinearLayout.LayoutParams(-2, -2));
+        StatusBarRootKt$$ExternalSyntheticLambda7 statusBarRootKt$$ExternalSyntheticLambda7 = new StatusBarRootKt$$ExternalSyntheticLambda7();
+        statusBarRootKt$$ExternalSyntheticLambda7.f$0 = homeStatusBarViewModel;
+        statusBarRootKt$$ExternalSyntheticLambda7.f$1 = viewRequireViewById;
+        statusBarRootKt$$ExternalSyntheticLambda7.f$2 = clock;
+        statusBarRootKt$$ExternalSyntheticLambda7.f$4 = anonymousClass13;
+        statusBarRootKt$$ExternalSyntheticLambda7.f$5 = context;
+        statusBarRootKt$$ExternalSyntheticLambda7.f$6 = appHandlesViewModel;
+        statusBarRootKt$$ExternalSyntheticLambda7.f$7 = connectedDisplaysStatusBarNotificationIconViewStore;
+        VarHandle.storeStoreFence();
+        composeView.setContent$1(ComposableLambdaKt.composableLambdaInstance(-828767664, true, statusBarRootKt$$ExternalSyntheticLambda7));
+        linearLayout.addView(composeView, linearLayout.indexOfChild(linearLayout.findViewById(R.id.notification_icon_area)));
+        ref$ObjectRef.element = HomeStatusBarTouchExclusionRegionBinder.bind(phoneStatusBarView, appHandlesViewModel);
+        phoneStatusBarView.requireViewById(R.id.ongoing_activity_chip_primary).setVisibility(8);
+        layoutInflaterFrom.inflate(R.layout.notification_icon_area, (ViewGroup) phoneStatusBarView.requireViewById(R.id.notification_icon_area), true);
+        NotificationIconContainer notificationIconContainer = (NotificationIconContainer) phoneStatusBarView.requireViewById(R.id.notificationIcons);
+        StatusIconContainer statusIconContainer = (StatusIconContainer) phoneStatusBarView.requireViewById(R.id.statusIcons);
+        DarkIconManager darkIconManagerCreate = anonymousClass12.create(statusIconContainer, StatusBarLocation.HOME, darkIconDispatcher);
+        ((StatusBarIconControllerImpl) statusBarIconController).addIconGroup(darkIconManagerCreate);
+        HomeStatusBarIconBlockListBinder.bind(statusIconContainer, darkIconManagerCreate, ((HomeStatusBarViewModelImpl) homeStatusBarViewModel).iconBlockList);
+        ComposeView composeView2 = new ComposeView(phoneStatusBarView.getContext(), null, 0, 6, null);
+        StatusBarRootKt$$ExternalSyntheticLambda6 statusBarRootKt$$ExternalSyntheticLambda6 = new StatusBarRootKt$$ExternalSyntheticLambda6();
+        statusBarRootKt$$ExternalSyntheticLambda6.f$0 = homeStatusBarViewModel;
+        VarHandle.storeStoreFence();
+        composeView2.setContent$1(ComposableLambdaKt.composableLambdaInstance(456519739, true, statusBarRootKt$$ExternalSyntheticLambda6));
+        ViewGroup viewGroup2 = (ViewGroup) phoneStatusBarView.findViewById(R.id.system_icons);
+        viewGroup2.addView(composeView2, viewGroup2.getChildCount() - 1);
+        SystemStatusIconsLayoutHelper.configurePaddingForNewStatusBarIcons((LinearLayout) phoneStatusBarView.requireViewById(R.id.statusIcons));
+        notificationIconContainerStatusBarViewBinder.bindWhileAttached(notificationIconContainer, context.getDisplayId());
+        RepeatWhenAttachedKt.repeatWhenAttached$default(phoneStatusBarView, null, new StatusBarRootKt$bindRegionSamplingViewModel$1(phoneStatusBarView, factory, context.getDisplayId(), null), 3);
+        ((HomeStatusBarViewBinderImpl) homeStatusBarViewBinder).bind(context.getDisplayId(), phoneStatusBarView, homeStatusBarViewModel, new StatusBarRootKt$StatusBarRoot$3$1$1(1, systemStatusEventAnimationInteractor, SystemStatusEventAnimationInteractor.class, "animateStatusBarContentForChipEnter", "animateStatusBarContentForChipEnter(Landroid/view/View;)V", 0), new StatusBarRootKt$StatusBarRoot$3$1$2(1, systemStatusEventAnimationInteractor, SystemStatusEventAnimationInteractor.class, "animateStatusBarContentForChipExit", "animateStatusBarContentForChipExit(Landroid/view/View;)V", 0), null);
+        statusBarInitializerImpl$$ExternalSyntheticLambda0.invoke(phoneStatusBarView);
+        return phoneStatusBarView;
+    }
+}

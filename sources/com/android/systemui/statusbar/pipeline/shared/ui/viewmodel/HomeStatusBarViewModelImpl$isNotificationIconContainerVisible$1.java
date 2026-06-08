@@ -1,0 +1,52 @@
+package com.android.systemui.statusbar.pipeline.shared.ui.viewmodel;
+
+import com.android.systemui.statusbar.pipeline.shared.domain.model.StatusBarDisableFlagsVisibilityModel;
+import com.android.systemui.statusbar.pipeline.shared.ui.model.VisibilityModel;
+import kotlin.ResultKt;
+import kotlin.Unit;
+import kotlin.coroutines.Continuation;
+import kotlin.coroutines.intrinsics.CoroutineSingletons;
+import kotlin.coroutines.jvm.internal.SuspendLambda;
+import kotlin.jvm.functions.Function4;
+
+/* JADX INFO: compiled from: go/retraceme d216cbf7bd6da5fadd8345fbe3fba450be7b2c711b8b8030e4fc78aee7e619ab */
+/* JADX INFO: loaded from: classes2.dex */
+final class HomeStatusBarViewModelImpl$isNotificationIconContainerVisible$1 extends SuspendLambda implements Function4 {
+    /* synthetic */ Object L$0;
+    /* synthetic */ boolean Z$0;
+    /* synthetic */ boolean Z$1;
+    int label;
+    final /* synthetic */ HomeStatusBarViewModelImpl this$0;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public HomeStatusBarViewModelImpl$isNotificationIconContainerVisible$1(HomeStatusBarViewModelImpl homeStatusBarViewModelImpl, Continuation continuation) {
+        super(4, continuation);
+        this.this$0 = homeStatusBarViewModelImpl;
+    }
+
+    @Override // kotlin.jvm.functions.Function4
+    public final Object invoke(Object obj, Object obj2, Object obj3, Object obj4) {
+        boolean zBooleanValue = ((Boolean) obj).booleanValue();
+        boolean zBooleanValue2 = ((Boolean) obj2).booleanValue();
+        HomeStatusBarViewModelImpl$isNotificationIconContainerVisible$1 homeStatusBarViewModelImpl$isNotificationIconContainerVisible$1 = new HomeStatusBarViewModelImpl$isNotificationIconContainerVisible$1(this.this$0, (Continuation) obj4);
+        homeStatusBarViewModelImpl$isNotificationIconContainerVisible$1.Z$0 = zBooleanValue;
+        homeStatusBarViewModelImpl$isNotificationIconContainerVisible$1.Z$1 = zBooleanValue2;
+        homeStatusBarViewModelImpl$isNotificationIconContainerVisible$1.L$0 = (StatusBarDisableFlagsVisibilityModel) obj3;
+        return homeStatusBarViewModelImpl$isNotificationIconContainerVisible$1.invokeSuspend(Unit.INSTANCE);
+    }
+
+    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    public final Object invokeSuspend(Object obj) {
+        boolean z = this.Z$0;
+        boolean z2 = this.Z$1;
+        StatusBarDisableFlagsVisibilityModel statusBarDisableFlagsVisibilityModel = (StatusBarDisableFlagsVisibilityModel) this.L$0;
+        CoroutineSingletons coroutineSingletons = CoroutineSingletons.COROUTINE_SUSPENDED;
+        if (this.label != 0) {
+            throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
+        }
+        ResultKt.throwOnFailure(obj);
+        boolean z3 = !z2 && z && statusBarDisableFlagsVisibilityModel.areNotificationIconsAllowed;
+        this.this$0.getClass();
+        return new VisibilityModel(z3 ? 0 : 8, statusBarDisableFlagsVisibilityModel.animate);
+    }
+}

@@ -1,0 +1,49 @@
+package androidx.compose.material3;
+
+import androidx.compose.foundation.interaction.InteractionSource;
+import androidx.compose.foundation.layout.PaddingValues;
+import androidx.compose.runtime.Composer;
+import androidx.compose.runtime.RecomposeScopeImplKt;
+import androidx.compose.ui.text.input.VisualTransformation$Companion$$ExternalSyntheticLambda0;
+import kotlin.Unit;
+import kotlin.jvm.functions.Function2;
+
+/* JADX INFO: compiled from: go/retraceme d216cbf7bd6da5fadd8345fbe3fba450be7b2c711b8b8030e4fc78aee7e619ab */
+/* JADX INFO: loaded from: classes.dex */
+public final /* synthetic */ class OutlinedTextFieldDefaults$$ExternalSyntheticLambda1 implements Function2 {
+    public /* synthetic */ OutlinedTextFieldDefaults f$0;
+    public /* synthetic */ Function2 f$11;
+    public /* synthetic */ Function2 f$12;
+    public /* synthetic */ TextFieldColors f$15;
+    public /* synthetic */ PaddingValues f$16;
+    public /* synthetic */ Function2 f$17;
+    public /* synthetic */ int f$18;
+    public /* synthetic */ Function2 f$2;
+    public /* synthetic */ boolean f$3;
+    public /* synthetic */ boolean f$4;
+    public /* synthetic */ VisualTransformation$Companion$$ExternalSyntheticLambda0 f$5;
+    public /* synthetic */ InteractionSource f$6;
+    public /* synthetic */ boolean f$7;
+    public /* synthetic */ Function2 f$9;
+
+    @Override // kotlin.jvm.functions.Function2
+    public final Object invoke(Object obj, Object obj2) {
+        OutlinedTextFieldDefaults outlinedTextFieldDefaults = this.f$0;
+        Function2 function2 = this.f$2;
+        boolean z = this.f$3;
+        boolean z2 = this.f$4;
+        VisualTransformation$Companion$$ExternalSyntheticLambda0 visualTransformation$Companion$$ExternalSyntheticLambda0 = this.f$5;
+        InteractionSource interactionSource = this.f$6;
+        boolean z3 = this.f$7;
+        Function2 function22 = this.f$9;
+        Function2 function23 = this.f$11;
+        Function2 function24 = this.f$12;
+        TextFieldColors textFieldColors = this.f$15;
+        PaddingValues paddingValues = this.f$16;
+        Function2 function25 = this.f$17;
+        int i = this.f$18;
+        ((Integer) obj2).getClass();
+        outlinedTextFieldDefaults.DecorationBox(function2, z, z2, visualTransformation$Companion$$ExternalSyntheticLambda0, interactionSource, z3, function22, function23, function24, textFieldColors, paddingValues, function25, (Composer) obj, RecomposeScopeImplKt.updateChangedFlags(i | 1));
+        return Unit.INSTANCE;
+    }
+}

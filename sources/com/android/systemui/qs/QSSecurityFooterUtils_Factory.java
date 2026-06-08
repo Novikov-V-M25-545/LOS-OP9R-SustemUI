@@ -1,0 +1,94 @@
+package com.android.systemui.qs;
+
+import android.app.admin.DevicePolicyManager;
+import android.content.Context;
+import android.os.Handler;
+import android.os.Looper;
+import com.android.systemui.animation.DialogTransitionAnimator;
+import com.android.systemui.plugins.ActivityStarter;
+import com.android.systemui.settings.UserTracker;
+import com.android.systemui.shade.domain.interactor.ShadeDialogContextInteractorImpl;
+import com.android.systemui.statusbar.policy.SecurityController;
+import dagger.internal.Provider;
+import java.lang.invoke.VarHandle;
+import java.util.concurrent.atomic.AtomicBoolean;
+
+/* JADX INFO: compiled from: go/retraceme d216cbf7bd6da5fadd8345fbe3fba450be7b2c711b8b8030e4fc78aee7e619ab */
+/* JADX INFO: loaded from: classes2.dex */
+public abstract class QSSecurityFooterUtils_Factory implements Provider {
+    public static QSSecurityFooterUtils newInstance(Context context, DevicePolicyManager devicePolicyManager, UserTracker userTracker, Handler handler, ActivityStarter activityStarter, SecurityController securityController, Looper looper, DialogTransitionAnimator dialogTransitionAnimator, ShadeDialogContextInteractorImpl shadeDialogContextInteractorImpl) {
+        QSSecurityFooterUtils qSSecurityFooterUtils = new QSSecurityFooterUtils();
+        qSSecurityFooterUtils.mShouldUseSettingsButton = new AtomicBoolean(false);
+        QSSecurityFooterUtils$$ExternalSyntheticLambda0 qSSecurityFooterUtils$$ExternalSyntheticLambda0 = new QSSecurityFooterUtils$$ExternalSyntheticLambda0(0);
+        qSSecurityFooterUtils$$ExternalSyntheticLambda0.f$0 = qSSecurityFooterUtils;
+        VarHandle.storeStoreFence();
+        qSSecurityFooterUtils.mManagementTitleSupplier = qSSecurityFooterUtils$$ExternalSyntheticLambda0;
+        QSSecurityFooterUtils$$ExternalSyntheticLambda0 qSSecurityFooterUtils$$ExternalSyntheticLambda02 = new QSSecurityFooterUtils$$ExternalSyntheticLambda0(11);
+        qSSecurityFooterUtils$$ExternalSyntheticLambda02.f$0 = qSSecurityFooterUtils;
+        VarHandle.storeStoreFence();
+        qSSecurityFooterUtils.mManagementMessageSupplier = qSSecurityFooterUtils$$ExternalSyntheticLambda02;
+        QSSecurityFooterUtils$$ExternalSyntheticLambda0 qSSecurityFooterUtils$$ExternalSyntheticLambda03 = new QSSecurityFooterUtils$$ExternalSyntheticLambda0(12);
+        qSSecurityFooterUtils$$ExternalSyntheticLambda03.f$0 = qSSecurityFooterUtils;
+        VarHandle.storeStoreFence();
+        qSSecurityFooterUtils.mManagementMonitoringStringSupplier = qSSecurityFooterUtils$$ExternalSyntheticLambda03;
+        QSSecurityFooterUtils$$ExternalSyntheticLambda0 qSSecurityFooterUtils$$ExternalSyntheticLambda04 = new QSSecurityFooterUtils$$ExternalSyntheticLambda0(13);
+        qSSecurityFooterUtils$$ExternalSyntheticLambda04.f$0 = qSSecurityFooterUtils;
+        VarHandle.storeStoreFence();
+        qSSecurityFooterUtils.mManagementMultipleVpnStringSupplier = qSSecurityFooterUtils$$ExternalSyntheticLambda04;
+        QSSecurityFooterUtils$$ExternalSyntheticLambda0 qSSecurityFooterUtils$$ExternalSyntheticLambda05 = new QSSecurityFooterUtils$$ExternalSyntheticLambda0(14);
+        qSSecurityFooterUtils$$ExternalSyntheticLambda05.f$0 = qSSecurityFooterUtils;
+        VarHandle.storeStoreFence();
+        qSSecurityFooterUtils.mWorkProfileMonitoringStringSupplier = qSSecurityFooterUtils$$ExternalSyntheticLambda05;
+        QSSecurityFooterUtils$$ExternalSyntheticLambda0 qSSecurityFooterUtils$$ExternalSyntheticLambda06 = new QSSecurityFooterUtils$$ExternalSyntheticLambda0(1);
+        qSSecurityFooterUtils$$ExternalSyntheticLambda06.f$0 = qSSecurityFooterUtils;
+        VarHandle.storeStoreFence();
+        qSSecurityFooterUtils.mWorkProfileNetworkStringSupplier = qSSecurityFooterUtils$$ExternalSyntheticLambda06;
+        QSSecurityFooterUtils$$ExternalSyntheticLambda0 qSSecurityFooterUtils$$ExternalSyntheticLambda07 = new QSSecurityFooterUtils$$ExternalSyntheticLambda0(2);
+        qSSecurityFooterUtils$$ExternalSyntheticLambda07.f$0 = qSSecurityFooterUtils;
+        VarHandle.storeStoreFence();
+        qSSecurityFooterUtils.mMonitoringSubtitleCaCertStringSupplier = qSSecurityFooterUtils$$ExternalSyntheticLambda07;
+        QSSecurityFooterUtils$$ExternalSyntheticLambda0 qSSecurityFooterUtils$$ExternalSyntheticLambda08 = new QSSecurityFooterUtils$$ExternalSyntheticLambda0(3);
+        qSSecurityFooterUtils$$ExternalSyntheticLambda08.f$0 = qSSecurityFooterUtils;
+        VarHandle.storeStoreFence();
+        qSSecurityFooterUtils.mMonitoringSubtitleNetworkStringSupplier = qSSecurityFooterUtils$$ExternalSyntheticLambda08;
+        QSSecurityFooterUtils$$ExternalSyntheticLambda0 qSSecurityFooterUtils$$ExternalSyntheticLambda09 = new QSSecurityFooterUtils$$ExternalSyntheticLambda0(4);
+        qSSecurityFooterUtils$$ExternalSyntheticLambda09.f$0 = qSSecurityFooterUtils;
+        VarHandle.storeStoreFence();
+        qSSecurityFooterUtils.mMonitoringSubtitleVpnStringSupplier = qSSecurityFooterUtils$$ExternalSyntheticLambda09;
+        QSSecurityFooterUtils$$ExternalSyntheticLambda0 qSSecurityFooterUtils$$ExternalSyntheticLambda010 = new QSSecurityFooterUtils$$ExternalSyntheticLambda0(5);
+        qSSecurityFooterUtils$$ExternalSyntheticLambda010.f$0 = qSSecurityFooterUtils;
+        VarHandle.storeStoreFence();
+        qSSecurityFooterUtils.mViewPoliciesButtonStringSupplier = qSSecurityFooterUtils$$ExternalSyntheticLambda010;
+        QSSecurityFooterUtils$$ExternalSyntheticLambda0 qSSecurityFooterUtils$$ExternalSyntheticLambda011 = new QSSecurityFooterUtils$$ExternalSyntheticLambda0(6);
+        qSSecurityFooterUtils$$ExternalSyntheticLambda011.f$0 = qSSecurityFooterUtils;
+        VarHandle.storeStoreFence();
+        qSSecurityFooterUtils.mManagementDialogStringSupplier = qSSecurityFooterUtils$$ExternalSyntheticLambda011;
+        QSSecurityFooterUtils$$ExternalSyntheticLambda0 qSSecurityFooterUtils$$ExternalSyntheticLambda012 = new QSSecurityFooterUtils$$ExternalSyntheticLambda0(7);
+        qSSecurityFooterUtils$$ExternalSyntheticLambda012.f$0 = qSSecurityFooterUtils;
+        VarHandle.storeStoreFence();
+        qSSecurityFooterUtils.mManagementDialogCaCertStringSupplier = qSSecurityFooterUtils$$ExternalSyntheticLambda012;
+        QSSecurityFooterUtils$$ExternalSyntheticLambda0 qSSecurityFooterUtils$$ExternalSyntheticLambda013 = new QSSecurityFooterUtils$$ExternalSyntheticLambda0(8);
+        qSSecurityFooterUtils$$ExternalSyntheticLambda013.f$0 = qSSecurityFooterUtils;
+        VarHandle.storeStoreFence();
+        qSSecurityFooterUtils.mWorkProfileDialogCaCertStringSupplier = qSSecurityFooterUtils$$ExternalSyntheticLambda013;
+        QSSecurityFooterUtils$$ExternalSyntheticLambda0 qSSecurityFooterUtils$$ExternalSyntheticLambda014 = new QSSecurityFooterUtils$$ExternalSyntheticLambda0(9);
+        qSSecurityFooterUtils$$ExternalSyntheticLambda014.f$0 = qSSecurityFooterUtils;
+        VarHandle.storeStoreFence();
+        qSSecurityFooterUtils.mManagementDialogNetworkStringSupplier = qSSecurityFooterUtils$$ExternalSyntheticLambda014;
+        QSSecurityFooterUtils$$ExternalSyntheticLambda0 qSSecurityFooterUtils$$ExternalSyntheticLambda015 = new QSSecurityFooterUtils$$ExternalSyntheticLambda0(10);
+        qSSecurityFooterUtils$$ExternalSyntheticLambda015.f$0 = qSSecurityFooterUtils;
+        VarHandle.storeStoreFence();
+        qSSecurityFooterUtils.mWorkProfileDialogNetworkStringSupplier = qSSecurityFooterUtils$$ExternalSyntheticLambda015;
+        qSSecurityFooterUtils.mContext = context;
+        qSSecurityFooterUtils.mDpm = devicePolicyManager;
+        qSSecurityFooterUtils.mUserTracker = userTracker;
+        qSSecurityFooterUtils.mMainHandler = handler;
+        qSSecurityFooterUtils.mActivityStarter = activityStarter;
+        qSSecurityFooterUtils.mSecurityController = securityController;
+        qSSecurityFooterUtils.mBgHandler = new Handler(looper);
+        qSSecurityFooterUtils.mDialogTransitionAnimator = dialogTransitionAnimator;
+        qSSecurityFooterUtils.mShadeDialogContextInteractor = shadeDialogContextInteractorImpl;
+        VarHandle.storeStoreFence();
+        return qSSecurityFooterUtils;
+    }
+}

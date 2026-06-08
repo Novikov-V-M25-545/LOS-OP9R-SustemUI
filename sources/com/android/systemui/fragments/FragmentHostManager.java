@@ -1,0 +1,220 @@
+package com.android.systemui.fragments;
+
+import android.app.Fragment;
+import android.app.FragmentController;
+import android.app.FragmentHostCallback;
+import android.app.FragmentManager;
+import android.app.FragmentManagerNonConfig;
+import android.content.Context;
+import android.os.Bundle;
+import android.os.Handler;
+import android.os.Parcelable;
+import android.os.Trace;
+import android.util.ArrayMap;
+import android.util.Log;
+import android.view.LayoutInflater;
+import android.view.View;
+import com.android.settingslib.applications.InterestingConfigChanges;
+import com.android.systemui.plugins.Plugin;
+import com.android.systemui.util.leak.LeakDetector;
+import java.io.FileDescriptor;
+import java.io.PrintWriter;
+import java.lang.invoke.VarHandle;
+import java.util.ArrayList;
+import java.util.HashMap;
+import javax.inject.Provider;
+
+/* JADX INFO: compiled from: go/retraceme d216cbf7bd6da5fadd8345fbe3fba450be7b2c711b8b8030e4fc78aee7e619ab */
+/* JADX INFO: loaded from: classes.dex */
+public final class FragmentHostManager {
+    public InterestingConfigChanges mConfigChanges;
+    public Context mContext;
+    public FragmentController mFragments;
+    public Handler mHandler;
+    public LeakDetector mLeakDetector;
+    public AnonymousClass1 mLifecycleCallbacks;
+    public HashMap mListeners;
+    public FragmentService mManager;
+    public ExtensionFragmentManager mPlugins;
+    public View mRootView;
+
+    /* JADX INFO: compiled from: go/retraceme d216cbf7bd6da5fadd8345fbe3fba450be7b2c711b8b8030e4fc78aee7e619ab */
+    public final class ExtensionFragmentManager {
+        public ArrayMap mExtensionLookup;
+        public /* synthetic */ FragmentHostManager this$0;
+
+        /* JADX WARN: Multi-variable type inference failed */
+        public final Fragment instantiate(Context context, String str, Bundle bundle) {
+            Context context2 = (Context) this.mExtensionLookup.get(str);
+            if (context2 == null) {
+                return instantiateWithInjections(context, str, bundle);
+            }
+            Fragment fragmentInstantiateWithInjections = instantiateWithInjections(context2, str, bundle);
+            if (fragmentInstantiateWithInjections instanceof Plugin) {
+                ((Plugin) fragmentInstantiateWithInjections).onCreate(this.this$0.mContext, context2);
+            }
+            return fragmentInstantiateWithInjections;
+        }
+
+        public final Fragment instantiateWithInjections(Context context, String str, Bundle bundle) {
+            Provider provider = (Provider) this.this$0.mManager.mInjectionMap.get(str);
+            if (provider == null) {
+                return Fragment.instantiate(context, str, bundle);
+            }
+            Fragment fragment = (Fragment) provider.get();
+            if (bundle != null) {
+                bundle.setClassLoader(fragment.getClass().getClassLoader());
+                fragment.setArguments(bundle);
+            }
+            return fragment;
+        }
+    }
+
+    public final void addTagListener(String str, FragmentListener fragmentListener) {
+        ArrayList arrayList = (ArrayList) this.mListeners.get(str);
+        if (arrayList == null) {
+            arrayList = new ArrayList();
+            this.mListeners.put(str, arrayList);
+        }
+        arrayList.add(fragmentListener);
+        Fragment fragmentFindFragmentByTag = this.mFragments.getFragmentManager().findFragmentByTag(str);
+        if (fragmentFindFragmentByTag == null || fragmentFindFragmentByTag.getView() == null) {
+            return;
+        }
+        fragmentListener.onFragmentViewCreated(fragmentFindFragmentByTag);
+    }
+
+    /* JADX WARN: Type inference failed for: r0v2, types: [com.android.systemui.fragments.FragmentHostManager$1] */
+    public final void createFragmentHost(Parcelable parcelable) {
+        FragmentController fragmentControllerCreateController = FragmentController.createController(new HostCallbacks());
+        this.mFragments = fragmentControllerCreateController;
+        fragmentControllerCreateController.attachHost(null);
+        this.mLifecycleCallbacks = new FragmentManager.FragmentLifecycleCallbacks() { // from class: com.android.systemui.fragments.FragmentHostManager.1
+            @Override // android.app.FragmentManager.FragmentLifecycleCallbacks
+            public final void onFragmentDestroyed(FragmentManager fragmentManager, Fragment fragment) {
+                FragmentHostManager.this.mLeakDetector.trackGarbage(fragment);
+            }
+
+            @Override // android.app.FragmentManager.FragmentLifecycleCallbacks
+            public final void onFragmentViewCreated(FragmentManager fragmentManager, Fragment fragment, View view, Bundle bundle) {
+                FragmentHostManager fragmentHostManager = FragmentHostManager.this;
+                fragmentHostManager.getClass();
+                String tag = fragment.getTag();
+                ArrayList arrayList = (ArrayList) fragmentHostManager.mListeners.get(tag);
+                if (arrayList != null) {
+                    FragmentHostManager$$ExternalSyntheticLambda0 fragmentHostManager$$ExternalSyntheticLambda0 = new FragmentHostManager$$ExternalSyntheticLambda0(0);
+                    fragmentHostManager$$ExternalSyntheticLambda0.f$0 = tag;
+                    fragmentHostManager$$ExternalSyntheticLambda0.f$1 = fragment;
+                    VarHandle.storeStoreFence();
+                    arrayList.forEach(fragmentHostManager$$ExternalSyntheticLambda0);
+                }
+            }
+
+            @Override // android.app.FragmentManager.FragmentLifecycleCallbacks
+            public final void onFragmentViewDestroyed(FragmentManager fragmentManager, Fragment fragment) {
+                FragmentHostManager fragmentHostManager = FragmentHostManager.this;
+                fragmentHostManager.getClass();
+                String tag = fragment.getTag();
+                ArrayList arrayList = (ArrayList) fragmentHostManager.mListeners.get(tag);
+                if (arrayList != null) {
+                    FragmentHostManager$$ExternalSyntheticLambda0 fragmentHostManager$$ExternalSyntheticLambda0 = new FragmentHostManager$$ExternalSyntheticLambda0(1);
+                    fragmentHostManager$$ExternalSyntheticLambda0.f$0 = tag;
+                    fragmentHostManager$$ExternalSyntheticLambda0.f$1 = fragment;
+                    VarHandle.storeStoreFence();
+                    arrayList.forEach(fragmentHostManager$$ExternalSyntheticLambda0);
+                }
+            }
+        };
+        this.mFragments.getFragmentManager().registerFragmentLifecycleCallbacks(this.mLifecycleCallbacks, true);
+        if (parcelable != null) {
+            this.mFragments.restoreAllState(parcelable, (FragmentManagerNonConfig) null);
+        }
+        this.mFragments.dispatchCreate();
+        this.mFragments.dispatchStart();
+        this.mFragments.dispatchResume();
+    }
+
+    public final void reloadFragments() {
+        Trace.beginSection("FrargmentHostManager#reloadFragments");
+        Parcelable parcelableSaveAllState = null;
+        try {
+            this.mFragments.dispatchPause();
+            parcelableSaveAllState = this.mFragments.saveAllState();
+            this.mFragments.dispatchStop();
+            this.mFragments.dispatchDestroy();
+            this.mFragments.getFragmentManager().unregisterFragmentLifecycleCallbacks(this.mLifecycleCallbacks);
+        } catch (IllegalStateException unused) {
+            Log.e("FragmentHostManager", "Failed to destroy fragment host. This is expected to happen only in tests when displays are added and removed quickly");
+        }
+        createFragmentHost(parcelableSaveAllState);
+        Trace.endSection();
+    }
+
+    /* JADX INFO: compiled from: go/retraceme d216cbf7bd6da5fadd8345fbe3fba450be7b2c711b8b8030e4fc78aee7e619ab */
+    public interface FragmentListener {
+        void onFragmentViewCreated(Fragment fragment);
+
+        default void onFragmentViewDestroyed(Fragment fragment) {
+        }
+    }
+
+    /* JADX INFO: compiled from: go/retraceme d216cbf7bd6da5fadd8345fbe3fba450be7b2c711b8b8030e4fc78aee7e619ab */
+    public final class HostCallbacks extends FragmentHostCallback {
+        public HostCallbacks() {
+            super(FragmentHostManager.this.mContext, FragmentHostManager.this.mHandler, 0);
+        }
+
+        public final Fragment instantiate(Context context, String str, Bundle bundle) {
+            return FragmentHostManager.this.mPlugins.instantiate(context, str, bundle);
+        }
+
+        @Override // android.app.FragmentHostCallback
+        public final void onDump(String str, FileDescriptor fileDescriptor, PrintWriter printWriter, String[] strArr) {
+            FragmentHostManager.this.getClass();
+        }
+
+        @Override // android.app.FragmentHostCallback, android.app.FragmentContainer
+        public final View onFindViewById(int i) {
+            return FragmentHostManager.this.mRootView.findViewById(i);
+        }
+
+        @Override // android.app.FragmentHostCallback
+        public final Object onGetHost() {
+            return FragmentHostManager.this;
+        }
+
+        @Override // android.app.FragmentHostCallback
+        public final LayoutInflater onGetLayoutInflater() {
+            return LayoutInflater.from(FragmentHostManager.this.mContext);
+        }
+
+        @Override // android.app.FragmentHostCallback
+        public final int onGetWindowAnimations() {
+            return 0;
+        }
+
+        @Override // android.app.FragmentHostCallback, android.app.FragmentContainer
+        public final boolean onHasView() {
+            return true;
+        }
+
+        @Override // android.app.FragmentHostCallback
+        public final boolean onHasWindowAnimations() {
+            return false;
+        }
+
+        @Override // android.app.FragmentHostCallback
+        public final boolean onShouldSaveFragmentState(Fragment fragment) {
+            return true;
+        }
+
+        @Override // android.app.FragmentHostCallback
+        public final boolean onUseFragmentManagerInflaterFactory() {
+            return true;
+        }
+
+        @Override // android.app.FragmentHostCallback
+        public final void onAttachFragment(Fragment fragment) {
+        }
+    }
+}

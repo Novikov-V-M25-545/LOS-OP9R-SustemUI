@@ -1,0 +1,126 @@
+package com.android.systemui.volume.panel.component.volume.slider.ui.viewmodel;
+
+import com.android.settingslib.bluetooth.CachedBluetoothDevice;
+import com.android.systemui.common.shared.model.Icon;
+import com.android.systemui.volume.panel.component.volume.slider.ui.viewmodel.AudioSharingStreamSliderViewModel;
+import com.android.systemui.volume.panel.component.volume.slider.ui.viewmodel.SliderState;
+import java.lang.invoke.VarHandle;
+import kotlin.ResultKt;
+import kotlin.Unit;
+import kotlin.coroutines.Continuation;
+import kotlin.coroutines.CoroutineContext;
+import kotlin.coroutines.intrinsics.CoroutineSingletons;
+import kotlin.coroutines.jvm.internal.SuspendLambda;
+import kotlin.jvm.functions.Function2;
+import kotlin.jvm.functions.Function3;
+import kotlin.ranges.ClosedFloatRange;
+import kotlin.ranges.RangesKt;
+import kotlinx.coroutines.BuildersKt;
+import kotlinx.coroutines.CoroutineScope;
+
+/* JADX INFO: compiled from: go/retraceme d216cbf7bd6da5fadd8345fbe3fba450be7b2c711b8b8030e4fc78aee7e619ab */
+/* JADX INFO: loaded from: classes2.dex */
+final class AudioSharingStreamSliderViewModel$slider$2 extends SuspendLambda implements Function3 {
+    /* synthetic */ Object L$0;
+    /* synthetic */ Object L$1;
+    Object L$2;
+    int label;
+    final /* synthetic */ AudioSharingStreamSliderViewModel this$0;
+
+    /* JADX INFO: renamed from: com.android.systemui.volume.panel.component.volume.slider.ui.viewmodel.AudioSharingStreamSliderViewModel$slider$2$1, reason: invalid class name */
+    /* JADX INFO: compiled from: go/retraceme d216cbf7bd6da5fadd8345fbe3fba450be7b2c711b8b8030e4fc78aee7e619ab */
+    final class AnonymousClass1 extends SuspendLambda implements Function2 {
+        final /* synthetic */ String $deviceName;
+        final /* synthetic */ Integer $volume;
+        int label;
+        final /* synthetic */ AudioSharingStreamSliderViewModel this$0;
+
+        /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+        public AnonymousClass1(Integer num, AudioSharingStreamSliderViewModel audioSharingStreamSliderViewModel, String str, Continuation continuation) {
+            super(2, continuation);
+            this.$volume = num;
+            this.this$0 = audioSharingStreamSliderViewModel;
+            this.$deviceName = str;
+        }
+
+        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+        public final Continuation create(Object obj, Continuation continuation) {
+            return new AnonymousClass1(this.$volume, this.this$0, this.$deviceName, continuation);
+        }
+
+        @Override // kotlin.jvm.functions.Function2
+        public final Object invoke(Object obj, Object obj2) {
+            return ((AnonymousClass1) create((CoroutineScope) obj, (Continuation) obj2)).invokeSuspend(Unit.INSTANCE);
+        }
+
+        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+        public final Object invokeSuspend(Object obj) {
+            CoroutineSingletons coroutineSingletons = CoroutineSingletons.COROUTINE_SUSPENDED;
+            if (this.label != 0) {
+                throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
+            }
+            ResultKt.throwOnFailure(obj);
+            float fIntValue = this.$volume.intValue();
+            this.this$0.audioSharingInteractor.getClass();
+            ClosedFloatRange closedFloatRangeRangeTo = RangesKt.rangeTo(0, this.this$0.audioSharingInteractor.volumeMax);
+            Icon.Loaded loaded = this.this$0.audioSharingIcon;
+            String str = this.$deviceName;
+            AudioSharingStreamSliderViewModel.State state = new AudioSharingStreamSliderViewModel.State();
+            state.value = fIntValue;
+            state.valueRange = closedFloatRangeRangeTo;
+            state.icon = loaded;
+            state.label = str;
+            VarHandle.storeStoreFence();
+            return state;
+        }
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public AudioSharingStreamSliderViewModel$slider$2(AudioSharingStreamSliderViewModel audioSharingStreamSliderViewModel, Continuation continuation) {
+        super(3, continuation);
+        this.this$0 = audioSharingStreamSliderViewModel;
+    }
+
+    @Override // kotlin.jvm.functions.Function3
+    public final Object invoke(Object obj, Object obj2, Object obj3) {
+        AudioSharingStreamSliderViewModel$slider$2 audioSharingStreamSliderViewModel$slider$2 = new AudioSharingStreamSliderViewModel$slider$2(this.this$0, (Continuation) obj3);
+        audioSharingStreamSliderViewModel$slider$2.L$0 = (Integer) obj;
+        audioSharingStreamSliderViewModel$slider$2.L$1 = (CachedBluetoothDevice) obj2;
+        return audioSharingStreamSliderViewModel$slider$2.invokeSuspend(Unit.INSTANCE);
+    }
+
+    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    public final Object invokeSuspend(Object obj) throws Throwable {
+        String name;
+        Integer num = (Integer) this.L$0;
+        CachedBluetoothDevice cachedBluetoothDevice = (CachedBluetoothDevice) this.L$1;
+        CoroutineSingletons coroutineSingletons = CoroutineSingletons.COROUTINE_SUSPENDED;
+        int i = this.label;
+        if (i == 0) {
+            ResultKt.throwOnFailure(obj);
+            if (cachedBluetoothDevice == null || (name = cachedBluetoothDevice.getName()) == null) {
+                return SliderState.Empty.INSTANCE;
+            }
+            if (num == null) {
+                return SliderState.Empty.INSTANCE;
+            }
+            AudioSharingStreamSliderViewModel audioSharingStreamSliderViewModel = this.this$0;
+            CoroutineContext coroutineContext = audioSharingStreamSliderViewModel.uiBackgroundContext;
+            AnonymousClass1 anonymousClass1 = new AnonymousClass1(num, audioSharingStreamSliderViewModel, name, null);
+            this.L$0 = null;
+            this.L$1 = null;
+            this.L$2 = null;
+            this.label = 1;
+            obj = BuildersKt.withContext(coroutineContext, anonymousClass1, this);
+            if (obj == coroutineSingletons) {
+                return coroutineSingletons;
+            }
+        } else {
+            if (i != 1) {
+                throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
+            }
+            ResultKt.throwOnFailure(obj);
+        }
+        return (SliderState) obj;
+    }
+}

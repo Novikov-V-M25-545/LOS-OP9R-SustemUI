@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextView xmlns:androidprv="http://schemas.android.com/apk/prv/res/android" xmlns:android="http://schemas.android.com/apk/res/android"
+    android:textSize="14sp"
+    android:textColor="@android:color/materialColorOnTertiaryFixedVariant"
+    android:gravity="center_vertical"
+    android:layout_width="match_parent"
+    android:layout_height="@android:dimen/notification_progress_segments_min_width"
+    android:layout_marginStart="@android:dimen/notification_header_touchable_height"
+    android:layout_marginEnd="@android:dimen/notification_header_touchable_height"/>

@@ -1,0 +1,104 @@
+package androidx.compose.ui.node;
+
+import androidx.compose.runtime.collection.MutableVector;
+import androidx.compose.ui.Modifier;
+import androidx.compose.ui.autofill.AndroidAutofillManager;
+import androidx.compose.ui.contentcapture.AndroidContentCaptureManager$$ExternalSyntheticOutline0;
+import androidx.compose.ui.graphics.GraphicsContext;
+import androidx.compose.ui.internal.InlineClassHelperKt;
+import androidx.compose.ui.platform.AndroidComposeView;
+
+/* JADX INFO: compiled from: go/retraceme d216cbf7bd6da5fadd8345fbe3fba450be7b2c711b8b8030e4fc78aee7e619ab */
+/* JADX INFO: loaded from: classes.dex */
+public abstract class DelegatableNodeKt {
+    public static final void access$addLayoutNodeChildren(MutableVector mutableVector, Modifier.Node node) {
+        MutableVector mutableVector2 = requireLayoutNode(node).get_children$ui_release();
+        int i = mutableVector2.size - 1;
+        Object[] objArr = mutableVector2.content;
+        if (i < objArr.length) {
+            while (i >= 0) {
+                mutableVector.add(((LayoutNode) objArr[i]).nodes.head);
+                i--;
+            }
+        }
+    }
+
+    public static final Modifier.Node access$pop(MutableVector mutableVector) {
+        int i;
+        if (mutableVector == null || (i = mutableVector.size) == 0) {
+            return null;
+        }
+        return (Modifier.Node) mutableVector.removeAt(i - 1);
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public static final LayoutModifierNode asLayoutModifierNode(Modifier.Node node) {
+        if ((node.kindSet & 2) != 0) {
+            if (node instanceof LayoutModifierNode) {
+                return (LayoutModifierNode) node;
+            }
+            if (node instanceof DelegatingNode) {
+                Modifier.Node node2 = ((DelegatingNode) node).delegate;
+                while (node2 != 0) {
+                    if (node2 instanceof LayoutModifierNode) {
+                        return (LayoutModifierNode) node2;
+                    }
+                    node2 = (!(node2 instanceof DelegatingNode) || (node2.kindSet & 2) == 0) ? node2.child : ((DelegatingNode) node2).delegate;
+                }
+            }
+        }
+        return null;
+    }
+
+    public static final void requestAutofill(DelegatableNode delegatableNode) {
+        AndroidAutofillManager androidAutofillManager;
+        LayoutNode layoutNodeRequireLayoutNode = requireLayoutNode(delegatableNode);
+        if (layoutNodeRequireLayoutNode.isCurrentlyCalculatingSemanticsConfiguration || (androidAutofillManager = ((AndroidComposeView) LayoutNodeKt.requireOwner(layoutNodeRequireLayoutNode))._autofillManager) == null) {
+            return;
+        }
+        androidAutofillManager.requestAutofill$ui_release(layoutNodeRequireLayoutNode);
+    }
+
+    /* JADX INFO: renamed from: requireCoordinator-64DMado, reason: not valid java name */
+    public static final NodeCoordinator m576requireCoordinator64DMado(DelegatableNode delegatableNode, int i) {
+        NodeCoordinator nodeCoordinator = ((Modifier.Node) delegatableNode).node.coordinator;
+        nodeCoordinator.getClass();
+        if (nodeCoordinator.getTail() != delegatableNode || !NodeKindKt.m624getIncludeSelfInTraversalH91voCI(i)) {
+            return nodeCoordinator;
+        }
+        NodeCoordinator nodeCoordinator2 = nodeCoordinator.wrapped;
+        nodeCoordinator2.getClass();
+        return nodeCoordinator2;
+    }
+
+    public static final GraphicsContext requireGraphicsContext(DelegatableNode delegatableNode) {
+        return ((AndroidComposeView) requireOwner(delegatableNode)).graphicsContext;
+    }
+
+    public static final NodeCoordinator requireLayoutCoordinates(DelegatableNode delegatableNode) {
+        if (!((Modifier.Node) delegatableNode).node.isAttached) {
+            InlineClassHelperKt.throwIllegalStateException("Cannot get LayoutCoordinates, Modifier.Node is not attached.");
+        }
+        NodeCoordinator nodeCoordinatorM576requireCoordinator64DMado = m576requireCoordinator64DMado(delegatableNode, 2);
+        if (!nodeCoordinatorM576requireCoordinator64DMado.getTail().isAttached) {
+            InlineClassHelperKt.throwIllegalStateException("LayoutCoordinates is not attached.");
+        }
+        return nodeCoordinatorM576requireCoordinator64DMado;
+    }
+
+    public static final LayoutNode requireLayoutNode(DelegatableNode delegatableNode) {
+        NodeCoordinator nodeCoordinator = ((Modifier.Node) delegatableNode).node.coordinator;
+        if (nodeCoordinator != null) {
+            return nodeCoordinator.layoutNode;
+        }
+        throw AndroidContentCaptureManager$$ExternalSyntheticOutline0.m("Cannot obtain node coordinator. Is the Modifier.Node attached?");
+    }
+
+    public static final Owner requireOwner(DelegatableNode delegatableNode) {
+        Owner owner = requireLayoutNode(delegatableNode).owner;
+        if (owner != null) {
+            return owner;
+        }
+        throw AndroidContentCaptureManager$$ExternalSyntheticOutline0.m("This node does not have an owner.");
+    }
+}

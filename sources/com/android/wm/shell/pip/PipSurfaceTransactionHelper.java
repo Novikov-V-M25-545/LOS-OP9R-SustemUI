@@ -1,0 +1,107 @@
+package com.android.wm.shell.pip;
+
+import android.graphics.Matrix;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.gui.BorderSettings;
+import android.gui.BoxShadowSettings;
+import android.view.Choreographer;
+import android.view.SurfaceControl;
+import com.android.wm.shell.transition.Transitions;
+
+/* JADX INFO: compiled from: go/retraceme d216cbf7bd6da5fadd8345fbe3fba450be7b2c711b8b8030e4fc78aee7e619ab */
+/* JADX INFO: loaded from: classes2.dex */
+public final class PipSurfaceTransactionHelper {
+    public BorderSettings mBorderSettings;
+    public BoxShadowSettings mBoxShadowSettings;
+    public int mCornerRadius;
+    public int mShadowRadius;
+    public Rect mTmpDestinationRect;
+    public RectF mTmpDestinationRectF;
+    public float[] mTmpFloat9;
+    public RectF mTmpSourceRectF;
+    public Matrix mTmpTransform;
+
+    /* JADX INFO: compiled from: go/retraceme d216cbf7bd6da5fadd8345fbe3fba450be7b2c711b8b8030e4fc78aee7e619ab */
+    public interface SurfaceControlTransactionFactory {
+    }
+
+    /* JADX INFO: compiled from: go/retraceme d216cbf7bd6da5fadd8345fbe3fba450be7b2c711b8b8030e4fc78aee7e619ab */
+    public final class VsyncSurfaceControlTransactionFactory implements SurfaceControlTransactionFactory {
+        public final SurfaceControl.Transaction getTransaction() {
+            SurfaceControl.Transaction transaction = new SurfaceControl.Transaction();
+            transaction.setFrameTimelineVsync(Choreographer.getInstance().getVsyncId());
+            return transaction;
+        }
+    }
+
+    public final void cropAndPosition(Rect rect, SurfaceControl.Transaction transaction, SurfaceControl surfaceControl) {
+        transaction.setWindowCrop(surfaceControl, rect.width(), rect.height()).setPosition(surfaceControl, rect.left, rect.top);
+    }
+
+    public final void resetScale(Rect rect, SurfaceControl.Transaction transaction, SurfaceControl surfaceControl) {
+        transaction.setMatrix(surfaceControl, Matrix.IDENTITY_MATRIX, this.mTmpFloat9).setPosition(surfaceControl, rect.left, rect.top);
+    }
+
+    public final void rotateAndScaleWithCrop(SurfaceControl.Transaction transaction, SurfaceControl surfaceControl, Rect rect, Rect rect2, Rect rect3, float f, float f2, float f3, boolean z, boolean z2, Rect rect4) {
+        int i;
+        this.mTmpDestinationRect.set(rect);
+        this.mTmpDestinationRect.inset(rect3);
+        int iWidth = this.mTmpDestinationRect.width();
+        int iHeight = this.mTmpDestinationRect.height();
+        int iWidth2 = rect2.width();
+        int iHeight2 = rect2.height();
+        float f4 = iWidth <= iHeight ? iWidth2 / iWidth : iHeight2 / iHeight;
+        Rect rect5 = this.mTmpDestinationRect;
+        if (!z || rect4 == null) {
+            boolean z3 = Transitions.SHELL_TRANSITIONS_ROTATION;
+            int i2 = z3 ? iHeight2 : iWidth2;
+            if (!z3) {
+                iWidth2 = iHeight2;
+            }
+            rect5.set(0, 0, i2, iWidth2);
+            rect5.scale(1.0f / f4);
+            rect5.offset(rect3.left, rect3.top);
+            if (z) {
+                f2 -= rect3.left * f4;
+                i = rect3.top;
+            } else if (z2) {
+                f2 -= rect3.top * f4;
+                f3 += rect3.left * f4;
+            } else {
+                f2 += rect3.top * f4;
+                i = rect3.left;
+            }
+            f3 -= i * f4;
+        } else {
+            rect5.set(rect4);
+        }
+        this.mTmpTransform.setScale(f4, f4);
+        this.mTmpTransform.postRotate(f);
+        this.mTmpTransform.postTranslate(f2, f3);
+        transaction.setMatrix(surfaceControl, this.mTmpTransform, this.mTmpFloat9).setCrop(surfaceControl, rect5);
+    }
+
+    public final void round(SurfaceControl.Transaction transaction, SurfaceControl surfaceControl, boolean z) {
+        transaction.setCornerRadius(surfaceControl, z ? this.mCornerRadius : 0.0f);
+    }
+
+    public final void scale(SurfaceControl.Transaction transaction, SurfaceControl surfaceControl, Rect rect, RectF rectF, float f, boolean z) {
+        this.mTmpSourceRectF.set(rect);
+        if (z) {
+            this.mTmpSourceRectF.offsetTo(0.0f, 0.0f);
+        }
+        this.mTmpDestinationRectF.set(rectF);
+        this.mTmpTransform.setRectToRect(this.mTmpSourceRectF, this.mTmpDestinationRectF, Matrix.ScaleToFit.FILL);
+        this.mTmpTransform.postRotate(f, this.mTmpDestinationRectF.centerX(), this.mTmpDestinationRectF.centerY());
+        transaction.setMatrix(surfaceControl, this.mTmpTransform, this.mTmpFloat9);
+    }
+
+    public final void shadow(SurfaceControl.Transaction transaction, SurfaceControl surfaceControl, boolean z) {
+        transaction.setShadowRadius(surfaceControl, z ? this.mShadowRadius : 0.0f);
+    }
+
+    public final void round(SurfaceControl.Transaction transaction, SurfaceControl surfaceControl, Rect rect, Rect rect2) {
+        transaction.setCornerRadius(surfaceControl, this.mCornerRadius * ((float) (Math.hypot(rect.width(), rect.height()) / Math.hypot(rect2.width(), rect2.height()))));
+    }
+}

@@ -1,0 +1,34 @@
+package com.android.systemui.biometrics.domain.interactor;
+
+import kotlin.enums.EnumEntriesKt;
+
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* JADX INFO: compiled from: go/retraceme d216cbf7bd6da5fadd8345fbe3fba450be7b2c711b8b8030e4fc78aee7e619ab */
+/* JADX INFO: loaded from: classes.dex */
+final class UserType {
+    public static final /* synthetic */ UserType[] $VALUES;
+    public static final UserType MANAGED_PROFILE;
+    public static final UserType PRIMARY;
+    public static final UserType SECONDARY;
+
+    static {
+        UserType userType = new UserType("PRIMARY", 0);
+        PRIMARY = userType;
+        UserType userType2 = new UserType("MANAGED_PROFILE", 1);
+        MANAGED_PROFILE = userType2;
+        UserType userType3 = new UserType("SECONDARY", 2);
+        SECONDARY = userType3;
+        UserType[] userTypeArr = {userType, userType2, userType3};
+        $VALUES = userTypeArr;
+        EnumEntriesKt.enumEntries(userTypeArr);
+    }
+
+    public static UserType valueOf(String str) {
+        return (UserType) Enum.valueOf(UserType.class, str);
+    }
+
+    public static UserType[] values() {
+        return (UserType[]) $VALUES.clone();
+    }
+}

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <drawable name="ic_global_actions_bugreport">@android:drawable/ic_lockscreen_answer_normal</drawable>
+    <drawable name="ic_global_actions_emergency">@drawable/ic_emergency_star_round</drawable>
+    <drawable name="ic_global_actions_lockdown">@android:drawable/ic_lockscreen_chevron_down</drawable>
+    <drawable name="ic_global_actions_logout">@android:drawable/ic_media_route_connected_dark_08_mtrl</drawable>
+    <drawable name="ic_global_actions_power_off">@android:drawable/ic_lockscreen_decline_focused</drawable>
+    <drawable name="ic_global_actions_restart">@android:drawable/ic_signal_cellular_0_5_bar</drawable>
+    <drawable name="ic_global_actions_screenshot">@android:drawable/ic_signal_cellular_3_4_bar</drawable>
+    <drawable name="system_bar_background">@color/system_bar_background_opaque</drawable>
+</resources>

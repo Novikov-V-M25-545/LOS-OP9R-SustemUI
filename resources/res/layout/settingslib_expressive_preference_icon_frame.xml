@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/icon_frame"
+    android:filterTouchesWhenObscured="false"
+    style="?attr/expressivePreferenceIconFrameStyle">
+    <androidx.preference.internal.PreferenceImageView
+        android:id="@android:id/icon"
+        style="?attr/expressivePreferenceIconStyle"/>
+</LinearLayout>

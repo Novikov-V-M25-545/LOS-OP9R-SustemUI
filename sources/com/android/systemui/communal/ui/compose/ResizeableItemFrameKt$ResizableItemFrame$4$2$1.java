@@ -1,0 +1,102 @@
+package com.android.systemui.communal.ui.compose;
+
+import androidx.compose.runtime.State;
+import com.android.systemui.communal.ui.viewmodel.ResizeInfo;
+import com.android.systemui.communal.ui.viewmodel.ResizeableItemFrameViewModel;
+import kotlin.ResultKt;
+import kotlin.Unit;
+import kotlin.coroutines.Continuation;
+import kotlin.coroutines.intrinsics.CoroutineSingletons;
+import kotlin.coroutines.jvm.internal.SuspendLambda;
+import kotlin.jvm.functions.Function1;
+import kotlin.jvm.functions.Function2;
+import kotlinx.coroutines.CoroutineScope;
+import kotlinx.coroutines.flow.Flow;
+import kotlinx.coroutines.flow.FlowKt;
+
+/* JADX INFO: compiled from: go/retraceme d216cbf7bd6da5fadd8345fbe3fba450be7b2c711b8b8030e4fc78aee7e619ab */
+/* JADX INFO: loaded from: classes.dex */
+final class ResizeableItemFrameKt$ResizableItemFrame$4$2$1 extends SuspendLambda implements Function2 {
+    final /* synthetic */ State $onResizeUpdated$delegate;
+    final /* synthetic */ ResizeableItemFrameViewModel $viewModel;
+    int label;
+
+    /* JADX INFO: renamed from: com.android.systemui.communal.ui.compose.ResizeableItemFrameKt$ResizableItemFrame$4$2$1$1, reason: invalid class name */
+    /* JADX INFO: compiled from: go/retraceme d216cbf7bd6da5fadd8345fbe3fba450be7b2c711b8b8030e4fc78aee7e619ab */
+    final class AnonymousClass1 extends SuspendLambda implements Function2 {
+        final /* synthetic */ State $onResizeUpdated$delegate;
+        /* synthetic */ Object L$0;
+        int label;
+
+        /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+        public AnonymousClass1(State state, Continuation continuation) {
+            super(2, continuation);
+            this.$onResizeUpdated$delegate = state;
+        }
+
+        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+        public final Continuation create(Object obj, Continuation continuation) {
+            AnonymousClass1 anonymousClass1 = new AnonymousClass1(this.$onResizeUpdated$delegate, continuation);
+            anonymousClass1.L$0 = obj;
+            return anonymousClass1;
+        }
+
+        @Override // kotlin.jvm.functions.Function2
+        public final Object invoke(Object obj, Object obj2) {
+            AnonymousClass1 anonymousClass1 = (AnonymousClass1) create((ResizeInfo) obj, (Continuation) obj2);
+            Unit unit = Unit.INSTANCE;
+            anonymousClass1.invokeSuspend(unit);
+            return unit;
+        }
+
+        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+        public final Object invokeSuspend(Object obj) {
+            ResizeInfo resizeInfo = (ResizeInfo) this.L$0;
+            CoroutineSingletons coroutineSingletons = CoroutineSingletons.COROUTINE_SUSPENDED;
+            if (this.label != 0) {
+                throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
+            }
+            ResultKt.throwOnFailure(obj);
+            ((Function1) this.$onResizeUpdated$delegate.getValue()).invoke(resizeInfo);
+            return Unit.INSTANCE;
+        }
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ResizeableItemFrameKt$ResizableItemFrame$4$2$1(ResizeableItemFrameViewModel resizeableItemFrameViewModel, State state, Continuation continuation) {
+        super(2, continuation);
+        this.$viewModel = resizeableItemFrameViewModel;
+        this.$onResizeUpdated$delegate = state;
+    }
+
+    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    public final Continuation create(Object obj, Continuation continuation) {
+        return new ResizeableItemFrameKt$ResizableItemFrame$4$2$1(this.$viewModel, this.$onResizeUpdated$delegate, continuation);
+    }
+
+    @Override // kotlin.jvm.functions.Function2
+    public final Object invoke(Object obj, Object obj2) {
+        return ((ResizeableItemFrameKt$ResizableItemFrame$4$2$1) create((CoroutineScope) obj, (Continuation) obj2)).invokeSuspend(Unit.INSTANCE);
+    }
+
+    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    public final Object invokeSuspend(Object obj) {
+        CoroutineSingletons coroutineSingletons = CoroutineSingletons.COROUTINE_SUSPENDED;
+        int i = this.label;
+        if (i == 0) {
+            ResultKt.throwOnFailure(obj);
+            Flow flow = this.$viewModel.resizeInfo;
+            AnonymousClass1 anonymousClass1 = new AnonymousClass1(this.$onResizeUpdated$delegate, null);
+            this.label = 1;
+            if (FlowKt.collectLatest(flow, anonymousClass1, this) == coroutineSingletons) {
+                return coroutineSingletons;
+            }
+        } else {
+            if (i != 1) {
+                throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
+            }
+            ResultKt.throwOnFailure(obj);
+        }
+        return Unit.INSTANCE;
+    }
+}

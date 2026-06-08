@@ -1,0 +1,32 @@
+package com.android.systemui.volume.panel.data.repository;
+
+import com.android.keyguard.ActiveUnlockConfig$$ExternalSyntheticOutline0;
+import com.android.systemui.Dumpable;
+import com.android.systemui.dump.DumpManager;
+import com.android.systemui.volume.panel.shared.VolumePanelLogger;
+import com.android.systemui.volume.panel.shared.model.VolumePanelGlobalState;
+import java.io.PrintWriter;
+import kotlinx.coroutines.flow.ReadonlyStateFlow;
+import kotlinx.coroutines.flow.StateFlowImpl;
+import kotlinx.coroutines.flow.StateFlowKt;
+
+/* JADX INFO: compiled from: go/retraceme d216cbf7bd6da5fadd8345fbe3fba450be7b2c711b8b8030e4fc78aee7e619ab */
+/* JADX INFO: loaded from: classes2.dex */
+public final class VolumePanelGlobalStateRepository implements Dumpable {
+    public final ReadonlyStateFlow globalState;
+    public final VolumePanelLogger logger;
+    public final StateFlowImpl mutableGlobalState;
+
+    public VolumePanelGlobalStateRepository(DumpManager dumpManager, VolumePanelLogger volumePanelLogger) {
+        this.logger = volumePanelLogger;
+        StateFlowImpl stateFlowImplMutableStateFlow = StateFlowKt.MutableStateFlow(new VolumePanelGlobalState(false));
+        this.mutableGlobalState = stateFlowImplMutableStateFlow;
+        this.globalState = new ReadonlyStateFlow(stateFlowImplMutableStateFlow);
+        dumpManager.registerNormalDumpable("VolumePanelGlobalStateRepository", this);
+    }
+
+    @Override // com.android.systemui.Dumpable
+    public final void dump(PrintWriter printWriter, String[] strArr) {
+        ActiveUnlockConfig$$ExternalSyntheticOutline0.m(printWriter, "isVisible: ", ((VolumePanelGlobalState) this.globalState.$$delegate_0.getValue()).isVisible);
+    }
+}

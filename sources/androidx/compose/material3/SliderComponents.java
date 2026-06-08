@@ -1,0 +1,31 @@
+package androidx.compose.material3;
+
+import kotlin.enums.EnumEntriesKt;
+
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* JADX INFO: compiled from: go/retraceme d216cbf7bd6da5fadd8345fbe3fba450be7b2c711b8b8030e4fc78aee7e619ab */
+/* JADX INFO: loaded from: classes.dex */
+final class SliderComponents {
+    public static final /* synthetic */ SliderComponents[] $VALUES;
+    public static final SliderComponents THUMB;
+    public static final SliderComponents TRACK;
+
+    static {
+        SliderComponents sliderComponents = new SliderComponents("THUMB", 0);
+        THUMB = sliderComponents;
+        SliderComponents sliderComponents2 = new SliderComponents("TRACK", 1);
+        TRACK = sliderComponents2;
+        SliderComponents[] sliderComponentsArr = {sliderComponents, sliderComponents2};
+        $VALUES = sliderComponentsArr;
+        EnumEntriesKt.enumEntries(sliderComponentsArr);
+    }
+
+    public static SliderComponents valueOf(String str) {
+        return (SliderComponents) Enum.valueOf(SliderComponents.class, str);
+    }
+
+    public static SliderComponents[] values() {
+        return (SliderComponents[]) $VALUES.clone();
+    }
+}

@@ -1,0 +1,72 @@
+package com.android.systemui.communal.widgets;
+
+import java.lang.invoke.VarHandle;
+import kotlin.ResultKt;
+import kotlin.Unit;
+import kotlin.coroutines.Continuation;
+import kotlin.coroutines.intrinsics.CoroutineSingletons;
+import kotlin.coroutines.jvm.internal.SuspendLambda;
+import kotlin.jvm.functions.Function2;
+import kotlinx.coroutines.channels.ProduceKt;
+import kotlinx.coroutines.channels.ProducerScope;
+
+/* JADX INFO: compiled from: go/retraceme d216cbf7bd6da5fadd8345fbe3fba450be7b2c711b8b8030e4fc78aee7e619ab */
+/* JADX INFO: loaded from: classes.dex */
+final class GlanceableHubWidgetManager$widgets$1 extends SuspendLambda implements Function2 {
+    private /* synthetic */ Object L$0;
+    Object L$1;
+    int label;
+    final /* synthetic */ GlanceableHubWidgetManager this$0;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public GlanceableHubWidgetManager$widgets$1(GlanceableHubWidgetManager glanceableHubWidgetManager, Continuation continuation) {
+        super(2, continuation);
+        this.this$0 = glanceableHubWidgetManager;
+    }
+
+    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    public final Continuation create(Object obj, Continuation continuation) {
+        GlanceableHubWidgetManager$widgets$1 glanceableHubWidgetManager$widgets$1 = new GlanceableHubWidgetManager$widgets$1(this.this$0, continuation);
+        glanceableHubWidgetManager$widgets$1.L$0 = obj;
+        return glanceableHubWidgetManager$widgets$1;
+    }
+
+    @Override // kotlin.jvm.functions.Function2
+    public final Object invoke(Object obj, Object obj2) {
+        return ((GlanceableHubWidgetManager$widgets$1) create((ProducerScope) obj, (Continuation) obj2)).invokeSuspend(Unit.INSTANCE);
+    }
+
+    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    public final Object invokeSuspend(Object obj) {
+        ProducerScope producerScope = (ProducerScope) this.L$0;
+        CoroutineSingletons coroutineSingletons = CoroutineSingletons.COROUTINE_SUSPENDED;
+        int i = this.label;
+        int i2 = 1;
+        if (i == 0) {
+            ResultKt.throwOnFailure(obj);
+            GlanceableHubWidgetManager$widgets$1$callback$1 glanceableHubWidgetManager$widgets$1$callback$1 = new GlanceableHubWidgetManager$widgets$1$callback$1(producerScope);
+            GlanceableHubWidgetManager glanceableHubWidgetManager = this.this$0;
+            GlanceableHubWidgetManager$$ExternalSyntheticLambda1 glanceableHubWidgetManager$$ExternalSyntheticLambda1 = new GlanceableHubWidgetManager$$ExternalSyntheticLambda1(1);
+            glanceableHubWidgetManager$$ExternalSyntheticLambda1.f$0 = glanceableHubWidgetManager$widgets$1$callback$1;
+            VarHandle.storeStoreFence();
+            glanceableHubWidgetManager.runOnService(glanceableHubWidgetManager$$ExternalSyntheticLambda1);
+            GlanceableHubWidgetManager glanceableHubWidgetManager2 = this.this$0;
+            GlanceableHubWidgetManager$$ExternalSyntheticLambda2 glanceableHubWidgetManager$$ExternalSyntheticLambda2 = new GlanceableHubWidgetManager$$ExternalSyntheticLambda2(i2);
+            glanceableHubWidgetManager$$ExternalSyntheticLambda2.f$1 = glanceableHubWidgetManager2;
+            glanceableHubWidgetManager$$ExternalSyntheticLambda2.f$0 = glanceableHubWidgetManager$widgets$1$callback$1;
+            VarHandle.storeStoreFence();
+            this.L$0 = null;
+            this.L$1 = null;
+            this.label = 1;
+            if (ProduceKt.awaitClose(producerScope, glanceableHubWidgetManager$$ExternalSyntheticLambda2, this) == coroutineSingletons) {
+                return coroutineSingletons;
+            }
+        } else {
+            if (i != 1) {
+                throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
+            }
+            ResultKt.throwOnFailure(obj);
+        }
+        return Unit.INSTANCE;
+    }
+}

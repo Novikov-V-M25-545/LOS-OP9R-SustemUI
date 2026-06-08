@@ -1,0 +1,31 @@
+package com.android.systemui.media.taptotransfer.sender;
+
+import kotlin.enums.EnumEntriesKt;
+
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* JADX INFO: compiled from: go/retraceme d216cbf7bd6da5fadd8345fbe3fba450be7b2c711b8b8030e4fc78aee7e619ab */
+/* JADX INFO: loaded from: classes2.dex */
+public final class TimeoutLength {
+    public static final /* synthetic */ TimeoutLength[] $VALUES;
+    public static final TimeoutLength DEFAULT;
+    public static final TimeoutLength LONG;
+
+    static {
+        TimeoutLength timeoutLength = new TimeoutLength("DEFAULT", 0);
+        DEFAULT = timeoutLength;
+        TimeoutLength timeoutLength2 = new TimeoutLength("LONG", 1);
+        LONG = timeoutLength2;
+        TimeoutLength[] timeoutLengthArr = {timeoutLength, timeoutLength2};
+        $VALUES = timeoutLengthArr;
+        EnumEntriesKt.enumEntries(timeoutLengthArr);
+    }
+
+    public static TimeoutLength valueOf(String str) {
+        return (TimeoutLength) Enum.valueOf(TimeoutLength.class, str);
+    }
+
+    public static TimeoutLength[] values() {
+        return (TimeoutLength[]) $VALUES.clone();
+    }
+}
